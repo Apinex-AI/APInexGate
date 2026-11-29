@@ -1,0 +1,44 @@
+name: Feature request
+description: Propose an APInexGate feature or documentation improvement.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this public form for gateway software or documentation improvements, not upstream pricing promises, account support, or a self-hosted operator's payment/refund requests. See [SUPPORT.md](https://github.com/Apinex-AI/APInexGate/blob/main/SUPPORT.md).
+        Report suspected vulnerabilities privately via [SECURITY.md](https://github.com/Apinex-AI/APInexGate/blob/main/SECURITY.md).
+
+        Use synthetic examples only. Never include credentials, API keys, authorization headers, session cookies, billing/payment payloads, database dumps, or customer prompts, responses, or other content in text, screenshots, attachments, or linked files.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this request concerns APInexGate software or documentation.
+          required: true
+        - label: This is not a vulnerability report; all examples and attachments are synthetic and contain no secrets or customer/billing data.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Explain who benefits and what is difficult today using a synthetic example.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the desired outcome and how it fits a self-hosted gateway. A request does not guarantee implementation or a release date.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe existing options or workarounds and why they are insufficient.
+  - type: textarea
+    id: impacts
+    attributes:
+      label: Compatibility and operational impacts
+      description: If known, note configuration, API, migration, pricing/payment integration, privacy, or operator-responsibility implications. Do not include actual billing payloads or customer data.

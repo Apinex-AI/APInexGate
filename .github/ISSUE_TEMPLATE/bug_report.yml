@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a reproducible APInexGate software defect using synthetic data.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a **public** issue. For vulnerabilities or exposed secrets, follow [SECURITY.md](https://github.com/Apinex-AI/APInexGate/blob/main/SECURITY.md) instead.
+        For APInex upstream accounts or a self-hosted storefront's billing, payments, or privacy requests, follow [SUPPORT.md](https://github.com/Apinex-AI/APInexGate/blob/main/SUPPORT.md).
+
+        Never include credentials, API keys (even partial keys), authorization headers, session cookies, billing/payment payloads, database dumps, or customer prompts, responses, or other content. This includes logs, screenshots, attachments, and linked files. Do not upload production logs or request dumps. Reproduce with synthetic inputs in a disposable local setup.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and read the README and support guidance.
+          required: true
+        - label: This is a software bug, not a suspected vulnerability or account/payment support request.
+          required: true
+        - label: All text, examples, attachments, and links contain only synthetic data and no secrets or customer/billing data.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: APInexGate version or commit
+      description: Identify the affected version/commit and whether you tried the latest main, if safe.
+      placeholder: "Commit hash or version; latest main checked: yes/no"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: List Node/npm versions, OS, development or built-server mode, and relevant client/protocol. Do not paste .env files, credentials, private hostnames, or account identifiers. CI uses Node 22 on Ubuntu.
+      placeholder: |
+        Node:
+        npm:
+        OS:
+        Run mode:
+        Client/protocol:
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Provide numbered steps or a small test using dummy keys, fake accounts/content, and a disposable database. Do not include real requests, live payments, or production dumps.
+      placeholder: |
+        1. Set up a disposable local gateway with synthetic fixtures.
+        2. ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what should happen in the synthetic reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Describe what happens instead. Include only relevant error/status text recreated locally with synthetic inputs, not production logs or request/response dumps.
+    validations:
+      required: true
+  - type: textarea
+    id: checks-run
+    attributes:
+      label: Checks or workaround tried
+      description: Optional commands and results, such as a focused synthetic test or npm run ci. Keep output free of sensitive data; state if a check was not run.

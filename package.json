@@ -1,7 +1,10 @@
 {
   "name": "apinex-gate",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

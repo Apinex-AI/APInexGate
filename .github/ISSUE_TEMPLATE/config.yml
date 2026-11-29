@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security reporting
+    url: https://github.com/Apinex-AI/APInexGate/blob/main/SECURITY.md
+    about: Use GitHub private reporting when enabled or the verified private contact fallback. Never disclose vulnerabilities in public issues.
+  - name: Support channels and self-hosting boundaries
+    url: https://github.com/Apinex-AI/APInexGate/blob/main/SUPPORT.md
+    about: Route upstream APInex requests and self-hosted storefront support to the responsible service or operator.
+  - name: Official APInex service
+    url: https://apinex.bond
+    about: For APInex upstream accounts, pricing, payments, and privacy, use the official site's support channels, not public repository issues.
