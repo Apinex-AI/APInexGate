@@ -21,7 +21,7 @@ gh repo edit Apinex-AI/APInexGate \
 
 ## Social preview
 
-The repository card is [public/brand/social-preview-gateway.png](../public/brand/social-preview-gateway.png), **1280 × 640 PNG**. It uses public demo storefront/admin screenshots, not customer data. Screenshot content is illustrative, not a promise of current model prices or catalog size.
+The repository card is [public/brand/social-preview-gateway.png](../public/brand/social-preview-gateway.png), **1280 × 640 PNG**. It uses APInex's brand mark and a synthetic dashboard illustration, not customer data or screenshots of a live account. Interface content is illustrative, not a promise of model prices, catalog size, or account performance.
 
 Regenerate with optional Python 3 + Pillow tooling (not a runtime dependency):
 
