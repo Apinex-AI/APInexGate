@@ -1,7 +1,7 @@
 {
-  "name": "apinex-gate",
+  "name": "tokenation-gate",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "engines": {
     "node": ">=22.13.0 <23"
   },
@@ -12,7 +12,6 @@
     "dev:full": "concurrently -k \"npm:dev:server\" \"npm:dev\"",
     "tunnel": "ngrok http 8787",
     "seed": "tsx server/seed.ts",
-
     "build": "tsc -b && tsc -p tsconfig.server.build.json && vite build",
     "start": "node dist-server/index.js",
     "lint": "oxlint",

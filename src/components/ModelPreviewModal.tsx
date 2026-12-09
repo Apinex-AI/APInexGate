@@ -339,7 +339,7 @@ function ChatBody({ model, onCopy }: { model: ChatModel; onCopy: (text: string) 
 }
 
 function pythonSnippet(modelId: string, isDecision = false) {
-  const token = '$APINEX_API_KEY'
+  const token = '$TOKENATION_API_KEY'
   if (isDecision) {
     return `import requests
 
@@ -374,7 +374,7 @@ print(response.choices[0].message.content)`
 }
 
 function nodeSnippet(modelId: string, isDecision = false) {
-  const token = '$APINEX_API_KEY'
+  const token = '$TOKENATION_API_KEY'
   if (isDecision) {
     return `const response = await fetch("${apiBase()}/decisions", {
   method: "POST",
@@ -413,7 +413,7 @@ console.log(response.choices[0].message.content);`
 }
 
 function curlText(modelId: string, isDecision = false) {
-  const token = '$APINEX_API_KEY'
+  const token = '$TOKENATION_API_KEY'
   if (isDecision) {
     return [
       `curl ${apiBase()}/decisions \\`,

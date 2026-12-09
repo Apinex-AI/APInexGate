@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenation Brand Kit</title>
+<link rel="icon" href="tokenation-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1330; --blue:#2F6BFF; --blue-600:#1F52E0; --blue-50:#EEF3FF;
+    --amber:#FFB020; --amber-50:#FFF6E0;
+    --slate-600:#475069; --slate-300:#C9CFDD; --slate-100:#F2F4F8; --white:#FFFFFF;
+    --bg:#F7F8FB; --card:#FFFFFF; --text:#0E1330; --muted:#5B6480; --line:#E3E7EF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#080B1D; --card:#11162E; --text:#EEF1F8; --muted:#97A0BC; --line:#232A47; }
+  }
+  :root[data-theme="dark"]{ --bg:#080B1D; --card:#11162E; --text:#EEF1F8; --muted:#97A0BC; --line:#232A47; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 16px 80px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  header svg{width:44px;height:44px}
+  h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:0}
+  .lead{color:var(--muted);max-width:620px;margin:6px 0 40px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:48px 0 14px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .stage{border-radius:14px;display:flex;align-items:center;justify-content:center;min-height:180px;padding:24px}
+  .stage.light{background:#fff;border:1px solid var(--line)}
+  .stage.dark{background:var(--ink)}
+  .stage.blue{background:var(--blue)}
+  .lockup{display:flex;align-items:center;gap:14px}
+  .lockup svg{width:52px;height:52px;flex:none}
+  .word{font-weight:800;font-size:34px;letter-spacing:-.04em}
+  .cap{font-size:13px;color:var(--muted);margin-top:12px}
+  .sizes{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+  .sizes figure{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .sw .chip{height:110px}
+  .sw .meta{padding:12px 14px}
+  .sw b{display:block;font-size:15px}
+  .sw code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
+  .type .big{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+  .type .mid{font-size:20px;font-weight:700;margin-top:10px}
+  .type p{color:var(--muted);margin:8px 0 0}
+  pre{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--ink);color:#DDE4FF;border-radius:12px;padding:16px;overflow-x:auto}
+  pre .k{color:var(--amber)} pre .s{color:#8FB0FF}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .btn{font:700 15px 'Plus Jakarta Sans',sans-serif;border-radius:12px;padding:12px 20px;border:0;cursor:pointer}
+  .btn.p{background:var(--blue);color:#fff}
+  .btn.s{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+  .btn.a{background:var(--amber);color:var(--ink)}
+  ul.rules{margin:0;padding-left:18px;color:var(--muted)} ul.rules li{margin:6px 0}
+  ul.rules b{color:var(--text)}
+  .dl a{color:var(--blue);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0E1330"/><circle cx="17" cy="21" r="7" fill="#2F6BFF"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#2F6BFF"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/></svg>
+    <h1>Tokenation Brand Kit</h1>
+  </header>
+  <p class="lead">Satu API, semua model AI. Logonya huruf <b>T</b> yang dibentuk dari tiga token. Token amber di tengah itu "token" yang dipakai customer, dan batang birunya jalur API yang menyalurkan token ke aplikasi mereka.</p>
+
+  <h2>Logo</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="stage light"><div class="lockup">
+        <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0E1330"/><circle cx="17" cy="21" r="7" fill="#2F6BFF"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#2F6BFF"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/></svg>
+        <span class="word" style="color:#0E1330">tokenation</span></div></div>
+      <div class="cap">Utama, untuk latar terang</div>
+    </div>
+    <div class="card">
+      <div class="stage dark"><div class="lockup">
+        <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F6BFF"/><circle cx="17" cy="21" r="7" fill="#fff"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#fff"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#fff"/></svg>
+        <span class="word" style="color:#fff">tokenation</span></div></div>
+      <div class="cap">Untuk latar gelap (ikon versi biru)</div>
+    </div>
+  </div>
+
+  <h2>Ikon dan favicon</h2>
+  <div class="card">
+    <div class="sizes">
+      <figure><svg width="128" height="128" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0E1330"/><circle cx="17" cy="21" r="7" fill="#2F6BFF"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#2F6BFF"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/></svg><figcaption>128</figcaption></figure>
+      <figure><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0E1330"/><circle cx="17" cy="21" r="7" fill="#2F6BFF"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#2F6BFF"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/></svg><figcaption>64</figcaption></figure>
+      <figure><svg width="32" height="32" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0E1330"/><circle cx="17" cy="21" r="7" fill="#2F6BFF"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#2F6BFF"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/></svg><figcaption>32</figcaption></figure>
+      <figure><svg width="16" height="16" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0E1330"/><circle cx="17" cy="21" r="7" fill="#2F6BFF"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#2F6BFF"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/></svg><figcaption>16</figcaption></figure>
+      <figure><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F6BFF"/><circle cx="17" cy="21" r="7" fill="#fff"/><circle cx="32" cy="21" r="7" fill="#FFB020"/><circle cx="47" cy="21" r="7" fill="#fff"/><rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#fff"/></svg><figcaption>Versi biru</figcaption></figure>
+    </div>
+    <div class="cap">Upload <b>tokenation-icon.svg</b> di Admin → Settings → General → Icon. Ukurannya cuma ~0,4 KB, jauh di bawah batas 256 KB.</div>
+  </div>
+
+  <h2>Warna</h2>
+  <div class="grid g4">
+    <div class="sw"><div class="chip" style="background:#2F6BFF"></div><div class="meta"><b>Token Blue</b><code>#2F6BFF</code><div class="cap" style="margin:4px 0 0">Warna utama: tombol, link</div></div></div>
+    <div class="sw"><div class="chip" style="background:#0E1330"></div><div class="meta"><b>Ink</b><code>#0E1330</code><div class="cap" style="margin:4px 0 0">Teks, latar gelap</div></div></div>
+    <div class="sw"><div class="chip" style="background:#FFB020"></div><div class="meta"><b>Spark Amber</b><code>#FFB020</code><div class="cap" style="margin:4px 0 0">Aksen: harga, promo, highlight</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F2F4F8"></div><div class="meta"><b>Mist</b><code>#F2F4F8</code><div class="cap" style="margin:4px 0 0">Latar section, card</div></div></div>
+  </div>
+
+  <h2>Tipografi</h2>
+  <div class="grid g2">
+    <div class="card type">
+      <div class="big">Satu API,<br>semua model.</div>
+      <div class="mid">Plus Jakarta Sans</div>
+      <p>Font utama untuk judul dan teks. Dibuat oleh Tokotype, studio font dari Indonesia. Gratis di Google Fonts. Ketebalan yang dipakai: 800 untuk judul, 700 untuk subjudul, 400 untuk teks.</p>
+    </div>
+    <div class="card type">
+      <pre><span class="k">curl</span> https://tokenation.biz.id/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer $TOKENATION_KEY"</span> \
+  -d <span class="s">'{"model":"qwen3.7-plus", ...}'</span></pre>
+      <div class="mid">JetBrains Mono</div>
+      <p>Untuk contoh kode, API key, dan angka harga.</p>
+    </div>
+  </div>
+
+  <h2>Tombol</h2>
+  <div class="card">
+    <div class="btns"><button class="btn p">Daftar gratis</button><button class="btn s">Lihat harga</button><button class="btn a">Top up saldo</button></div>
+    <div class="cap">Biru untuk aksi utama, outline untuk aksi kedua, amber cuma untuk yang berhubungan dengan saldo atau promo.</div>
+  </div>
+
+  <h2>Aturan pakai</h2>
+  <div class="card">
+    <ul class="rules">
+      <li><b>Nama ditulis huruf kecil di logo</b> ("tokenation"), tapi di kalimat biasa tetap "Tokenation".</li>
+      <li><b>Token amber selalu di tengah.</b> Jangan ganti warnanya, itu pembeda utama logonya.</li>
+      <li><b>Kasih ruang kosong</b> di sekitar logo minimal setinggi satu token.</li>
+      <li><b>Jangan</b> ditarik/gepeng, diputar, dikasih bayangan, atau ditaruh di atas foto ramai.</li>
+    </ul>
+  </div>
+
+  <h2>File</h2>
+  <div class="card dl">
+    <ul class="rules">
+      <li><a href="tokenation-icon.svg">tokenation-icon.svg</a>: ikon utama, untuk favicon dan upload di admin</li>
+      <li><a href="tokenation-icon-blue.svg">tokenation-icon-blue.svg</a>: ikon untuk latar gelap</li>
+      <li><a href="tokenation-logo.svg">tokenation-logo.svg</a>: logo lengkap ikon + tulisan</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

@@ -647,7 +647,7 @@ function formatRelative(value: string) {
 const SNIPPET_LANGS: SnippetLang[] = ['curl', 'Python', 'JavaScript', 'TypeScript']
 
 const QUICK_START_MODEL = 'free/glm-5.3-flash'
-const QUICK_START_KEY_PLACEHOLDER = '$APINEX_API_KEY'
+const QUICK_START_KEY_PLACEHOLDER = '$TOKENATION_API_KEY'
 
 function quickStartSnippet(lang: SnippetLang) {
   const token = QUICK_START_KEY_PLACEHOLDER

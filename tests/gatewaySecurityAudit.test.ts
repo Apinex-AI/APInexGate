@@ -156,7 +156,7 @@ test('SSRF URL validation strictly blocks internal, loopback, and metadata servi
 
 test('sanitizeErrorMessage strips API keys, proxy credentials, and server paths', () => {
   const leakedError =
-    'Failed to connect to http://proxyUser:superSecretPass@proxy.internal:8080: Error in /Users/Th3ryks/Projects/APInexGate/server/gateway.ts with secret sk-live-1234567890abcdef and Bearer apx_testkey12345'
+    'Failed to connect to http://proxyUser:superSecretPass@proxy.internal:8080: Error in /Users/example/Projects/tokenation-gate/server/gateway.ts with secret sk-live-1234567890abcdef and Bearer apx_testkey12345'
   const clean = sanitizeErrorMessage(leakedError)
 
   assert.equal(clean.includes('superSecretPass'), false)

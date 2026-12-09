@@ -42,7 +42,7 @@ test('1. Static and sensitive file protection: blocks .env, database files, pack
     // Body should not contain any file contents
     assert.equal(res.body.includes('DB_PATH'), false)
     assert.equal(res.body.includes('SQLite format'), false)
-    assert.equal(res.body.includes('"name": "apinex-gate"'), false)
+    assert.equal(res.body.includes('"name": "tokenation-gate"'), false)
   }
 })
 

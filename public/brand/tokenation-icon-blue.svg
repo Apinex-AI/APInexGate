@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Tokenation</title>
+  <rect width="64" height="64" rx="15" fill="#2F6BFF"/>
+  <circle cx="17" cy="21" r="7" fill="#FFFFFF"/>
+  <circle cx="32" cy="21" r="7" fill="#FFB020"/>
+  <circle cx="47" cy="21" r="7" fill="#FFFFFF"/>
+  <rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#FFFFFF"/>
+</svg>

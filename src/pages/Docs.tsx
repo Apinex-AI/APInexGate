@@ -112,7 +112,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
   const defaultModel = meta?.defaultModel ?? 'free/glm-5.3-flash'
   
   const chosenKey = keys.find((k) => k.id === selectedKeyId) || pickPreferredKey(keys)
-  const fullKey = chosenKey?.prefix ? `${chosenKey.prefix}…` : '$APINEX_API_KEY'
+  const fullKey = chosenKey?.prefix ? `${chosenKey.prefix}…` : '$TOKENATION_API_KEY'
 
   async function handleCreateNewKey(e: React.FormEvent) {
     e.preventDefault()

@@ -1,16 +1,16 @@
 # Support
 
-APInexGate is open-source gateway software, not a managed hosting or payment service. Choose the channel for the system or account involved.
+Tokenation is open-source gateway software, not a managed hosting or payment service. Choose the channel for the system or account involved.
 
 | Request | Where to go |
 | --- | --- |
-| Reproducible bug in APInexGate source | Search this repository's [issues](https://github.com/Apinex-AI/APInexGate/issues), then use the bug report form with a minimal synthetic reproduction. |
+| Reproducible bug in Tokenation source | Search this repository's [issues](https://github.com/alfianfahrurlukito-dev/tokenation-gate/issues), then use the bug report form with a minimal synthetic reproduction. |
 | Gateway feature or documentation improvement | Use the feature request form; see [CONTRIBUTING.md](./CONTRIBUTING.md) for contributing changes. |
 | Suspected vulnerability or exposed secret | Use the private routes in [SECURITY.md](./SECURITY.md), never a public issue. |
 | APInex upstream account, key, model availability, upstream pricing, balance, or payment question | Use the support channels listed on [APInex's official site](https://apinex.bond), or its verified general contact, [info@apinex.bond](mailto:info@apinex.bond). |
 | A self-hosted storefront's login, balance, invoice, payment, refund, subscription, pricing, uptime, or privacy request | Contact the operator of that storefront using the contact details it publishes. APInex upstream support and repository maintainers cannot administer an independently operated gateway. |
 
-The official email above is published in APInex's [Terms](https://apinex.bond/legal/terms) and [Privacy Policy](https://apinex.bond/legal/privacy). Repository configuration examples such as `support@example.com` or `info@localhost` are placeholders, not official support addresses. A self-hosted gateway's configured contact belongs to its operator, not necessarily APInex.
+The official email above is published in APInex's [Terms](https://apinex.bond/legal/terms) and [Privacy Policy](https://apinex.bond/legal/privacy). Repository configuration examples such as `support@example.com` or `info@localhost` are placeholders, not official support addresses. A self-hosted gateway's configured contact belongs to its operator; for this deployment use `support@tokenation.biz.id`.
 
 ## Safe public reports
 

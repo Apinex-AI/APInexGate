@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="600" height="128">
+  <title>Tokenation</title>
+  <style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&amp;display=swap');
+    .w{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:38px;letter-spacing:-1.2px;fill:#0E1330}</style>
+  <rect width="64" height="64" rx="15" fill="#0E1330"/>
+  <circle cx="17" cy="21" r="7" fill="#2F6BFF"/>
+  <circle cx="32" cy="21" r="7" fill="#FFB020"/>
+  <circle cx="47" cy="21" r="7" fill="#2F6BFF"/>
+  <rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/>
+  <text x="80" y="45" class="w">tokenation</text>
+</svg>
