@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-server
+data
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.tmp-node
+.tmp-brand
+.neon
+public/screenshots
+docs/brand-kit.html
