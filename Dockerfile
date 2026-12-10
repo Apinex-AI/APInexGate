@@ -6,7 +6,8 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json ./
-RUN npm ci
+# Coolify may export NODE_ENV=production into the build; force dev deps (tsc, vite).
+RUN npm ci --include=dev
 
 COPY . .
 ARG SITE_NAME=Tokenation
