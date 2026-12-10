@@ -7,6 +7,7 @@ import { providerSlug } from '../lib/providerStyle'
 
 import { sortProviders } from '../../shared/providers'
 import { isFreeWeight } from '../../shared/billing'
+import { formatIdr } from '../lib/currency'
 import { ModelPreviewModal, setStatusModelsCache, type PreviewModel } from '../components/ModelPreviewModal'
 import './Models.css'
 
@@ -342,13 +343,6 @@ function modelPrice(model: { id?: string; provider?: string; dollarsPer1M: numbe
   return { input: Math.max(0, input), output: Math.max(0, output) }
 }
 
-function formatPrice(value: number) {
-  if (!Number.isFinite(value)) return '0.00'
-  const milli = Math.round(value * 1000)
-  if (milli % 10 !== 0) return value.toFixed(3)
-  return value.toFixed(2)
-}
-
 export function EventPrice({
   isFree,
   dollars,
@@ -363,13 +357,13 @@ export function EventPrice({
   }
   const pct = Number(discountPct)
   if (!Number.isFinite(pct) || pct <= 0) {
-    return <strong>{`$${formatPrice(dollars)}`}</strong>
+    return <strong>{formatIdr(dollars)}</strong>
   }
   const next = pct >= 100 ? 0 : Math.round(dollars * (100 - pct)) / 100
   return (
     <strong className="price-event">
-      <s>${formatPrice(dollars)}</s>
-      <em>{pct >= 100 ? 'FREE' : `$${formatPrice(next)}`}</em>
+      <s>{formatIdr(dollars)}</s>
+      <em>{pct >= 100 ? 'FREE' : formatIdr(next)}</em>
       <small className="price-event-pct">{pct}% off</small>
     </strong>
   )

@@ -154,7 +154,7 @@ export function Docs({ embedded = false }: { embedded?: boolean } = {}) {
             <p>Connect your preferred editor or agent to {siteName()} in 3 simple steps.</p>
           </div>
           <div className="docs-header-actions">
-            <a className="btn btn-secondary btn-sm" href="/docs" target="_blank" rel="noreferrer">
+            <a className="btn btn-secondary btn-sm" href="/docs">
               API Docs ↗
             </a>
             <Link className="btn btn-primary btn-sm" to="/keys">

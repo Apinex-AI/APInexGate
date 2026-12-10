@@ -9,6 +9,7 @@ import { userApi } from '../auth/userApi'
 import { captureReferralFromUrl } from '../auth/referral'
 import { useSiteLinks } from '../lib/siteLinks'
 import { apiOrigin } from '../lib/brand'
+import { formatIdr, formatIdrCompact } from '../lib/currency'
 import { BrandName } from '../components/BrandName'
 import './Landing.css'
 
@@ -38,9 +39,7 @@ const FALLBACK_PAID_MODELS: PublicModel[] = [
 
 function formatSpend(usd: number) {
   if (!Number.isFinite(usd)) return '—'
-  if (usd >= 100) return `$${Math.round(usd).toLocaleString('en-US')}`
-  if (usd >= 1) return `$${usd.toFixed(2)}`
-  return `$${usd.toFixed(3)}`
+  return formatIdr(usd)
 }
 
 function cheaperTimes(official: number, ours: number) {
@@ -159,7 +158,7 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
                 <div className="lp-model-btn-meta">
                   {selected ? (
                     <span className="lp-model-price-badge">
-                      ${selectedInput.toFixed(2)} / ${selectedOutput.toFixed(2)}
+                      {formatIdrCompact(selectedInput)} / {formatIdrCompact(selectedOutput)}
                     </span>
                   ) : null}
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`lp-chevron ${modelOpen ? 'is-open' : ''}`}>
@@ -207,7 +206,7 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
                             </div>
                           </div>
                           <span className="lp-model-cost">
-                            ${(Number(m.inputDollarsPer1M ?? m.dollarsPer1M) || 0).toFixed(2)} / ${(Number(m.outputDollarsPer1M ?? m.dollarsPer1M) || Number(m.inputDollarsPer1M ?? m.dollarsPer1M) || 0).toFixed(2)}
+                            {formatIdrCompact(Number(m.inputDollarsPer1M ?? m.dollarsPer1M) || 0)} / {formatIdrCompact(Number(m.outputDollarsPer1M ?? m.dollarsPer1M) || Number(m.inputDollarsPer1M ?? m.dollarsPer1M) || 0)}
                           </span>
                         </button>
                       )
@@ -232,7 +231,7 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
               onChange={(e) => setMillions(Number(e.target.value))}
               className="lp-deck-slider"
               style={{
-                background: `linear-gradient(to right, #b388ff 0%, #818cf8 ${millions}%, rgba(255, 255, 255, 0.08) ${millions}%, rgba(255, 255, 255, 0.08) 100%)`,
+                background: `linear-gradient(to right, #2f6bff 0%, #ffb020 ${millions}%, rgba(255, 255, 255, 0.08) ${millions}%, rgba(255, 255, 255, 0.08) 100%)`,
               }}
             />
             <div className="lp-deck-preset-pills">
@@ -344,14 +343,14 @@ export function Landing() {
       {/* Header */}
       <header className="lp-header">
         <div className="lp-header-inner">
-          <a href="/" className="lp-brand" target="_blank" rel="noreferrer">
+          <a href="/" className="lp-brand">
             <img src="/brand/mark.png" alt="" />
             <span><BrandName /></span>
           </a>
           <nav className="lp-nav">
-            <a href="/models" target="_blank" rel="noreferrer">Models</a>
-            <a href="/docs" target="_blank" rel="noreferrer">Documentation</a>
-            <a href="/status" target="_blank" rel="noreferrer">Status</a>
+            <a href="/models">Models</a>
+            <a href="/docs">Documentation</a>
+            <a href="/status">Status</a>
 
           </nav>
           <div className="lp-header-actions">
@@ -386,15 +385,15 @@ export function Landing() {
               ) : null}
             </div>
             {loggedIn ? (
-              <a className="btn btn-primary" href="/overview" target="_blank" rel="noreferrer">
+              <a className="btn btn-primary" href="/overview">
                 Open dashboard
               </a>
             ) : (
               <>
-                <a className="btn btn-ghost lp-btn-login" href="/login" target="_blank" rel="noreferrer">
+                <a className="btn btn-ghost lp-btn-login" href="/login">
                   Log in
                 </a>
-                <a className="btn btn-primary" href="/register" target="_blank" rel="noreferrer">
+                <a className="btn btn-primary" href="/register">
                   Register
                 </a>
               </>
@@ -430,10 +429,10 @@ export function Landing() {
           </div>
 
           <div className="lp-hero-cta">
-            <a className="btn btn-primary btn-lg lp-hero-btn-main" href={loggedIn ? '/overview' : '/register'} target="_blank" rel="noreferrer">
+            <a className="btn btn-primary btn-lg lp-hero-btn-main" href={loggedIn ? '/overview' : '/register'}>
               {loggedIn ? 'Open dashboard' : 'Get free API key'}
             </a>
-            <a className="btn btn-secondary btn-lg" href="/models" target="_blank" rel="noreferrer">
+            <a className="btn btn-secondary btn-lg" href="/models">
               Explore models
             </a>
           </div>

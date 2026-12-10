@@ -4,6 +4,7 @@ import { officialPriceForModel } from '../../shared/officialPrices'
 import { providerSlug } from '../lib/providerStyle'
 import { ProviderIcon } from './ProviderIcon'
 import { BrandName } from '../components/BrandName'
+import { formatIdr } from '../lib/currency'
 
 export type PublicPlan = {
   key: string
@@ -27,9 +28,7 @@ export type PublicModelPrice = {
 function formatUsd(value: number) {
   if (!Number.isFinite(value)) return '—'
   if (value <= 0) return 'Free'
-  if (value >= 1) return Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`
-  const text = value.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')
-  return `$${text}`
+  return formatIdr(value)
 }
 
 function formatOfficial(min: number, max?: number) {
@@ -114,10 +113,10 @@ export function PriceCompare({ models }: { models: PublicModelPrice[] }) {
 export function PricingCtas({ loggedIn }: { loggedIn: boolean }) {
   return (
     <div className="lp-pricing-cta">
-      <Link className="btn btn-primary" to={loggedIn ? '/subscriptions' : '/register'} target="_blank" rel="noreferrer">
+      <Link className="btn btn-primary" to={loggedIn ? '/subscriptions' : '/register'}>
         {loggedIn ? 'View subscriptions' : 'Create account'}
       </Link>
-      <Link className="btn btn-secondary" to="/pricing" target="_blank" rel="noreferrer">
+      <Link className="btn btn-secondary" to="/pricing">
         Full price list
       </Link>
     </div>

@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(900px 420px at 80% -10%, rgba(179, 136, 255, 0.08), transparent 55%),
+    radial-gradient(900px 420px at 80% -10%, rgba(47, 107, 255, 0.08), transparent 55%),
     var(--bg, #1c1f24);
   color: var(--text, #e9ecef);
 }
@@ -102,9 +102,9 @@
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #b388ff;
-  background: rgba(179, 136, 255, 0.12);
-  border: 1px solid rgba(179, 136, 255, 0.28);
+  color: #2f6bff;
+  background: rgba(47, 107, 255, 0.12);
+  border: 1px solid rgba(47, 107, 255, 0.28);
 }
 
 .pub-legal h1 {
@@ -142,7 +142,7 @@
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.04em;
-  color: #b388ff;
+  color: #2f6bff;
   padding-top: 3px;
 }
 
@@ -178,7 +178,7 @@
 }
 
 .pub-legal a {
-  color: #b388ff;
+  color: #2f6bff;
   text-decoration: none;
 }
 

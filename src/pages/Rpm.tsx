@@ -4,6 +4,7 @@ import { userApi, type RpmState } from '../auth/userApi'
 import { useToast } from '../components/Toast'
 
 import { lockPageScroll } from '../lib/scrollLock'
+import { formatIdr } from '../lib/currency'
 import { type RpmCatalogPlan } from '../../shared/rpm'
 import './Rpm.css'
 
@@ -24,8 +25,7 @@ const RPM_TIERS: Record<number, { planId: string; cardPrice: string; cryptoPrice
 }
 
 function formatPrice(cents: number) {
-  const dollars = cents / 100
-  return Number.isInteger(dollars) ? `$${dollars}` : `$${dollars.toFixed(2)}`
+  return formatIdr(cents / 100)
 }
 
 function formatUntil(iso: string | null | undefined) {

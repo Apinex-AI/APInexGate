@@ -29,28 +29,28 @@
 }
 
 :root {
-  --bg: #1c1f24;
-  --bg-elevated: #23272e;
-  --surface: #282c34;
-  --surface-hover: #2f343e;
-  --surface-active: #353b46;
+  --bg: #0e1330;
+  --bg-elevated: #131a3b;
+  --surface: #1a2140;
+  --surface-hover: #222a4f;
+  --surface-active: #2a335c;
   --border: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.12);
-  --text: #e9ecef;
-  --text-secondary: #a0a6b0;
-  --text-muted: #6d7480;
-  --accent: #b388ff;
-  --accent-hover: #c9a8ff;
-  --accent-pressed: #9a6ef0;
-  --accent-soft: rgba(179, 136, 255, 0.12);
-  --accent-glow: rgba(179, 136, 255, 0.22);
+  --text: #eef1f8;
+  --text-secondary: #aeb6d6;
+  --text-muted: #7c86a8;
+  --accent: #2f6bff;
+  --accent-hover: #5a8bff;
+  --accent-pressed: #1e4fd6;
+  --accent-soft: rgba(47, 107, 255, 0.14);
+  --accent-glow: rgba(47, 107, 255, 0.3);
   --danger: #ef5c5c;
   --danger-soft: rgba(239, 92, 92, 0.12);
-  --warning: #e8b339;
-  --info: #5b9fd4;
+  --warning: #ffb020;
+  --info: #5b8bff;
   /* Provider tints — soft, readable on dark UI */
-  --prov-free: #b388ff;
-  --prov-free-soft: rgba(179, 136, 255, 0.14);
+  --prov-free: #ffb020;
+  --prov-free-soft: rgba(255, 176, 32, 0.14);
   --prov-openai: #7eb6f6;
   --prov-openai-soft: rgba(96, 165, 250, 0.14);
   --prov-anthropic: #e8a36a;
@@ -62,7 +62,7 @@
   --prov-deepseek: #6ec8ff;
   --prov-deepseek-soft: rgba(56, 189, 248, 0.14);
   --prov-zhipu: #b7a6ff;
-  --prov-zhipu-soft: rgba(167, 139, 250, 0.14);
+  --prov-zhipu-soft: rgba(90, 139, 255, 0.14);
   --prov-grok: #f0f3f7;
   --prov-grok-soft: rgba(255, 255, 255, 0.08);
   --prov-tencent: #388bfd;
@@ -165,11 +165,11 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(1100px 640px at 8% -14%, rgba(179, 136, 255, 0.13), transparent 56%),
-    radial-gradient(900px 520px at 96% -6%, rgba(167, 139, 250, 0.11), transparent 52%),
+    radial-gradient(1100px 640px at 8% -14%, rgba(47, 107, 255, 0.13), transparent 56%),
+    radial-gradient(900px 520px at 96% -6%, rgba(90, 139, 255, 0.11), transparent 52%),
     radial-gradient(760px 480px at 86% 22%, rgba(251, 146, 60, 0.08), transparent 55%),
     radial-gradient(700px 420px at 36% 4%, rgba(234, 179, 8, 0.06), transparent 52%),
-    radial-gradient(640px 380px at 50% 100%, rgba(179, 136, 255, 0.04), transparent 55%),
+    radial-gradient(640px 380px at 50% 100%, rgba(47, 107, 255, 0.04), transparent 55%),
     linear-gradient(180deg, #20252c 0%, var(--bg) 38%);
 }
 
@@ -303,18 +303,18 @@ img[src='/brand/mark.png'] {
 
 .btn-primary {
   border: 0;
-  color: #071018;
-  background: linear-gradient(180deg, #dcc4ff 0%, #b388ff 55%, #9a6ef0 100%);
+  color: #ffffff;
+  background: linear-gradient(180deg, #5a8bff 0%, #2f6bff 55%, #1e4fd6 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 8px 22px rgba(179, 136, 255, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 22px rgba(47, 107, 255, 0.32);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #ead9ff 0%, #c9a8ff 55%, #a78bfa 100%);
+  background: linear-gradient(180deg, #7fa5ff 0%, #5a8bff 55%, #2456d6 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 12px 28px rgba(179, 136, 255, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 28px rgba(47, 107, 255, 0.4);
 }
 
 .btn-primary:active {

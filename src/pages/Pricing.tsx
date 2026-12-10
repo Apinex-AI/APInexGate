@@ -14,6 +14,7 @@ type PublicPlan = {
 }
 import { BrandName } from '../components/BrandName'
 import { providerSlug } from '../lib/providerStyle'
+import { formatIdr } from '../lib/currency'
 
 import { PublicChrome } from '../components/PublicChrome'
 import { ProviderIcon } from '../components/ProviderIcon'
@@ -109,7 +110,7 @@ export function PricingPage() {
   }, [models, provider, search])
 
   return (
-    <PublicChrome newTab>
+    <PublicChrome>
       <div className="pricing-page-wrap">
         {/* Hero Header */}
         <header className="pricing-hero-head">
@@ -130,16 +131,16 @@ export function PricingPage() {
                 <strong>{plan.label}</strong>
                 <em>{plan.days} day{plan.days === 1 ? '' : 's'}</em>
                 <b>{plan.kind === 'unlimited' ? 'Unlimited' : formatTokenCount(plan.tokenLimit ?? 0)}</b>
-                <span>${Number.isInteger(plan.priceUsd) ? plan.priceUsd : plan.priceUsd.toFixed(2)}</span>
+                <span>{formatIdr(plan.priceUsd)}</span>
               </article>
             ))}
           </div>
           <div className="pricing-action-bar">
             <div className="pricing-action-btns">
-              <Link className="btn btn-primary" to="/register" target="_blank" rel="noreferrer">
+              <Link className="btn btn-primary" to="/register">
                 Get started
               </Link>
-              <Link className="btn btn-secondary" to="/subscriptions" target="_blank" rel="noreferrer">
+              <Link className="btn btn-secondary" to="/subscriptions">
                 View subscriptions
               </Link>
             </div>
