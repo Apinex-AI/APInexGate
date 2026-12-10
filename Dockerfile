@@ -19,8 +19,13 @@ RUN npm run build \
 FROM node:22-bookworm-slim AS runtime
 WORKDIR /app
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends nginx ca-certificates \
+  && rm -rf /var/lib/apt/lists/* \
+  && rm -f /etc/nginx/sites-enabled/default
+
 ENV NODE_ENV=production \
-    HOST=0.0.0.0 \
+    HOST=127.0.0.1 \
     PORT=8787 \
     DB_PATH=/data/gateway.sqlite \
     DATA_DIR=/data \
@@ -30,13 +35,16 @@ COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/dist-server ./dist-server
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/start.sh /usr/local/bin/start.sh
 
-RUN mkdir -p /data /data/activity-logs
+RUN chmod +x /usr/local/bin/start.sh \
+  && mkdir -p /data /data/activity-logs
 
 VOLUME ["/data"]
-EXPOSE 8787
+EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD ["node", "-e", "const p=process.env.PORT||8787;fetch(`http://127.0.0.1:${p}/api/health`).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  CMD node -e "fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["node", "/app/dist-server/index.js"]
+CMD ["/usr/local/bin/start.sh"]
