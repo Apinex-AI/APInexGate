@@ -36,6 +36,7 @@ import {
   providerForTokenWeight,
   publicProviderKey,
   syncAllProviderKeys,
+  syncApinexCatalogWithMarkup,
   syncProviderKey,
   type ModelCategory,
 } from './providerKeys.js'
@@ -2369,6 +2370,33 @@ export async function registerRoutes(app: FastifyInstance) {
       return reply
         .code(400)
         .send({ error: reason instanceof Error ? reason.message : 'Unable to import APInex models' })
+    }
+  })
+
+  app.post<{ Body: { markupPct?: number } }>('/api/admin/models/sync-catalog', async (request, reply) => {
+    const actor = requireAuth(request, reply)
+    if (!actor) return
+    const markupPct = Number(request.body.markupPct)
+    if (!Number.isFinite(markupPct) || markupPct < 0 || markupPct > 100) {
+      return reply.code(400).send({ error: 'markupPct must be a number between 0 and 100' })
+    }
+    try {
+      const result = await syncApinexCatalogWithMarkup(markupPct)
+      db.prepare(
+        'INSERT INTO audit_logs (id, actor_email, action, target, metadata_json, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+      ).run(
+        id('audit'),
+        actor.email,
+        'models.synced_markup',
+        'apinex',
+        JSON.stringify(result),
+        nowIso(),
+      )
+      return { ok: true, ...result }
+    } catch (reason) {
+      return reply
+        .code(400)
+        .send({ error: reason instanceof Error ? reason.message : 'Unable to sync catalog' })
     }
   })
 

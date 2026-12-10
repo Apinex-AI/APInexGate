@@ -114,6 +114,11 @@ export const adminApi = {
       '/api/admin/models/import-apinex',
       { method: 'POST' },
     ),
+  syncCatalogWithMarkup: (markupPct: number) =>
+    request<{ ok: boolean; imported: number; repriced: number; total: number; markupPct: number }>(
+      '/api/admin/models/sync-catalog',
+      { method: 'POST', body: JSON.stringify({ markupPct }) },
+    ),
   refreshModelStatus: (id: string) =>
     request<{ ok: boolean; health: AdminModel['health']; healthCheckedAt: string | null }>(
       `/api/admin/models/${encodeURIComponent(id)}/refresh-status`,

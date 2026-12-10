@@ -1092,3 +1092,53 @@ export async function importApinexCatalogModels(): Promise<{
   tx(models)
   return { imported, updated, total: models.length }
 }
+
+/**
+ * Re-imports the APInex catalog and sets every paid model's retail price to
+ * base upstream price × (1 + markup%). Prices are always recomputed from the
+ * upstream base, so repeated syncs never compound the markup.
+ */
+export async function syncApinexCatalogWithMarkup(markupPct: number): Promise<{
+  imported: number
+  repriced: number
+  total: number
+  markupPct: number
+}> {
+  const pct = Number.isFinite(markupPct) ? Math.min(Math.max(markupPct, 0), 100) : 0
+  const factor = 1 + pct / 100
+  const imported = await importApinexCatalogModels()
+  const models = await fetchCatalogModels('Free', 'apinex')
+
+  const readExisting = db.prepare(
+    `SELECT id, provider, input_price_micros, output_price_micros FROM model_catalog WHERE id = ?`,
+  )
+  const updatePrices = db.prepare(
+    `UPDATE model_catalog SET input_price_micros = ?, output_price_micros = ? WHERE id = ?`,
+  )
+
+  let repriced = 0
+  const tx = db.transaction((items: CatalogModel[]) => {
+    for (const item of items) {
+      if (!isValidModelId(item.id)) continue
+      const allowFree = item.allowFree !== false
+      const isFree = allowFree && (item.provider === 'Free' || item.id.startsWith('free/'))
+      if (isFree) continue
+      const row = readExisting.get(item.id) as
+        | { id: string; provider: string; input_price_micros: number; output_price_micros: number }
+        | undefined
+      if (!row || row.provider === 'Free') continue
+
+      const baseInput = item.inputPrice > 0 ? item.inputPrice : 0.1
+      const isJev = item.provider === 'Jev Group' || isDecisionCatalogModelId(item.id)
+      const baseOutput = isJev && item.outputPrice === 0 ? 0 : (item.outputPrice ?? baseInput)
+      const inputMicros = Math.max(10_000, Math.round(baseInput * factor * 1_000_000))
+      const outputMicros = baseOutput > 0 ? Math.max(10_000, Math.round(baseOutput * factor * 1_000_000)) : 0
+      if (inputMicros === row.input_price_micros && outputMicros === row.output_price_micros) continue
+      updatePrices.run(inputMicros, outputMicros, item.id)
+      repriced += 1
+    }
+  })
+  tx(models)
+
+  return { imported: imported.imported, repriced, total: models.length, markupPct: pct }
+}
