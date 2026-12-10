@@ -9,6 +9,10 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+ARG SITE_NAME=Tokenation
+ARG SITE_URL=http://127.0.0.1:5173
+ENV SITE_NAME=$SITE_NAME \
+    SITE_URL=$SITE_URL
 RUN npm run build \
   && npm prune --omit=dev
 
