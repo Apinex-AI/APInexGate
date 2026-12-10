@@ -94,6 +94,9 @@ export function sanitizeJsonControlCharacters(str: string): string {
 
 app.addContentTypeParser('application/json', { parseAs: 'string' }, (request, body, done) => {
   const raw = !body ? '' : (body as string)
+  if (request.url.split('?')[0] === '/api/payments/poketo/webhook') {
+    ;(request as unknown as { rawBody?: string }).rawBody = raw
+  }
   if (!raw) {
     done(null, {})
     return

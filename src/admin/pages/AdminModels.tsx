@@ -80,7 +80,7 @@ export function AdminModels() {
   const [activeRoute, setActiveRoute] = useState(0)
   const [statusRefreshing, setStatusRefreshing] = useState<Set<string>>(new Set())
   const [syncOpen, setSyncOpen] = useState(false)
-  const [markupInput, setMarkupInput] = useState('17')
+  const [markupInput, setMarkupInput] = useState('15')
   const [syncResult, setSyncResult] = useState<{ imported: number; repriced: number; total: number } | null>(null)
 
   const refresh = () => {
@@ -542,7 +542,7 @@ export function AdminModels() {
               onChange={(event) => setMarkupInput(event.target.value)}
             />
             <p className="field-hint">
-              Example: 17% turns an upstream $1.00 / 1M into $1.17 / 1M. Free models stay free.
+              Example: 15% turns an upstream $1.00 / 1M into $1.15 / 1M. Free models stay free.
               Manual price edits will be overwritten.
             </p>
           </div>

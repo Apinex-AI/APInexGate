@@ -177,6 +177,20 @@
   font-weight: 650;
 }
 
+.pub-code {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  white-space: pre;
+}
+
 .pub-legal a {
   color: #2f6bff;
   text-decoration: none;

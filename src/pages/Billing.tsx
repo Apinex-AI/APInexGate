@@ -3,56 +3,77 @@ import { useToast } from '../components/Toast'
 import {
   userApi,
   type BillingConfig,
+  type PoketoPayment,
 } from '../auth/userApi'
-import { formatUsdBalance, formatUsdExact } from '../../shared/billing'
+import { formatUsdBalance, formatUsdExact, usdFromTokens } from '../../shared/billing'
+import { formatIdr } from '../lib/currency'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import './Billing.css'
 
-const FALLBACK_PRESETS = [500, 1000, 2000, 5000]
+const FALLBACK_PRESETS_IDR = [10_000, 25_000, 50_000, 100_000, 250_000]
+const FALLBACK_MIN_IDR = 10_000
+const FALLBACK_MAX_IDR = 10_000_000
+const FALLBACK_RATE = 19_000
 
-function formatCountdown(expiresAt: string, now: number) {
-  const left = Math.max(0, Date.parse(expiresAt) - now)
-  const total = Math.floor(left / 1000)
-  const days = Math.floor(total / 86400)
-  const hours = Math.floor((total % 86400) / 3600)
-  const minutes = Math.floor((total % 3600) / 60)
-  const seconds = total % 60
-  const pad = (n: number) => String(n).padStart(2, '0')
-  if (days > 0) return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
-  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+function formatRupiah(idr: number) {
+  return `Rp${Math.round(idr).toLocaleString('id-ID')}`
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  pending: 'Waiting for payment',
+  paid: 'Paid',
+  expired: 'Expired',
+  cancelled: 'Cancelled',
+  refunded: 'Refunded',
+}
+
+function formatDate(value: string) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value.slice(0, 10)
+  return date.toLocaleString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
+function hoursLeft(payment: PoketoPayment) {
+  const left = Date.parse(payment.expiresAt) - Date.now()
+  if (!Number.isFinite(left) || left <= 0) return null
+  return Math.max(1, Math.ceil(left / 3_600_000))
 }
 
 export function Billing() {
   const { user, refresh } = useCustomer()
   const { toast } = useToast()
   const [config, setConfig] = useState<BillingConfig | null>(null)
-  const [amount, setAmount] = useState('')
-  const [watchPaymentId, setWatchPaymentId] = useState<string | null>(null)
+  const [amount, setAmount] = useState('10000')
+  const [busy, setBusy] = useState(false)
+  const [watchId, setWatchId] = useState<string | null>(null)
   const [banner, setBanner] = useState<string | null>(null)
+  const [history, setHistory] = useState<PoketoPayment[]>([])
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const [now, setNow] = useState(() => Date.now())
+  const presets = useMemo(() => config?.presetsIdr ?? FALLBACK_PRESETS_IDR, [config])
+  const minIdr = config?.minTopupIdr ?? FALLBACK_MIN_IDR
+  const maxIdr = config?.maxTopupIdr ?? FALLBACK_MAX_IDR
+  const idrPerUsd = config?.idrPerUsd ?? FALLBACK_RATE
+  const gatewayEnabled = config?.poketo?.enabled ?? false
 
-  const presets = useMemo(() => config?.presets ?? FALLBACK_PRESETS, [config])
-  const minTopupDollars = useMemo(() => (config?.minTopupCents ?? 100) / 100, [config?.minTopupCents])
   const numAmount = Number(amount)
-  const isAmountValid = Number.isFinite(numAmount) && numAmount >= minTopupDollars && numAmount <= 100_000
-  const isAmountBelowMin = amount.trim() !== '' && Number.isFinite(numAmount) && numAmount < minTopupDollars
+  const isAmountValid = Number.isInteger(numAmount) && numAmount >= minIdr && numAmount <= maxIdr
+  const isAmountBelowMin = amount.trim() !== '' && Number.isFinite(numAmount) && numAmount < minIdr
+
+  const creditUsd = isAmountValid ? numAmount / idrPerUsd : 0
   const promoBonusPct = config?.promoBoost?.bonusPct ?? 0
-  const promoExpiresAt = config?.promoBoost?.expiresAt ?? null
+  const bonusUsd = promoBonusPct > 0 ? (creditUsd * promoBonusPct) / 100 : 0
+  const totalUsd = creditUsd + bonusUsd
 
-  useEffect(() => {
-    if (!promoExpiresAt) return
-    const timer = window.setInterval(() => setNow(Date.now()), 1000)
-    return () => window.clearInterval(timer)
-  }, [promoExpiresAt])
-
-  const bonusUsd = promoBonusPct > 0 && isAmountValid ? Number(((numAmount * promoBonusPct) / 100).toFixed(2)) : 0
-  const totalUsdToCredit = isAmountValid ? numAmount + bonusUsd : 0
-
-  const refreshPayments = useCallback(async () => {
-    const data = await userApi.billingPayments()
+  const refreshHistory = useCallback(async () => {
+    const data = await userApi.poketoPayments()
+    setHistory(data.payments)
     return data.payments
   }, [])
 
@@ -63,47 +84,28 @@ export function Billing() {
       .then((billingConfig) => {
         if (cancelled) return
         setConfig(billingConfig)
-        const first = billingConfig.presets[0]
-        if (first) setAmount(String(first / 100))
+        if (billingConfig.presetsIdr?.[0]) setAmount(String(billingConfig.presetsIdr[0]))
       })
       .catch((reason) => {
         toast(reason instanceof Error ? reason.message : 'Could not load billing', 'error')
       })
+    void refreshHistory().catch(() => undefined)
     return () => {
       cancelled = true
     }
-  }, [toast])
+  }, [refreshHistory, toast])
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const paymentId = params.get('payment')
-    const paid = params.get('paid') === '1'
-    const canceled = params.get('canceled') === '1'
+    if (!paymentId) return
+    setWatchId(paymentId)
+    setBanner('Payment page opened — waiting for confirmation from Poketo…')
+    void refreshHistory().catch(() => undefined)
+  }, [refreshHistory])
 
-    if (canceled || params.get('status') === 'canceled' || params.get('status') === 'failed') {
-      toast('Payment canceled', 'info')
-      setBanner(null)
-      window.history.replaceState({}, '', '/billing')
-      return
-    }
-
-    if (paid || paymentId) {
-      setWatchPaymentId(paymentId)
-      setBanner(
-        paymentId
-          ? 'Payment detected — waiting for blockchain confirmation and automatic credit…'
-          : 'Payment received — balance updates after confirmation',
-      )
-      toast('Payment flow returned — watching for credit…')
-      void refresh()
-      void refreshPayments().catch(() => undefined)
-      window.history.replaceState({}, '', paymentId ? `/billing?payment=${encodeURIComponent(paymentId)}` : '/billing')
-    }
-  }, [refresh, refreshPayments, toast])
-
-  // Poll only while waiting on a specific payment — one status call, not me+payments spam.
   useEffect(() => {
-    if (!watchPaymentId) {
+    if (!watchId) {
       if (pollRef.current) {
         clearInterval(pollRef.current)
         pollRef.current = null
@@ -116,20 +118,18 @@ export function Billing() {
       if (inFlight) return
       inFlight = true
       try {
-        void refresh()
-        const list = await refreshPayments()
-        const row = list.find((payment) => payment.id === watchPaymentId || payment.orderId === watchPaymentId)
-        if (!row) return
-        if (row.uiStatus === 'credited' || row.creditedAt) {
-          setBanner(`Credited +$${(row.amountUsd ?? row.amountCents / 100).toFixed(2)}`)
-          toast('Balance credited', 'info')
-          setWatchPaymentId(null)
+        const { payment } = await userApi.poketoPayment(watchId)
+        if (payment.creditedAt) {
+          setBanner(`Balance credited: +${formatUsdExact(payment.creditsUsdCents / 100)}`)
+          toast('Top-up credited to your wallet', 'info')
+          setWatchId(null)
           void refresh()
-        } else if (row.uiStatus === 'confirming') {
-          setBanner('Waiting blockchain confirmations…')
-        } else if (row.uiStatus === 'failed' || row.uiStatus === 'expired') {
-          setBanner(row.statusLabel)
-          setWatchPaymentId(null)
+          void refreshHistory().catch(() => undefined)
+          window.history.replaceState({}, '', '/billing')
+        } else if (payment.status === 'expired' || payment.status === 'cancelled') {
+          setBanner(`Payment ${payment.status}. Create a new one to try again.`)
+          setWatchId(null)
+          void refreshHistory().catch(() => undefined)
         }
       } catch {
         // keep polling quietly
@@ -139,17 +139,33 @@ export function Billing() {
     }
 
     void tick()
-    void refresh()
     pollRef.current = setInterval(() => {
       void tick()
-    }, 1_000)
+    }, 4_000)
     return () => {
       if (pollRef.current) clearInterval(pollRef.current)
       pollRef.current = null
     }
-  }, [refresh, refreshPayments, toast, watchPaymentId])
+  }, [refresh, refreshHistory, toast, watchId])
 
+  async function startPayment() {
+    if (!isAmountValid || busy) return
+    setBusy(true)
+    try {
+      const { payment } = await userApi.createPoketoTopup(numAmount)
+      if (payment.paymentUrl) {
+        window.location.assign(payment.paymentUrl)
+        return
+      }
+      toast('Payment created, but no payment URL was returned', 'error')
+    } catch (reason) {
+      toast(reason instanceof Error ? reason.message : 'Could not start payment', 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
 
+  const walletUsd = usdFromTokens(user.balanceTokens)
 
   return (
     <div className="page billing-page">
@@ -163,129 +179,157 @@ export function Billing() {
 
       <div className="billing-layout">
         <section className="card billing-main-card">
-          {/* Futuristic Wallet Status Bar */}
           <div className="topup-wallet-bar">
             <div className="topup-wallet-meta">
               <span className="topup-wallet-tag">
-                <span className="live-pulse-dot" /> Current Balance
+                <span className="live-pulse-dot" /> Current balance
               </span>
               <div className="topup-wallet-amount">
                 <strong>{formatUsdBalance(user.balanceTokens)}</strong>
+                <small className="topup-wallet-sub">≈ {formatIdr(walletUsd)}</small>
               </div>
             </div>
           </div>
 
-          {/* Amount Selection */}
           <div className="topup-card-section">
             <div className="section-block-header">
-              <h2>Amount (USD)</h2>
+              <h2>Top-up amount (IDR)</h2>
             </div>
 
             <div className="amount-input-group">
-              <span className="amount-currency-symbol">$</span>
+              <span className="amount-currency-symbol">Rp</span>
               <input
                 type="number"
-                inputMode="decimal"
-                min={minTopupDollars}
-                max={100000}
-                step="any"
-                placeholder={String(minTopupDollars)}
+                inputMode="numeric"
+                min={minIdr}
+                max={maxIdr}
+                step={1000}
+                placeholder={String(minIdr)}
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 className={`amount-custom-input ${isAmountBelowMin ? 'is-invalid' : ''}`}
-                aria-label="Top-up amount in USD"
+                aria-label="Top-up amount in Rupiah"
               />
-              <span className="amount-currency-tag">USD</span>
+              <span className="amount-currency-tag">IDR</span>
             </div>
 
             {isAmountBelowMin ? (
               <p className="amount-warn-hint" role="alert">
-                ⚠️ Minimum top-up is ${minTopupDollars.toFixed(2)}
+                Minimum top-up is {formatRupiah(minIdr)} (payment gateway minimum).
               </p>
             ) : null}
 
             <div className="amount-grid">
-              {presets.map((cents) => {
-                const dollars = cents / 100
-                const label = Number.isInteger(dollars) ? `$${dollars}` : `$${dollars.toFixed(2)}`
-                return (
-                  <button
-                    key={cents}
-                    type="button"
-                    className={`amount-chip ${Number(amount) === dollars ? 'is-active' : ''}`}
-                    onClick={() => setAmount(String(dollars))}
-                  >
-                    {label}
-                  </button>
-                )
-              })}
+              {presets.map((idr) => (
+                <button
+                  key={idr}
+                  type="button"
+                  className={`amount-chip ${Number(amount) === idr ? 'is-active' : ''}`}
+                  onClick={() => setAmount(String(idr))}
+                >
+                  {formatRupiah(idr)}
+                </button>
+              ))}
             </div>
 
-            {promoBonusPct > 0 && isAmountValid ? (
-              <div className="promo-topup-bonus" role="status">
-                <div className="promo-bonus-copy">
-                  <span>
-                    <strong>Promo bonus active</strong>: +{promoBonusPct}% extra balance added automatically.
-                    <em>+{formatUsdExact(bonusUsd)} bonus = {formatUsdExact(totalUsdToCredit)} total</em>
-                  </span>
-                </div>
-                {promoExpiresAt ? (
-                  <small className="promo-bonus-timer">
-                    Ends in {formatCountdown(promoExpiresAt, now)}
-                  </small>
-                ) : null}
-              </div>
-            ) : null}
+            <div className="topup-credit-preview">
+              <span>You will receive</span>
+              <strong>{formatUsdExact(totalUsd)}</strong>
+              <small>
+                at fixed {formatRupiah(idrPerUsd)} / $1
+                {promoBonusPct > 0
+                  ? ` · includes +${promoBonusPct}% promo bonus (${formatUsdExact(bonusUsd)})`
+                  : ''}
+              </small>
+            </div>
           </div>
 
-          {/* Payment Method */}
           <div className="topup-card-section">
-            <h2>Payment Method</h2>
+            <h2>Payment method</h2>
             <div className="method-grid">
               <button
                 type="button"
-                className="method-card"
-                disabled
-                title="Crypto payments are currently disabled"
-                style={{ opacity: 0.5, cursor: 'not-allowed' }}
+                className="method-card is-selected"
+                disabled={!gatewayEnabled}
+                title={gatewayEnabled ? 'Pay with QRIS, e-wallet or virtual account via Poketo' : 'Payment gateway is not configured yet'}
+                style={!gatewayEnabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
               >
                 <div className="method-info">
                   <span className="rpm-method-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9.5" />
-                      <path d="M8.5 8h4.5a2 2 0 0 1 0 4H8.5m0 0H14a2 2 0 0 1 0 4H8.5" />
-                      <path d="M8.5 6.5v11" />
-                      <path d="M11 5v2m0 10v2m3-14v2m0 10v2" />
+                      <rect x="3" y="3" width="7" height="7" rx="1" />
+                      <rect x="14" y="3" width="7" height="7" rx="1" />
+                      <rect x="3" y="14" width="7" height="7" rx="1" />
+                      <path d="M14 14h3v3h-3zM20 14v3M17 20h4M14 20h.01" />
                     </svg>
-                    Crypto Gateway (Disabled)
+                    QRIS · Virtual Account · E-wallet
                   </span>
-                  <small>Payments disabled — configure your crypto gateway</small>
-                </div>
-              </button>
-              <button
-                type="button"
-                className="method-card"
-                disabled
-                title="Card payments are currently disabled"
-                style={{ opacity: 0.5, cursor: 'not-allowed' }}
-              >
-                <div className="method-info">
-                  <span className="rpm-method-title">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect x="2" y="5" width="20" height="14" rx="2" />
-                      <line x1="2" y1="10" x2="22" y2="10" />
-                    </svg>
-                    Card / Pay (Disabled)
-                  </span>
-                  <small>Payments disabled — configure your card gateway</small>
+                  <small>
+                    {gatewayEnabled
+                      ? 'Instant confirmation, Rupiah, via Poketo'
+                      : 'Payment gateway is not configured yet'}
+                  </small>
                 </div>
               </button>
             </div>
+            <p className="topup-fee-note">
+              Payment provider fees are added by Poketo at checkout. Your wallet is credited in full
+              after the payment is confirmed.
+            </p>
           </div>
 
-          <button className="btn btn-primary btn-lg pay-btn" type="button" disabled>
-            Payments disabled (configure provider)
+          <button
+            className="btn btn-primary btn-lg pay-btn"
+            type="button"
+            disabled={!gatewayEnabled || !isAmountValid || busy}
+            onClick={() => void startPayment()}
+          >
+            {busy
+              ? 'Creating payment…'
+              : !gatewayEnabled
+                ? 'Payment gateway not configured'
+                : `Pay ${isAmountValid ? formatRupiah(numAmount) : 'with Poketo'}`}
           </button>
+        </section>
+
+        <section className="card billing-history-card">
+          <div className="section-block-header">
+            <h2>Top-up history</h2>
+            <button className="btn btn-ghost btn-sm" type="button" onClick={() => void refreshHistory()}>
+              Refresh
+            </button>
+          </div>
+          {history.length === 0 ? (
+            <p className="billing-history-empty">No top-ups yet.</p>
+          ) : (
+            <ul className="billing-history-list">
+              {history.map((payment) => {
+                const open =
+                  payment.status === 'pending' && payment.paymentUrl && hoursLeft(payment) != null
+                return (
+                  <li key={payment.id} className="billing-history-row">
+                    <div className="billing-history-main">
+                      <strong>{formatRupiah(payment.amountIdr)}</strong>
+                      <small>
+                        {formatUsdExact(payment.creditsUsdCents / 100)} credit ·{' '}
+                        {formatDate(payment.createdAt)}
+                      </small>
+                    </div>
+                    <div className="billing-history-side">
+                      <span className={`billing-status-chip status-${payment.creditedAt ? 'paid' : payment.status}`}>
+                        {STATUS_LABEL[payment.creditedAt ? 'paid' : payment.status] ?? payment.status}
+                      </span>
+                      {open ? (
+                        <a className="btn btn-secondary btn-sm" href={payment.paymentUrl!}>
+                          Open
+                        </a>
+                      ) : null}
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
         </section>
       </div>
     </div>

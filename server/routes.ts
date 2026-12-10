@@ -141,6 +141,19 @@ import {
   statesMatch,
 } from './googleAuth.js'
 import { clientIp, enforceRateLimit, rateLimitKey, RL } from './rateLimit.js'
+import {
+  createPoketoTopup,
+  IDR_PER_USD,
+  listPoketoPayments,
+  MAX_TOPUP_IDR,
+  MIN_TOPUP_IDR,
+  poketoConfigured,
+  poketoEnvironment,
+  poketoWebhookConfigured,
+  processPoketoWebhook,
+  syncPoketoPayment,
+  verifyPoketoSignature,
+} from './poketo.js'
 
 import {
   buildInstallScript,
@@ -1149,7 +1162,21 @@ export async function registerRoutes(app: FastifyInstance) {
     }
 
     const name = request.body.name?.trim() || 'Untitled key'
-    const spendLimitTokens: number | null = null
+    let spendLimitTokens: number | null = null
+    const rawLimit = request.body.spendLimitDollars
+    if (rawLimit != null) {
+      const dollars = Number(rawLimit)
+      if (!Number.isFinite(dollars) || dollars < 0) {
+        return reply.code(400).send({ error: 'Spend limit must be a non-negative USD amount' })
+      }
+      if (dollars > 0) {
+        const cents = Math.round(dollars * 100)
+        if (cents < 1) {
+          return reply.code(400).send({ error: 'Spend limit is too small' })
+        }
+        spendLimitTokens = tokensFromUsdCents(cents)
+      }
+    }
 
     const { secret, prefix, secretHash } = generateApiKeySecret()
     const keyId = id('key')
@@ -1207,6 +1234,65 @@ export async function registerRoutes(app: FastifyInstance) {
       target: request.params.id,
     })
     return { ok: true }
+  })
+
+  app.patch<{
+    Params: { id: string }
+    Body: { spendLimitDollars?: number | null }
+  }>('/api/user/keys/:id/limit', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+
+    const existing = db
+      .prepare(
+        `SELECT id, name, prefix, spend_limit_tokens, spent_tokens, status, created_at, last_used_at
+         FROM api_keys WHERE id = ? AND user_id = ? AND status = 'active'`,
+      )
+      .get(request.params.id, user.id) as
+      | {
+          id: string
+          name: string
+          prefix: string
+          spend_limit_tokens: number | null
+          spent_tokens: number
+          status: string
+          created_at: string
+          last_used_at: string | null
+        }
+      | undefined
+    if (!existing) return reply.code(404).send({ error: 'API key not found' })
+
+    const rawLimit = request.body?.spendLimitDollars
+    let spendLimitTokens: number | null = null
+    if (rawLimit != null) {
+      const dollars = Number(rawLimit)
+      if (!Number.isFinite(dollars) || dollars < 0) {
+        return reply.code(400).send({ error: 'Spend limit must be a non-negative USD amount' })
+      }
+      if (dollars > 0) {
+        const cents = Math.round(dollars * 100)
+        if (cents < 1) {
+          return reply.code(400).send({ error: 'Spend limit is too small' })
+        }
+        spendLimitTokens = tokensFromUsdCents(cents)
+      }
+    }
+
+    db.prepare(`UPDATE api_keys SET spend_limit_tokens = ? WHERE id = ? AND user_id = ?`).run(
+      spendLimitTokens,
+      existing.id,
+      user.id,
+    )
+    logUserActivity({
+      action: 'api_key.limit_updated',
+      userId: user.id,
+      target: existing.id,
+      meta: { spendLimitTokens },
+    })
+
+    return {
+      key: publicApiKey({ ...existing, spend_limit_tokens: spendLimitTokens }),
+    }
   })
 
   app.get('/api/user/models', async (request, reply) => {
@@ -1638,16 +1724,26 @@ export async function registerRoutes(app: FastifyInstance) {
       .filter((cents) => cents >= minTopupCents)
     const promoBoost = getActivePromoBonus(user.id)
     const promoBonusPct = getPromoBonusPct(user.id, 'topup')
+    const gatewayReady = poketoConfigured()
     return {
       minTopupCents,
       presets,
-      configured: false,
-      currency: 'USD',
-      method: 'card',
-      provider: null,
+      configured: gatewayReady,
+      currency: 'IDR',
+      method: 'poketo',
+      provider: gatewayReady ? 'poketo' : null,
       tokensPerUsd: TOKENS_PER_USD,
+      idrPerUsd: IDR_PER_USD,
+      minTopupIdr: MIN_TOPUP_IDR,
+      maxTopupIdr: MAX_TOPUP_IDR,
+      presetsIdr: [10_000, 25_000, 50_000, 100_000, 250_000],
       card: {
         enabled: false,
+      },
+      poketo: {
+        enabled: gatewayReady,
+        environment: poketoEnvironment(),
+        webhookReady: poketoWebhookConfigured(),
       },
       promoBoost:
         promoBonusPct > 0 && promoBoost
@@ -1753,6 +1849,76 @@ export async function registerRoutes(app: FastifyInstance) {
 
   app.post('/api/user/billing/card', async (_request, reply) => {
     return reply.code(400).send({ error: 'Card payments are currently disabled' })
+  })
+
+  app.post<{ Body: { amountIdr?: number } }>('/api/user/billing/poketo', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+
+    if (
+      !enforceRateLimit(
+        reply,
+        rateLimitKey(['topup-poketo', user.id]),
+        RL.topupUserBurst.limit,
+        RL.topupUserBurst.windowMs,
+        'Too many top-up attempts. Try again in a few minutes.',
+      )
+    ) {
+      return
+    }
+
+    try {
+      const payment = await createPoketoTopup({
+        userId: user.id,
+        amountIdr: Number(request.body?.amountIdr),
+      })
+      logUserActivity({
+        action: 'billing.poketo_created',
+        userId: user.id,
+        target: payment.id,
+        meta: { amountIdr: payment.amountIdr },
+      })
+      return { payment }
+    } catch (reason) {
+      return reply
+        .code(400)
+        .send({ error: reason instanceof Error ? reason.message : 'Could not create payment' })
+    }
+  })
+
+  app.get('/api/user/billing/poketo', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    return { payments: listPoketoPayments(user.id) }
+  })
+
+  app.get<{ Params: { id: string } }>('/api/user/billing/poketo/:id', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    const payment = await syncPoketoPayment(request.params.id, user.id)
+    if (!payment) return reply.code(404).send({ error: 'Payment not found' })
+    return { payment }
+  })
+
+  app.post('/api/payments/poketo/webhook', async (request, reply) => {
+    if (!poketoWebhookConfigured()) {
+      return reply.code(503).send({ error: 'Webhook is not configured' })
+    }
+    const rawBody = (request as unknown as { rawBody?: string }).rawBody
+    const signature = request.headers['poketo-signature']
+    const header = Array.isArray(signature) ? signature[0] : signature
+    if (!rawBody || !verifyPoketoSignature(rawBody, header)) {
+      return reply.code(400).send({ error: 'Invalid signature' })
+    }
+
+    try {
+      const event = request.body as { id?: string; type?: string }
+      processPoketoWebhook(event)
+      return { ok: true }
+    } catch (reason) {
+      console.error('[poketo] webhook processing failed', reason)
+      return reply.code(500).send({ error: 'Webhook processing failed' })
+    }
   })
 
   app.get('/api/admin/overview', async (request, reply) => {

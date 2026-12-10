@@ -32,6 +32,135 @@
   width: 100%;
 }
 
+.topup-wallet-sub {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.topup-credit-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.topup-credit-preview strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: #86efac;
+  font-variant-numeric: tabular-nums;
+}
+
+.topup-credit-preview small {
+  flex-basis: 100%;
+  color: var(--text-muted);
+}
+
+.topup-fee-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.method-card.is-selected {
+  background: linear-gradient(180deg, rgba(143, 212, 255, 0.18), rgba(47, 159, 230, 0.1));
+  border-color: rgba(143, 212, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.billing-history-card {
+  margin-top: 18px;
+  padding: 22px 24px;
+}
+
+.billing-history-empty {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.billing-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.billing-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.billing-history-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.billing-history-main strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.billing-history-main small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.billing-history-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.billing-status-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.billing-status-chip.status-paid {
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.billing-status-chip.status-pending {
+  color: #93c5fd;
+  border-color: rgba(147, 197, 253, 0.35);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.billing-status-chip.status-expired,
+.billing-status-chip.status-cancelled,
+.billing-status-chip.status-refunded {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.3);
+  background: rgba(239, 68, 68, 0.08);
+}
+
 .billing-main-card {
   position: relative;
   overflow: hidden;

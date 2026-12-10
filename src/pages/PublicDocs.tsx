@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
-import { apiBase } from '../lib/brand'
+import { apiBase, apiOrigin } from '../lib/brand'
 
 type PublicRpmPlan = {
   key: string
@@ -106,6 +106,26 @@ export function PublicDocs() {
             <Link className="btn btn-ghost btn-sm" to="/developers/errors">
               Limit headers
             </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="pub-legal-block">
+        <span className="pub-legal-num">CC</span>
+        <div>
+          <h2>Claude Code quick start</h2>
+          <p>
+            Claude Code speaks the Anthropic Messages API. Point it at the origin (no{' '}
+            <code className="mono">/v1</code>) and use your gateway key as the auth token.
+          </p>
+          <pre className="pub-code">
+            <code>{`export ANTHROPIC_BASE_URL=${apiOrigin()}
+export ANTHROPIC_AUTH_TOKEN=sk-...your-key...
+claude`}</code>
+          </pre>
+          <p>
+            Keep the key in your shell profile only, never in a repo. If a key leaks, revoke it on
+            the <Link to="/keys">API Keys</Link> page and create a new one.
           </p>
         </div>
       </section>

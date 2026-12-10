@@ -329,6 +329,10 @@ export function tryGrantReferralReward(input: {
     parts.push(`SELECT amount_cents FROM wallet_purchases WHERE user_id = ?`)
     params.push(input.userId)
   }
+  if (tableExists('poketo_payments')) {
+    parts.push(`SELECT amount_usd_cents AS amount_cents FROM poketo_payments WHERE user_id = ? AND credited_at IS NOT NULL`)
+    params.push(input.userId)
+  }
 
   const totalSpentCents = parts.length > 0
     ? (((db.prepare(`
