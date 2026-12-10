@@ -1,7 +1,10 @@
 import 'dotenv/config'
+import { existsSync } from 'node:fs'
+import path from 'node:path'
 import Fastify from 'fastify'
 import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
+import fastifyStatic from '@fastify/static'
 import { registerRoutes } from './routes.js'
 import { registerSecurityHeaders } from './securityHeaders.js'
 import { startReservationExpiryJob } from './tokenReservations.js'
@@ -262,6 +265,33 @@ await app.register(cors, {
 await app.register(cookie)
 registerSecurityHeaders(app)
 await registerRoutes(app)
+
+const distDir = path.resolve(process.cwd(), 'dist')
+if (existsSync(path.join(distDir, 'index.html'))) {
+  await app.register(fastifyStatic, {
+    root: distDir,
+    wildcard: false,
+    setHeaders(reply, filePath) {
+      if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        reply.header('Cache-Control', 'public, max-age=2592000, immutable')
+      } else {
+        reply.header('Cache-Control', 'no-cache')
+      }
+    },
+  })
+  // SPA fallback: any unknown non-API GET returns index.html so client routes work.
+  app.setNotFoundHandler((request, reply) => {
+    const url = request.url
+    const isApi =
+      url === '/api' || url.startsWith('/api/') ||
+      url === '/v1' || url.startsWith('/v1') ||
+      url === '/i' || url.startsWith('/i/')
+    if (request.method === 'GET' && !isApi) {
+      return reply.type('text/html').sendFile('index.html')
+    }
+    return reply.code(404).send({ message: `Route ${request.method}:${url} not found`, error: 'Not Found', statusCode: 404 })
+  })
+}
 
 const port = Number(process.env.PORT ?? 8787)
 const host = process.env.HOST ?? '0.0.0.0'

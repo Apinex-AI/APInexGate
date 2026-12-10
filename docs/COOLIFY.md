@@ -1,15 +1,17 @@
 # Deploy with Coolify
 
 This deployment keeps SQLite on the VPS (persistent volume) and leaves Neon
-available for future database work. The container serves the built frontend
-through nginx and proxies `/api`, `/v1`, and `/i` to the Fastify process.
+available for future database work. A single Node process serves the built
+frontend from `dist/` and handles `/api`, `/v1`, and `/i`, so no separate
+nginx reverse proxy or host port 80/443 binding is needed — Coolify's own
+proxy routes public traffic to the container.
 
 ## 1. Create the application
 
 1. In Coolify, add a **New Resource → Application** and connect the GitHub
    repository `alfianfahrurlukito-dev/tokenation-gate`.
 2. Build pack: **Dockerfile** (repository root).
-3. Port: **80**.
+3. Port: **8787**.
 4. Persistent storage: add a volume mounted at **`/data`** (SQLite and activity
    logs live there).
 
@@ -21,7 +23,7 @@ assigned to the application (for example
 
 ```env
 NODE_ENV=production
-HOST=127.0.0.1
+HOST=0.0.0.0
 PORT=8787
 DB_PATH=/data/gateway.sqlite
 DATA_DIR=/data
