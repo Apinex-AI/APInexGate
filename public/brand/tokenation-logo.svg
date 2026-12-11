@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="600" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" width="680" height="128">
   <title>Tokenation</title>
-  <style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&amp;display=swap');
-    .w{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:38px;letter-spacing:-1.2px;fill:#0E1330}</style>
-  <rect width="64" height="64" rx="15" fill="#0E1330"/>
-  <circle cx="17" cy="21" r="7" fill="#2F6BFF"/>
-  <circle cx="32" cy="21" r="7" fill="#FFB020"/>
-  <circle cx="47" cy="21" r="7" fill="#2F6BFF"/>
-  <rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/>
-  <text x="80" y="45" class="w">tokenation</text>
+  <defs>
+    <linearGradient id="coin-logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A5C"/>
+      <stop offset="1" stop-color="#E5468F"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 32 A32 32 0 1 1 64 32 A32 32 0 1 1 0 32 Z" fill="url(#coin-logo)"/>
+  <ellipse cx="32" cy="32" rx="27" ry="9.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.63" stroke-width="1.6"/>
+  <path d="M27.2 19.84 H36.8 V23.68 H33.92 V44.16 H30.08 V23.68 H27.2 Z" fill="#FFFFFF"/>
+  <text x="78" y="44" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-weight="800" font-size="38" letter-spacing="-1.2" fill="#0F172A">tokenation</text>
 </svg>

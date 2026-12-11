@@ -20,14 +20,14 @@
   font-size: 26px;
   font-weight: 750;
   letter-spacing: -0.03em;
-  color: #f8fafc;
+  color: var(--text);
   margin: 0;
 }
 
 .models-page-header p {
   margin: 4px 0 0;
   font-size: 13.5px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 /* 1. Floating Provider Tabs Bar */
@@ -45,13 +45,13 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(14, 18, 24, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 4px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: var(--shadow);
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -72,7 +72,7 @@
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -92,14 +92,14 @@
 
 @media (hover: hover) {
   .models-provider-tab:not(.is-active):hover {
-    color: #f1f5f9;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    background: rgba(15, 23, 42, 0.05);
   }
 }
 
 .models-provider-tab:not(.is-active) {
   background: transparent !important;
-  color: #94a3b8 !important;
+  color: var(--text-muted) !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
@@ -107,8 +107,8 @@
 .models-provider-tab.is-active {
   color: #ffffff !important;
   border-color: transparent !important;
-  background: linear-gradient(180deg, #7fa5ff 0%, #2f6bff 55%, #1e4fd6 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(47, 107, 255, 0.28) !important;
+  background: linear-gradient(180deg, #FFAE8E 0%, #D6387D 55%, #B72467 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(214, 56, 125, 0.28) !important;
 }
 
 
@@ -118,9 +118,9 @@
 .models-table-container {
   width: 100%;
   border-radius: 16px;
-  background: #12151c;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
@@ -137,13 +137,13 @@
 
 .models-table thead th {
   padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(15, 23, 42, 0.02);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #64748b;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -157,12 +157,12 @@
 .model-row {
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
 }
 
 .model-row td {
   padding: 13px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
   vertical-align: middle;
 }
 
@@ -171,7 +171,7 @@
 }
 
 .model-row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(15, 23, 42, 0.035);
 }
 
 /* Name Column */
@@ -189,8 +189,8 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
   overflow: hidden;
   box-sizing: border-box;
@@ -208,7 +208,7 @@
   box-sizing: border-box;
 }
 
-.model-row-free .model-cell-icon { background: rgba(47, 107, 255, 0.1); border-color: rgba(47, 107, 255, 0.25); }
+.model-row-free .model-cell-icon { background: rgba(214, 56, 125, 0.1); border-color: rgba(214, 56, 125, 0.25); }
 .model-row-openai .model-cell-icon { background: rgba(96, 165, 250, 0.1); border-color: rgba(96, 165, 250, 0.25); }
 .model-row-anthropic .model-cell-icon { background: rgba(251, 146, 60, 0.1); border-color: rgba(251, 146, 60, 0.25); }
 .model-row-gemini .model-cell-icon { background: rgba(234, 179, 8, 0.1); border-color: rgba(234, 179, 8, 0.25); }
@@ -225,7 +225,7 @@
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #f8fafc;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -240,7 +240,7 @@
 .model-cell-code {
   font-family: var(--mono, monospace);
   font-size: 11px;
-  color: #64748b;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -252,19 +252,19 @@
   border-radius: 4px;
   border: none;
   background: transparent;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   padding: 0;
   transition: all 0.15s ease;
 }
 
 .model-cell-copy:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #2f6bff;
+  background: rgba(15, 23, 42, 0.08);
+  color: #D6387D;
 }
 
 .model-cell-copy.is-copied {
-  color: #34d399;
+  color: #12805c;
 }
 
 /* Context Badge */
@@ -273,11 +273,11 @@
   align-items: center;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.06);
   font-size: 12px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -288,17 +288,17 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
-  color: #f1f5f9;
+  color: var(--text);
   white-space: nowrap;
 }
 
 .model-cell-rate strong {
   font-weight: 750;
-  color: #2f6bff;
+  color: #D6387D;
 }
 
 .is-free .model-cell-rate strong {
-  color: #34d399;
+  color: #12805c;
 }
 
 
@@ -311,18 +311,18 @@
 
 .price-event s {
   font-size: 11px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .price-event em {
   font-style: normal;
-  color: #34d399;
+  color: #12805c;
 }
 
 .price-event-pct {
   font-size: 9.5px;
   font-weight: 700;
-  color: #f59e0b;
+  color: #b45309;
 }
 
 /* Uptime Column & Badge */
@@ -339,7 +339,7 @@
 }
 
 .model-uptime-badge.is-good {
-  color: #34d399;
+  color: #12805c;
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.25);
 }
@@ -352,9 +352,9 @@
 }
 
 .model-uptime-badge.is-mid {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.1);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: #b45309;
+  background: #fff3e6;
+  border: 1px solid rgba(217, 119, 6, 0.22);
 }
 .model-uptime-badge.is-mid .uptime-dot {
   width: 5px;
@@ -364,7 +364,7 @@
 }
 
 .model-uptime-badge.is-poor {
-  color: #f87171;
+  color: #d92d20;
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.25);
 }
@@ -381,18 +381,18 @@
   align-items: center;
   padding: 3px 8px;
   border-radius: 6px;
-  background: rgba(47, 107, 255, 0.07);
-  border: 1px solid rgba(47, 107, 255, 0.16);
+  background: rgba(214, 56, 125, 0.07);
+  border: 1px solid rgba(214, 56, 125, 0.16);
   font-size: 11.5px;
   font-weight: 700;
-  color: #5a8bff;
+  color: #C42B70;
   white-space: nowrap;
 }
 
 .model-cell-ratio.is-free {
   background: rgba(16, 185, 129, 0.08);
   border-color: rgba(16, 185, 129, 0.2);
-  color: #34d399;
+  color: #12805c;
 }
 
 /* More Button */
@@ -407,9 +407,9 @@
   height: 32px;
   padding: 0 13px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: #cbd5e1;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--text-secondary);
   font-size: 12px;
   font-weight: 650;
   cursor: pointer;
@@ -418,9 +418,9 @@
 }
 
 .model-more-btn:hover {
-  background: rgba(47, 107, 255, 0.15);
-  border-color: rgba(47, 107, 255, 0.4);
-  color: #2f6bff;
+  background: rgba(214, 56, 125, 0.15);
+  border-color: rgba(214, 56, 125, 0.4);
+  color: #D6387D;
   transform: translateY(-1px);
 }
 
@@ -433,14 +433,14 @@
   align-items: center;
   gap: 10px;
   border-radius: 14px;
-  background: #12151b;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #ffffff;
+  border: 1px solid var(--border);
 }
 
 .empty-state p {
   margin: 0;
   font-size: 13.5px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================

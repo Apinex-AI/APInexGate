@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <title>Tokenation</title>
-  <rect width="64" height="64" rx="15" fill="#0E1330"/>
-  <circle cx="17" cy="21" r="7" fill="#2F6BFF"/>
-  <circle cx="32" cy="21" r="7" fill="#FFB020"/>
-  <circle cx="47" cy="21" r="7" fill="#2F6BFF"/>
-  <rect x="26.5" y="31" width="11" height="22" rx="5.5" fill="#2F6BFF"/>
+  <defs>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A5C"/>
+      <stop offset="1" stop-color="#E5468F"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 256 A256 256 0 1 1 512 256 A256 256 0 1 1 0 256 Z" fill="url(#coin)"/>
+  <ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#FFFFFF" stroke-opacity="0.63" stroke-width="12.8"/>
+  <path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#FFFFFF"/>
 </svg>

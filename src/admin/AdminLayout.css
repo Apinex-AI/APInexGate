@@ -36,10 +36,7 @@
   flex-direction: column;
   padding: 22px 14px 16px;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(47, 107, 255, 0.06), transparent 28%),
-    linear-gradient(210deg, rgba(90, 139, 255, 0.05), transparent 42%),
-    rgba(28, 31, 36, 0.86);
+  background: #ffffff;
   border-right: 1px solid var(--border);
   backdrop-filter: blur(16px);
 }
@@ -94,7 +91,7 @@
 
 .admin-nav::-webkit-scrollbar-thumb {
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.16);
 }
 
 .admin-nav::-webkit-scrollbar-track {
@@ -126,9 +123,9 @@
 }
 
 .admin-nav-item.is-active {
-  background: linear-gradient(90deg, rgba(47, 107, 255, 0.16), rgba(90, 139, 255, 0.07));
-  color: var(--accent-hover);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .admin-nav-item.is-active svg {
@@ -150,9 +147,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 0 30px;
-  background:
-    linear-gradient(90deg, rgba(47, 107, 255, 0.04), rgba(90, 139, 255, 0.04)),
-    rgba(20, 23, 28, 0.92);
+  background: rgba(255, 255, 255, 0.88);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(16px);
 }
@@ -167,7 +162,7 @@
 
 .admin-breadcrumb b {
   font-weight: 400;
-  color: var(--surface-active);
+  color: var(--text-muted);
 }
 
 .admin-breadcrumb strong {
@@ -210,7 +205,7 @@
     inset: 0;
     z-index: 80;
     border: 0;
-    background: rgba(8, 10, 12, 0.55);
+    background: rgba(15, 23, 42, 0.35);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.22s var(--ease);
@@ -253,7 +248,7 @@
     height: 36px;
     border-radius: 10px;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
+    background: #f7f8fa;
     color: var(--text-muted);
   }
 
@@ -277,7 +272,7 @@
     height: 40px;
     border-radius: 11px;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
+    background: #f7f8fa;
     color: var(--text);
     flex-shrink: 0;
   }

@@ -128,8 +128,8 @@ function renderShell(): string {
   return `<div class="lp lp-shell">
   <section class="lp-shell-hero">
     <p class="lp-kicker">API AI murah untuk Indonesia</p>
-    <h1 class="lp-shell-h1">Semua Model AI.<br><span class="lp-hero-gradient-text">Satu Saldo.</span></h1>
-    <p class="lp-shell-lead">Satu API key untuk GPT, Claude, Gemini, DeepSeek, Grok, dan model AI lainnya. Harga dalam Rupiah, kuota gratis harian, dan endpoint yang kompatibel dengan OpenAI maupun Anthropic.</p>
+    <h1 class="lp-shell-h1">Semua model AI.<br>Satu kunci.<br><span class="lp-hero-gradient-text">Bayar Rupiah.</span></h1>
+    <p class="lp-shell-lead">GPT, Claude, Gemini, DeepSeek, dan model AI lainnya lewat satu endpoint OpenAI-compatible. Harga dalam Rupiah, kuota gratis harian, dan top-up QRIS — tanpa drama billing.</p>
     <div class="lp-shell-cta">
       <a class="btn btn-primary btn-lg" href="/register">Ambil API key gratis</a>
       <a class="btn btn-secondary btn-lg" href="/models">Jelajahi ${activeCount} model</a>
