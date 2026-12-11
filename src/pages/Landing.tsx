@@ -49,14 +49,14 @@ type PromoEvent = {
 const LANDING_PROVIDERS = PROVIDER_ORDER.filter((name) => name !== 'Free')
 
 const FALLBACK_PAID_MODELS: PublicModel[] = [
-  { id: 'claude-opus-5.5', provider: 'Claude', name: 'Claude Opus', contextWindow: '200K', weight: 1, dollarsPer1M: 0.25 },
-  { id: 'claude-3-7-sonnet', provider: 'Claude', name: 'Claude 3.7 Sonnet', contextWindow: '200K', weight: 1, dollarsPer1M: 0.25 },
-  { id: 'gpt-6-sol', provider: 'GPT', name: 'GPT-6 Sol', contextWindow: '128K', weight: 1, dollarsPer1M: 0.25 },
-  { id: 'gpt-6-astra', provider: 'GPT', name: 'GPT-6 Astra', contextWindow: '128K', weight: 1, dollarsPer1M: 0.25 },
+  { id: 'claude-opus-5.5', provider: 'Claude', name: 'Claude Opus 5.5', contextWindow: '200K', weight: 1, dollarsPer1M: 0.25 },
+  { id: 'gpt-6-luna', provider: 'GPT', name: 'GPT-6 Luna', contextWindow: '128K', weight: 1, dollarsPer1M: 0.25 },
   { id: 'deepseek-v4-pro', provider: 'DeepSeek', name: 'DeepSeek V4 Pro', contextWindow: '64K', weight: 1, dollarsPer1M: 0.25 },
-  { id: 'kimi-k3', provider: 'Kimi', name: 'Kimi K3', contextWindow: '200K', weight: 1, dollarsPer1M: 0.25 },
-  { id: 'gemini-3.1-pro', provider: 'Gemini', name: 'Gemini 3.1 Pro', contextWindow: '1M', weight: 1, dollarsPer1M: 0.25 },
+  { id: 'glm-5.4', provider: 'GLM', name: 'GLM 5.4', contextWindow: '128K', weight: 1, dollarsPer1M: 0.25 },
+  { id: 'kimi-k3.1-pro', provider: 'Kimi', name: 'Kimi K3.1 Pro', contextWindow: '200K', weight: 1, dollarsPer1M: 0.25 },
+  { id: 'gemini-3.8-flash', provider: 'Gemini', name: 'Gemini 3.8 Flash', contextWindow: '1M', weight: 1, dollarsPer1M: 0.25 },
   { id: 'grok-4.7', provider: 'Grok', name: 'Grok 4.7', contextWindow: '128K', weight: 1, dollarsPer1M: 0.25 },
+  { id: 'minimax-m4', provider: 'MiniMax', name: 'MiniMax M4', contextWindow: '128K', weight: 1, dollarsPer1M: 0.25 },
 ]
 
 function formatSpend(usd: number) {
@@ -663,8 +663,81 @@ function FaqSection() {
   )
 }
 
-function FinalCtaSection() {
+function PricePreviewSection({
+  models,
+  offers,
+}: {
+  models: PublicModel[]
+  offers: PublicOffers | null
+}) {
+  const idrPerUsd = offers?.idrPerUsd ?? 19_000
+  const rows = useMemo(
+    () =>
+      models
+        .filter((model) => model.dollarsPer1M > 0 && model.provider.toLowerCase() !== 'jev group')
+        .sort((a, b) => a.dollarsPer1M - b.dollarsPer1M)
+        .slice(0, 6)
+        .map((model) => ({
+          id: model.id,
+          name: model.name,
+          provider: model.provider,
+          input: (model.inputDollarsPer1M ?? model.dollarsPer1M) * idrPerUsd,
+          output: (model.outputDollarsPer1M ?? model.dollarsPer1M) * idrPerUsd,
+        })),
+    [models, idrPerUsd],
+  )
+  if (rows.length === 0) return null
   return (
+    <Reveal className="lp-section lp-price" id="harga">
+      <div className="lp-section-head">
+        <span className="lp-kicker">Harga transparan</span>
+        <h2>
+          Bayar per token, <span className="lp-hero-gradient-text">dalam Rupiah</span>.
+        </h2>
+        <p>
+          Enam model berbayar termurah saat ini. Kurs tetap {rupiah(idrPerUsd)} per USD dan harga
+          per 1 juta token ditampilkan langsung, tanpa biaya langganan.
+        </p>
+      </div>
+      <div className="lp-price-table-wrap">
+        <table className="lp-price-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Input / 1 jt token</th>
+              <th>Output / 1 jt token</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.id}>
+                <td>
+                  <span className="lp-price-model">
+                    {row.name}
+                    <small>{row.provider}</small>
+                  </span>
+                </td>
+                <td className="lp-price-num">{rupiah(row.input)}</td>
+                <td className="lp-price-num">{rupiah(row.output)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="lp-fineprint">
+        Model berlabel Free tetap Rp0 dengan kuota gratis harian. Harga mengikuti katalog terbaru di
+        halaman harga.
+      </p>
+      <div className="lp-section-actions">
+        <a className="btn btn-secondary btn-lg" href="/pricing">
+          Lihat semua model &amp; harga
+        </a>
+      </div>
+    </Reveal>
+  )
+}
+
+function FinalCtaSection() {  return (
     <Reveal className="lp-final">
       <div className="lp-final-inner">
         <span className="lp-kicker">Siap mulai?</span>
@@ -768,9 +841,9 @@ export function Landing() {
           </a>
           <nav className="lp-nav">
             <a href="#gratis">Gratis</a>
-            <a href="/models">Models</a>
-            <a href="/pricing">Harga</a>
-            <a href="/docs">Documentation</a>
+            <a href="/models">Model</a>
+            <a href="#harga">Harga</a>
+            <a href="/docs">Dokumentasi</a>
             <a href="/status">Status</a>
 
           </nav>
@@ -812,10 +885,10 @@ export function Landing() {
             ) : (
               <>
                 <a className="btn btn-ghost lp-btn-login" href="/login">
-                  Log in
+                  Masuk
                 </a>
                 <a className="btn btn-primary" href="/register">
-                  Register
+                  Daftar
                 </a>
               </>
             )}
@@ -834,27 +907,28 @@ export function Landing() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <h1 className="lp-hero-headline">
-            Every AI Model. <br />
-            <span className="lp-hero-gradient-text">One Unified Balance.</span>
+            Semua Model AI. <br />
+            <span className="lp-hero-gradient-text">Satu Saldo.</span>
           </h1>
 
           <p className="lp-hero-desc">
-            Access Claude, DeepSeek, GPT, and more models 10X cheaper than official rates. Connect through a single universal API key.
+            Satu API key untuk GPT, Claude, Gemini, DeepSeek, Grok, dan model AI lainnya. Harga dalam
+            Rupiah, kuota gratis harian, hingga 10× lebih hemat dari harga resmi.
           </p>
 
           <div className="lp-metric-pill">
             <span className="lp-metric-dot" />
-            <span className="lp-metric-label">Compute from</span>
-            <strong className="lp-metric-num">$0.00</strong>
-            <span className="lp-metric-unit">/ 1M tokens</span>
+            <span className="lp-metric-label">Mulai dari</span>
+            <strong className="lp-metric-num">Rp0</strong>
+            <span className="lp-metric-unit">/ 1 juta token</span>
           </div>
 
           <div className="lp-hero-cta">
             <a className="btn btn-primary btn-lg lp-hero-btn-main" href={loggedIn ? '/overview' : '/register'}>
-              {loggedIn ? 'Open dashboard' : 'Get free API key'}
+              {loggedIn ? 'Buka dashboard' : 'Ambil API key gratis'}
             </a>
             <a className="btn btn-secondary btn-lg" href="/models">
-              Explore models
+              Jelajahi model
             </a>
           </div>
         </motion.div>
@@ -871,6 +945,7 @@ export function Landing() {
 
       <FreeModelsSection freeModels={freeModels} offers={offers} />
       <BonusSection levels={levels} offers={offers} promo={promo} />
+      <PricePreviewSection models={models} offers={offers} />
       <HowItWorksSection exampleModelId={exampleModelId} />
       <FaqSection />
       <FinalCtaSection />

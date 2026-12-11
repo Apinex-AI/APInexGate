@@ -1,11 +1,12 @@
 import 'dotenv/config'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import Fastify from 'fastify'
 import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
 import fastifyStatic from '@fastify/static'
 import { registerRoutes } from './routes.js'
+import { landingShellHtml } from './landingShell.js'
 import { registerSecurityHeaders } from './securityHeaders.js'
 import { startReservationExpiryJob } from './tokenReservations.js'
 import { startOpsMonitor } from './opsMonitor.js'
@@ -271,9 +272,12 @@ await registerRoutes(app)
 
 const distDir = path.resolve(process.cwd(), 'dist')
 if (existsSync(path.join(distDir, 'index.html'))) {
+  const indexHtmlTemplate = readFileSync(path.join(distDir, 'index.html'), 'utf8')
   await app.register(fastifyStatic, {
     root: distDir,
     wildcard: false,
+    // Serve / through the notFound handler so the landing shell can be injected.
+    index: false,
     setHeaders(reply, filePath) {
       if (filePath.includes(`${path.sep}assets${path.sep}`)) {
         reply.header('Cache-Control', 'public, max-age=2592000, immutable')
@@ -290,6 +294,15 @@ if (existsSync(path.join(distDir, 'index.html'))) {
       url === '/v1' || url.startsWith('/v1') ||
       url === '/i' || url.startsWith('/i/')
     if (request.method === 'GET' && !isApi) {
+      if (url.split('?')[0] === '/') {
+        // Text-first landing markup for crawlers without JS; React replaces it on mount.
+        const shell = landingShellHtml()
+        const html = shell
+          ? indexHtmlTemplate.replace('<div id="root"></div>', `<div id="root">${shell}</div>`)
+          : indexHtmlTemplate
+        reply.header('Cache-Control', 'no-cache')
+        return reply.type('text/html').send(html)
+      }
       return reply.type('text/html').sendFile('index.html')
     }
     return reply.code(404).send({ message: `Route ${request.method}:${url} not found`, error: 'Not Found', statusCode: 404 })
