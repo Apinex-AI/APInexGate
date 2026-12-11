@@ -454,6 +454,101 @@ export async function registerRoutes(app: FastifyInstance) {
     }
   })
 
+  app.get('/api/public/offers', async () => {
+    const referral = getReferralSettings()
+    const settings = getSubscriptionSettings()
+    return {
+      freeDailyTokens: settings.freeDailyTokens,
+      idrPerUsd: IDR_PER_USD,
+      minTopupIdr: MIN_TOPUP_IDR,
+      referral: {
+        enabled: referral.enabled,
+        referrerRewardUsd: referral.referrerRewardCents / 100,
+        refereeRewardUsd: referral.refereeRewardCents / 100,
+        minPurchaseUsd: referral.minPurchaseCents / 100,
+      },
+    }
+  })
+
+  app.get('/robots.txt', async (_request, reply) => {
+    const site = siteBaseUrl()
+    reply.header('Content-Type', 'text/plain; charset=utf-8')
+    reply.header('Cache-Control', 'public, max-age=3600')
+    return [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /admin',
+      'Disallow: /api/',
+      'Disallow: /v1/',
+      'Disallow: /i/',
+      '',
+      `Sitemap: ${site}/sitemap.xml`,
+      '',
+    ].join('\n')
+  })
+
+  app.get('/sitemap.xml', async (_request, reply) => {
+    const site = siteBaseUrl()
+    const today = new Date().toISOString().slice(0, 10)
+    const pages: Array<{ path: string; priority: string; freq: string }> = [
+      { path: '/', priority: '1.0', freq: 'weekly' },
+      { path: '/pricing', priority: '0.9', freq: 'weekly' },
+      { path: '/models', priority: '0.9', freq: 'daily' },
+      { path: '/docs', priority: '0.8', freq: 'weekly' },
+      { path: '/developers', priority: '0.8', freq: 'weekly' },
+      { path: '/developers/models', priority: '0.7', freq: 'weekly' },
+      { path: '/developers/models/chat', priority: '0.7', freq: 'weekly' },
+      { path: '/developers/errors', priority: '0.6', freq: 'monthly' },
+      { path: '/status', priority: '0.6', freq: 'daily' },
+    ]
+    const urls = pages
+      .map(
+        (page) =>
+          `  <url>\n    <loc>${site}${page.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${page.freq}</changefreq>\n    <priority>${page.priority}</priority>\n  </url>`,
+      )
+      .join('\n')
+    reply.header('Content-Type', 'application/xml; charset=utf-8')
+    reply.header('Cache-Control', 'public, max-age=3600')
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  })
+
+  app.get('/llms.txt', async (_request, reply) => {
+    const site = siteBaseUrl()
+    const freeTokens = getSubscriptionSettings().freeDailyTokens
+    const freeMillions = Math.round((freeTokens / 1_000_000) * 10) / 10
+    reply.header('Content-Type', 'text/plain; charset=utf-8')
+    reply.header('Cache-Control', 'public, max-age=3600')
+    return [
+      '# Tokenation',
+      '',
+      '> Gateway API AI untuk Indonesia: satu API key untuk model GPT, Claude, Gemini, DeepSeek, Grok, dan lainnya. Top-up dalam Rupiah (QRIS / virtual account / e-wallet) dengan harga transparan.',
+      '',
+      '## Ringkasan',
+      `- Akses model premium lewat satu API key berformat sk-... dengan wire protocol OpenAI-compatible, Anthropic Messages, dan OpenAI Responses.`,
+      `- Model berlabel Free bisa dipakai dengan kuota harian ${freeMillions} juta token (reset 00:00 UTC). Pemakaian dihitung dari token input+output dikali faktor level akun.`,
+      `- Top-up minimum Rp${MIN_TOPUP_IDR.toLocaleString('id-ID')} dengan kurs tetap Rp${IDR_PER_USD.toLocaleString('id-ID')} per USD.`,
+      '- Level akun naik dari akumulasi top-up dan menurunkan faktor burn model gratis (Level 1 = 3x, Level 5 = 1x).',
+      '- Bonus referral dua sisi untuk pengguna baru yang top-up pertama kali.',
+      '',
+      '## Harga',
+      `- Katalog harga per 1 juta token ditampilkan dalam Rupiah di ${site}/pricing dan ${site}/models.`,
+      '- Saldo wallet disimpan dalam USD mikro-unit; Rupiah ditampilkan pada kurs tetap di atas.',
+      '',
+      '## Mulai',
+      `1. Daftar dengan Google di ${site}/register.`,
+      `2. Buat API key di dashboard, lalu panggil ${site}/v1/chat/completions dengan header "Authorization: Bearer sk-...".`,
+      `3. Untuk Claude Code gunakan ANTHROPIC_BASE_URL=${site} (tanpa /v1).`,
+      '',
+      '## Dokumen',
+      `- Setup klien: ${site}/docs`,
+      `- Referensi HTTP: ${site}/developers`,
+      `- Error dan rate limit: ${site}/developers/errors`,
+      `- Status model: ${site}/status`,
+      `- Sitemap: ${site}/sitemap.xml`,
+      '',
+    ].join('\n')
+  })
+
   app.get('/api/public/models', async () => {
     const rows = db
       .prepare(

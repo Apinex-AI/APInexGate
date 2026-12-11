@@ -1,30 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png?v=2" />
     <link rel="apple-touch-icon" href="/brand/mark.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>%SITE_NAME% — Satu API, semua model</title>
+    <title>%SITE_NAME% — API AI Murah Indonesia, Kuota Gratis Harian</title>
     <meta
       name="description"
-      content="%SITE_NAME% — satu API key untuk model OpenAI-compatible, Anthropic, dan Responses dengan streaming dan tool calling. Top-up rupiah, harga jelas."
+      content="Satu API key untuk GPT, Claude, Gemini, DeepSeek, dan model AI lain. Kuota token gratis setiap hari untuk model gratis, top-up Rupiah via QRIS, harga transparan, kompatibel OpenAI & Anthropic."
     />
+    <meta
+      name="keywords"
+      content="API AI murah, API GPT murah, API Claude Indonesia, token AI gratis, top up rupiah, OpenAI compatible API, API AI Indonesia, model AI gratis"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0a0e24" />
+    <link rel="canonical" href="%SITE_URL%/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="%SITE_NAME%" />
-    <meta property="og:title" content="%SITE_NAME% — Satu API, semua model" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="%SITE_NAME% — API AI Murah Indonesia, Kuota Gratis Harian" />
     <meta
       property="og:description"
-      content="Model OpenAI-compatible, streaming, dan tool calling — satu key, top-up rupiah, dokumentasi developer."
+      content="Model GPT, Claude, DeepSeek, dan lainnya lewat satu API key. Kuota gratis harian, top-up Rupiah via QRIS, harga jelas dalam Rupiah."
     />
     <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:image" content="%SITE_URL%/brand/social-preview-tokenation.png" />
-    <link rel="canonical" href="%SITE_URL%/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="%SITE_NAME% — Satu API, semua model" />
+    <meta name="twitter:title" content="%SITE_NAME% — API AI Murah Indonesia, Kuota Gratis Harian" />
     <meta
       name="twitter:description"
-      content="OpenAI-compatible models, streaming, dan tool calling — satu key, top-up rupiah."
+      content="Satu API key, semua model. Kuota gratis harian untuk model gratis, top-up Rupiah via QRIS."
     />
     <meta name="twitter:image" content="%SITE_URL%/brand/social-preview-tokenation.png" />
     <link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -35,9 +42,132 @@
       rel="stylesheet"
     />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "%SITE_URL%/#organization",
+            "name": "%SITE_NAME%",
+            "url": "%SITE_URL%/",
+            "logo": "%SITE_URL%/brand/mark.png",
+            "areaServed": "ID"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "%SITE_URL%/#website",
+            "name": "%SITE_NAME%",
+            "url": "%SITE_URL%/",
+            "inLanguage": "id-ID",
+            "publisher": { "@id": "%SITE_URL%/#organization" }
+          },
+          {
+            "@type": "Service",
+            "name": "%SITE_NAME% AI Gateway",
+            "serviceType": "API gateway model AI",
+            "provider": { "@id": "%SITE_URL%/#organization" },
+            "areaServed": { "@type": "Country", "name": "Indonesia" },
+            "url": "%SITE_URL%/pricing",
+            "description": "Satu API key untuk model GPT, Claude, Gemini, DeepSeek, dan lainnya. Kuota gratis harian untuk model gratis dan top-up Rupiah via QRIS, virtual account, atau e-wallet.",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "IDR",
+              "price": "0",
+              "description": "Kuota token gratis harian untuk model gratis; top-up berbayar mulai Rp10.000."
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Apakah ada model AI gratis di Tokenation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ya. Model yang diberi label Free dapat dipakai dengan kuota harian gratis yang direset setiap 00:00 UTC. Kuota pemakaian dihitung dari token input dan output dikali faktor level akun."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Bagaimana cara top-up saldo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Top-up dilakukan dalam Rupiah lewat QRIS, virtual account, atau e-wallet melalui Poketo. Minimum top-up Rp10.000 dengan kurs tetap Rp19.000 per USD."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Apakah API-nya kompatibel dengan OpenAI dan Anthropic?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ya. Endpoint /v1/chat/completions mengikuti format OpenAI, /v1/messages mengikuti Anthropic Messages, dan /v1/responses mengikuti OpenAI Responses. Semua memakai satu API key."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Apakah level akun mempengaruhi harga atau kuota?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Level akun naik dari akumulasi top-up dan menurunkan faktor pemakaian model gratis. Level 1 memakai faktor 3x, sedangkan Level 5 memakai faktor 1x sehingga kuota harian bertahan lebih lama."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Apakah ada bonus referral?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ada. Pemilik kode referral dan pengguna baru sama-sama mendapat saldo bonus setelah pengguna baru melakukan top-up pertama yang memenuhi minimum pembelian."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "CLI atau editor apa saja yang didukung?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cursor, OpenCode, Hermes, Codex, dan Claude Code didukung lewat base URL yang sama. Claude Code memakai base URL origin tanpa /v1 dan API key sebagai auth token."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 880px; margin: 0 auto; padding: 40px 20px; font-family: sans-serif; color: #e2e8f0; background: #0a0e24">
+        <h1>%SITE_NAME% — API AI murah dengan kuota gratis harian</h1>
+        <p>
+          Satu API key untuk model GPT, Claude, Gemini, DeepSeek, Grok, dan lainnya. Kompatibel dengan
+          OpenAI Chat Completions, OpenAI Responses, dan Anthropic Messages.
+        </p>
+        <h2>Gratis dulu, top-up belakangan</h2>
+        <ul>
+          <li>Kuota token gratis setiap hari untuk model berlabel Free, reset 00:00 UTC.</li>
+          <li>Top-up Rupiah minimum Rp10.000 lewat QRIS, virtual account, atau e-wallet.</li>
+          <li>Kurs tetap Rp19.000 per USD, harga model ditampilkan dalam Rupiah.</li>
+          <li>Level akun menurunkan faktor pemakaian model gratis dari 3x (Level 1) sampai 1x (Level 5).</li>
+          <li>Bonus referral dua sisi setelah top-up pertama teman yang kamu undang.</li>
+        </ul>
+        <h2>Mulai</h2>
+        <ol>
+          <li>Daftar dengan Google di <a href="%SITE_URL%/register">%SITE_URL%/register</a>.</li>
+          <li>Buat API key di dashboard.</li>
+          <li>
+            Panggil <code>%SITE_URL%/v1/chat/completions</code> dengan header
+            <code>Authorization: Bearer sk-...</code>.
+          </li>
+        </ol>
+        <p>
+          Harga dan katalog model: <a href="%SITE_URL%/pricing">Pricing</a> ·
+          Dokumentasi: <a href="%SITE_URL%/docs">Docs</a> ·
+          Status model: <a href="%SITE_URL%/status">Status</a> ·
+          Ringkasan untuk AI: <a href="%SITE_URL%/llms.txt">llms.txt</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

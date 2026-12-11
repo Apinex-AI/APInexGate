@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { PROVIDER_ORDER } from '../../shared/providers'
 import { officialPriceForModel } from '../../shared/officialPrices'
@@ -10,6 +11,7 @@ import { captureReferralFromUrl } from '../auth/referral'
 import { useSiteLinks } from '../lib/siteLinks'
 import { apiOrigin } from '../lib/brand'
 import { formatIdr, formatIdrCompact } from '../lib/currency'
+import { formatTokenCount, formatUsdExact } from '../../shared/billing'
 import { BrandName } from '../components/BrandName'
 import './Landing.css'
 
@@ -22,6 +24,26 @@ type PublicModel = {
   dollarsPer1M: number
   inputDollarsPer1M?: number
   outputDollarsPer1M?: number
+}
+
+type PublicLevel = { level: number; topupUsd: number; weight: number }
+
+type PublicOffers = {
+  freeDailyTokens: number
+  idrPerUsd: number
+  minTopupIdr: number
+  referral: {
+    enabled: boolean
+    referrerRewardUsd: number
+    refereeRewardUsd: number
+    minPurchaseUsd: number
+  }
+}
+
+type PromoEvent = {
+  phase: string
+  endsAt?: string | null
+  models?: Array<{ id: string; name: string; discountPct: number }>
 }
 
 const LANDING_PROVIDERS = PROVIDER_ORDER.filter((name) => name !== 'Free')
@@ -304,10 +326,372 @@ function GatewayControlDeck({ models }: { models: PublicModel[] }) {
   )
 }
 
+function Reveal({
+  children,
+  className,
+  id,
+}: {
+  children: ReactNode
+  className?: string
+  id?: string
+}) {
+  const reduce = useReducedMotion()
+  return (
+    <motion.section
+      id={id}
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.section>
+  )
+}
+
+function quotaLabel(tokens: number) {
+  if (tokens > 0 && tokens % 1_000_000 === 0) return `${tokens / 1_000_000} juta`
+  return formatTokenCount(tokens)
+}
+
+function rupiah(idr: number) {
+  return `Rp${Math.round(idr).toLocaleString('id-ID')}`
+}
+
+function FreeModelsSection({
+  freeModels,
+  offers,
+}: {
+  freeModels: PublicModel[]
+  offers: PublicOffers | null
+}) {
+  const quota = offers?.freeDailyTokens ?? 10_000_000
+  const minTopup = offers?.minTopupIdr ?? 10_000
+  return (
+    <Reveal className="lp-section lp-free" id="gratis">
+      <div className="lp-section-head">
+        <span className="lp-kicker">Gratis dulu</span>
+        <h2>
+          Kuota AI gratis <span className="lp-hero-gradient-text">setiap hari</span>.
+          <br />
+          Tanpa kartu kredit.
+        </h2>
+        <p>
+          Daftar pakai Google, buat satu API key, dan langsung akses model berlabel{' '}
+          <strong>Free</strong> dengan kuota harian {quotaLabel(quota)} token. Reset otomatis setiap
+          00:00 UTC — cukup untuk belajar, eksperimen prompt, dan prototipe aplikasi.
+        </p>
+      </div>
+
+      <div className="lp-free-stats">
+        <div className="lp-free-stat">
+          <strong>{quotaLabel(quota)}</strong>
+          <span>token gratis / hari</span>
+        </div>
+        <div className="lp-free-stat">
+          <strong>Rp0</strong>
+          <span>biaya untuk mulai</span>
+        </div>
+        <div className="lp-free-stat">
+          <strong>00:00 UTC</strong>
+          <span>reset harian otomatis</span>
+        </div>
+        <div className="lp-free-stat">
+          <strong>1 key</strong>
+          <span>untuk semua model</span>
+        </div>
+      </div>
+
+      {freeModels.length > 0 ? (
+        <div className="lp-free-models" aria-label="Model gratis yang tersedia">
+          <span className="lp-free-models-label">Model gratis yang bisa langsung dipakai</span>
+          <div className="lp-free-model-chips">
+            {freeModels.slice(0, 10).map((model) => (
+              <span key={model.id} className="lp-free-chip">
+                <span className="lp-free-chip-dot" aria-hidden />
+                <span>{model.name}</span>
+                {model.contextWindow ? (
+                  <small>{model.contextWindow}</small>
+                ) : null}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      <div className="lp-section-actions">
+        <a className="btn btn-primary btn-lg" href="/register">
+          Klaim kuota gratis
+        </a>
+        <a className="btn btn-secondary btn-lg" href="/models">
+          Lihat semua model
+        </a>
+      </div>
+
+      <p className="lp-fineprint">
+        Kuota dihitung dari token input + output dikali faktor level akun: Level 1 = 3×, Level 5 =
+        1×. Makin tinggi level, makin lama kuota bertahan. Top-up berbayar mulai {rupiah(minTopup)}.
+      </p>
+    </Reveal>
+  )
+}
+
+function BonusSection({
+  levels,
+  offers,
+  promo,
+}: {
+  levels: PublicLevel[]
+  offers: PublicOffers | null
+  promo: PromoEvent | null
+}) {
+  const referral = offers?.referral
+  const promoLive = promo?.phase === 'live' && (promo.models?.length ?? 0) > 0
+  const bestPromo = promoLive
+    ? Math.max(...(promo?.models ?? []).map((model) => model.discountPct))
+    : 0
+
+  return (
+    <Reveal className="lp-section lp-bonus">
+      <div className="lp-section-head">
+        <span className="lp-kicker">Bonus &amp; hemat</span>
+        <h2>Makin sering dipakai, makin murah.</h2>
+        <p>
+          Selain kuota gratis harian, ada tiga cara lain untuk menekan biaya: naik level dari
+          top-up, undang teman lewat kode referral, dan ikut promo yang sedang berjalan.
+        </p>
+      </div>
+
+      <div className="lp-bonus-grid">
+        <article className="lp-bonus-card">
+          <span className="lp-bonus-icon" aria-hidden>
+            ⚡
+          </span>
+          <h3>Level akun</h3>
+          <p>Akumulasi top-up menaikkan level dan menurunkan faktor pemakaian model gratis.</p>
+          <ul className="lp-level-list">
+            {(levels.length > 0 ? levels : [
+              { level: 1, topupUsd: 0, weight: 3 },
+              { level: 2, topupUsd: 20, weight: 2.5 },
+              { level: 3, topupUsd: 50, weight: 2 },
+              { level: 4, topupUsd: 100, weight: 1.5 },
+              { level: 5, topupUsd: 200, weight: 1 },
+            ]).map((level) => (
+              <li key={level.level}>
+                <span>
+                  L{level.level}
+                  {level.topupUsd > 0 ? <small> · top-up ${level.topupUsd}</small> : <small> · otomatis</small>}
+                </span>
+                <strong>{level.weight}×</strong>
+              </li>
+            ))}
+          </ul>
+          <p className="lp-bonus-foot">Faktor 1× berarti kuota gratis bertahan paling lama.</p>
+        </article>
+
+        <article className="lp-bonus-card">
+          <span className="lp-bonus-icon" aria-hidden>
+            🤝
+          </span>
+          <h3>Bonus referral</h3>
+          {referral?.enabled ? (
+            <>
+              <p>
+                Bagikan kode referralmu. Kamu dan temanmu sama-sama dapat saldo setelah top-up
+                pertama teman memenuhi minimum.
+              </p>
+              <div className="lp-referral-duo">
+                <div>
+                  <strong>{formatUsdExact(referral.referrerRewardUsd)}</strong>
+                  <span>≈ {rupiah(referral.referrerRewardUsd * (offers?.idrPerUsd ?? 19_000))} untuk kamu</span>
+                </div>
+                <div>
+                  <strong>{formatUsdExact(referral.refereeRewardUsd)}</strong>
+                  <span>≈ {rupiah(referral.refereeRewardUsd * (offers?.idrPerUsd ?? 19_000))} untuk teman</span>
+                </div>
+              </div>
+              <p className="lp-bonus-foot">
+                Minimum top-up teman: {rupiah(referral.minPurchaseUsd * (offers?.idrPerUsd ?? 19_000))}.
+              </p>
+            </>
+          ) : (
+            <p>Program referral sedang tidak aktif. Pantau halaman Rewards di dashboard.</p>
+          )}
+          <a className="lp-bonus-link" href="/register">
+            Mulai dan dapatkan kode →
+          </a>
+        </article>
+
+        <article className="lp-bonus-card">
+          <span className="lp-bonus-icon" aria-hidden>
+            🎁
+          </span>
+          <h3>Promo &amp; diskon event</h3>
+          {promoLive ? (
+            <>
+              <p>
+                Sedang berlangsung: diskon hingga <strong>{bestPromo}%</strong> untuk{' '}
+                {promo?.models?.length ?? 0} model pilihan.
+              </p>
+              <p className="lp-bonus-foot">
+                Berlaku untuk pengguna yang memenuhi syarat top-up selama periode event.
+              </p>
+              <a className="lp-bonus-link" href="/pricing">
+                Lihat harga promo →
+              </a>
+            </>
+          ) : (
+            <>
+              <p>
+                Promo top-up dan diskon model dijalankan berkala. Saat event aktif, diskon otomatis
+                terlihat di halaman harga dan dashboard.
+              </p>
+              <a className="lp-bonus-link" href="/pricing">
+                Cek harga terkini →
+              </a>
+            </>
+          )}
+        </article>
+
+        <article className="lp-bonus-card">
+          <span className="lp-bonus-icon" aria-hidden>
+            💸
+          </span>
+          <h3>Harga Rupiah transparan</h3>
+          <p>
+            Kurs tetap {rupiah(offers?.idrPerUsd ?? 19_000)} per USD. Harga per 1 juta token
+            ditampilkan dalam Rupiah — tanpa biaya tersembunyi.
+          </p>
+          <p className="lp-bonus-foot">
+            Top-up minimum {rupiah(offers?.minTopupIdr ?? 10_000)} via QRIS, virtual account, atau
+            e-wallet.
+          </p>
+          <a className="lp-bonus-link" href="/pricing">
+            Buka daftar harga →
+          </a>
+        </article>
+      </div>
+    </Reveal>
+  )
+}
+
+function HowItWorksSection({ exampleModelId }: { exampleModelId: string }) {
+  return (
+    <Reveal className="lp-section lp-how">
+      <div className="lp-section-head">
+        <span className="lp-kicker">Tiga langkah</span>
+        <h2>Dari daftar sampai request pertama, di bawah satu menit.</h2>
+      </div>
+      <div className="lp-how-grid">
+        <div className="lp-how-step">
+          <span className="lp-how-num">01</span>
+          <h3>Daftar pakai Google</h3>
+          <p>Tanpa kartu kredit. Akun otomatis mendapat kuota gratis harian untuk model Free.</p>
+        </div>
+        <div className="lp-how-step">
+          <span className="lp-how-num">02</span>
+          <h3>Salin API key</h3>
+          <p>Buat key di dashboard, salin sekali, lalu simpan di environment variable aplikasi.</p>
+        </div>
+        <div className="lp-how-step">
+          <span className="lp-how-num">03</span>
+          <h3>Panggil API</h3>
+          <p>Ganti base URL ke endpoint kami. Format request tetap OpenAI-compatible.</p>
+        </div>
+      </div>
+      <pre className="lp-how-code">
+        <code>{`curl ${apiOrigin()}/v1/chat/completions \\
+  -H "Authorization: Bearer sk-..." \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "${exampleModelId}",
+    "messages": [{ "role": "user", "content": "Halo!" }]
+  }'`}</code>
+      </pre>
+      <p className="lp-fineprint">
+        Untuk Claude Code gunakan <code>ANTHROPIC_BASE_URL={apiOrigin()}</code> tanpa{' '}
+        <code>/v1</code>. Panduan lengkap ada di <a href="/docs">dokumentasi</a>.
+      </p>
+    </Reveal>
+  )
+}
+
+const FAQ_ITEMS: Array<{ q: string; a: string }> = [
+  {
+    q: 'Apakah benar ada model AI gratis?',
+    a: 'Ya. Model yang diberi label Free bisa dipakai dengan kuota harian gratis yang direset setiap 00:00 UTC. Tidak perlu kartu kredit untuk mulai.',
+  },
+  {
+    q: 'Bagaimana kuota gratis dihitung?',
+    a: 'Pemakaian dihitung dari token input ditambah token output, lalu dikali faktor level akun. Level 1 memakai faktor 3× dan Level 5 memakai 1×, jadi level yang lebih tinggi membuat kuota bertahan lebih lama.',
+  },
+  {
+    q: 'Kalau mau lanjut setelah kuota habis, bagaimana?',
+    a: 'Top-up saldo dalam Rupiah lewat QRIS, virtual account, atau e-wallet. Minimum Rp10.000 dengan kurs tetap Rp19.000 per USD, dan saldo langsung masuk setelah pembayaran terkonfirmasi.',
+  },
+  {
+    q: 'Apakah kompatibel dengan OpenAI dan Anthropic SDK?',
+    a: 'Kompatibel. Gunakan /v1/chat/completions untuk format OpenAI, /v1/messages untuk Anthropic Messages, dan /v1/responses untuk OpenAI Responses — semuanya dengan satu API key.',
+  },
+  {
+    q: 'Bagaimana cara mendapat bonus referral?',
+    a: 'Bagikan kode referral dari dashboard. Kamu dan temanmu sama-sama mendapat saldo bonus setelah teman melakukan top-up pertama yang memenuhi minimum pembelian.',
+  },
+  {
+    q: 'CLI dan editor apa saja yang didukung?',
+    a: 'Cursor, OpenCode, Hermes, Codex, dan Claude Code didukung lewat base URL yang sama. Claude Code memakai origin tanpa /v1 dan API key sebagai auth token.',
+  },
+]
+
+function FaqSection() {
+  return (
+    <Reveal className="lp-section lp-faq">
+      <div className="lp-section-head">
+        <span className="lp-kicker">FAQ</span>
+        <h2>Pertanyaan yang sering muncul.</h2>
+      </div>
+      <div className="lp-faq-list">
+        {FAQ_ITEMS.map((item) => (
+          <details key={item.q} className="lp-faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </Reveal>
+  )
+}
+
+function FinalCtaSection() {
+  return (
+    <Reveal className="lp-final">
+      <div className="lp-final-inner">
+        <span className="lp-kicker">Siap mulai?</span>
+        <h2>
+          Kuota gratis hari ini <span className="lp-hero-gradient-text">hangus kalau tidak dipakai</span>.
+        </h2>
+        <p>Daftar sekali, dapat API key, dan coba model gratis sekarang juga.</p>
+        <div className="lp-section-actions">
+          <a className="btn btn-primary btn-lg" href="/register">
+            Daftar gratis
+          </a>
+          <a className="btn btn-secondary btn-lg" href="/pricing">
+            Lihat harga
+          </a>
+        </div>
+      </div>
+    </Reveal>
+  )
+}
+
 export function Landing() {
   const reduce = useReducedMotion()
   const [loggedIn, setLoggedIn] = useState(false)
   const [models, setModels] = useState<PublicModel[]>([])
+  const [offers, setOffers] = useState<PublicOffers | null>(null)
+  const [levels, setLevels] = useState<PublicLevel[]>([])
+  const [promo, setPromo] = useState<PromoEvent | null>(null)
   const links = useSiteLinks()
 
   useEffect(() => {
@@ -329,7 +713,42 @@ export function Landing() {
         setModels(Array.isArray(data.models) ? data.models : [])
       })
       .catch(() => undefined)
+
+    fetch('/api/public/offers')
+      .then(async (res) => (res.ok ? ((await res.json()) as PublicOffers) : null))
+      .then((data) => {
+        if (data) setOffers(data)
+      })
+      .catch(() => undefined)
+
+    fetch('/api/public/levels')
+      .then(async (res) => {
+        if (!res.ok) return
+        const data = (await res.json()) as { levels?: PublicLevel[] }
+        setLevels(Array.isArray(data.levels) ? data.levels : [])
+      })
+      .catch(() => undefined)
+
+    fetch('/api/public/promo-event')
+      .then(async (res) => (res.ok ? ((await res.json()) as PromoEvent) : null))
+      .then((data) => {
+        if (data) setPromo(data)
+      })
+      .catch(() => undefined)
   }, [])
+
+  const freeModels = useMemo(
+    () =>
+      models.filter(
+        (model) =>
+          model.provider.toLowerCase() === 'free' ||
+          model.id.startsWith('free/') ||
+          model.id.startsWith('free-'),
+      ),
+    [models],
+  )
+
+  const exampleModelId = freeModels[0]?.id ?? 'free/model'
 
   return (
     <div className="lp">
@@ -348,7 +767,9 @@ export function Landing() {
             <span><BrandName /></span>
           </a>
           <nav className="lp-nav">
+            <a href="#gratis">Gratis</a>
             <a href="/models">Models</a>
+            <a href="/pricing">Harga</a>
             <a href="/docs">Documentation</a>
             <a href="/status">Status</a>
 
@@ -447,6 +868,12 @@ export function Landing() {
           <GatewayControlDeck models={models} />
         </motion.div>
       </section>
+
+      <FreeModelsSection freeModels={freeModels} offers={offers} />
+      <BonusSection levels={levels} offers={offers} promo={promo} />
+      <HowItWorksSection exampleModelId={exampleModelId} />
+      <FaqSection />
+      <FinalCtaSection />
     </div>
   )
 }
