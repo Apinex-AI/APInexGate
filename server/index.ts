@@ -14,6 +14,7 @@ import { startModelStatusPoller } from './modelStatusPoller.js'
 
 import { startProviderBalanceSyncJob } from './providerKeys.js'
 import { startPaymentInvoiceExpiryJob } from './paymentExpiry.js'
+import { startCloudBillingJob } from './cloud/cloudBilling.js'
 import './seed.js'
 import { importCatalogFiles } from './catalogImport.js'
 import { sanitizeErrorMessage } from './upstreamFallback.js'
@@ -320,6 +321,7 @@ startModelStatusPoller()
 startProviderBalanceSyncJob()
 
 startPaymentInvoiceExpiryJob()
+startCloudBillingJob()
 
 try {
   const { startActivityLogMaintenance } = await import('./userActivityLog.js')

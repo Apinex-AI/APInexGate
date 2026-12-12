@@ -129,6 +129,7 @@ import {
   getPromoBonusPct,
 } from './promoBonus.js'
 import { registerGatewayRoutes } from './gateway.js'
+import { registerCloudRoutes } from './cloud/cloudRoutes.js'
 
 import {
   buildGoogleAuthorizeUrl,
@@ -3724,4 +3725,5 @@ export async function registerRoutes(app: FastifyInstance) {
   })
 
   await registerGatewayRoutes(app)
+  await registerCloudRoutes(app)
 }
