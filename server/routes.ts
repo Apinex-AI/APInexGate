@@ -66,6 +66,7 @@ import {
   verifyAndCreditSubscriptionPayment,
 } from './subscriptionPayments.js'
 import { isSubscriptionPlanKey, nextUtcResetIso } from '../shared/subscriptions.js'
+import { startOfWibDayIso } from '../shared/wib.js'
 import {
   adminRpmUser,
   getRpmCatalog,
@@ -2024,6 +2025,12 @@ export async function registerRoutes(app: FastifyInstance) {
     const keys = db.prepare("SELECT COUNT(*) AS count FROM api_keys WHERE status = 'active'").get() as { count: number }
     const requests = db.prepare('SELECT COALESCE(SUM(requests), 0) AS count FROM users').get() as { count: number }
     const revenue = db.prepare("SELECT COALESCE(SUM(amount_cents), 0) AS cents FROM balance_transactions WHERE type = 'top_up' AND status = 'completed'").get() as { cents: number }
+    const topupsSince = startOfWibDayIso()
+    const topupsToday = db.prepare(`
+      SELECT COUNT(*) AS count, COALESCE(SUM(amount_cents), 0) AS cents
+      FROM balance_transactions
+      WHERE type = 'top_up' AND status = 'completed' AND created_at >= ?
+    `).get(topupsSince) as { count: number; cents: number }
     const usageSince = new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString()
     const usageRaw = db.prepare(`
       SELECT
@@ -2076,6 +2083,11 @@ export async function registerRoutes(app: FastifyInstance) {
         byProvider: provider.byProvider ?? {},
       },
       providerKeys,
+      topupsToday: {
+        count: topupsToday.count,
+        totalUsd: topupsToday.cents / 100,
+        sinceIso: topupsSince,
+      },
       usage,
       activity,
     }

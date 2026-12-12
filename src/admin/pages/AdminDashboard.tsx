@@ -131,17 +131,19 @@ export function AdminDashboard() {
         <article className="admin-stat-card">
           <div className="admin-stat-label">
             <IconPulse size={16} />
-            <span>Daily earnings</span>
+            <span>Top-ups today</span>
           </div>
           <strong className="provider-balance">
-            {(() => {
-              const usd = data.dailyReportRevenue?.totalRevenueUsd ?? 0
-              return `$${usd.toLocaleString('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}`
-            })()}
+            {`$${data.topupsToday.totalUsd.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}`}
           </strong>
+          <small>
+            {data.topupsToday.count === 1
+              ? '1 top-up credited'
+              : `${data.topupsToday.count} top-ups credited`}
+          </small>
         </article>
 
         <article className="admin-stat-card">
