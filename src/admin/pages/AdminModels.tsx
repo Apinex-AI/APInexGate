@@ -79,6 +79,9 @@ export function AdminModels() {
   const [editRoutes, setEditRoutes] = useState<EditableRoute[]>([])
   const [activeRoute, setActiveRoute] = useState(0)
   const [statusRefreshing, setStatusRefreshing] = useState<Set<string>>(new Set())
+  const [syncOpen, setSyncOpen] = useState(false)
+  const [markupInput, setMarkupInput] = useState('15')
+  const [syncResult, setSyncResult] = useState<{ imported: number; repriced: number; total: number } | null>(null)
 
   const refresh = () => {
     adminApi.models()
@@ -216,6 +219,15 @@ export function AdminModels() {
     setEditTarget(null)
   }
 
+  async function syncCatalog() {
+    const pct = Number(markupInput)
+    if (!Number.isFinite(pct) || pct < 0 || pct > 100) return
+    await run(async () => {
+      const result = await adminApi.syncCatalogWithMarkup(pct)
+      setSyncResult(result)
+    }, `Catalog synced with ${pct}% markup`)
+  }
+
   return (
     <div className="admin-page">
       <AdminPageHeader
@@ -228,15 +240,13 @@ export function AdminModels() {
               className="btn btn-secondary"
               type="button"
               disabled={busy}
-              onClick={() =>
-                void run(
-                  () => adminApi.importApinexModels(),
-                  'Imported all APInex models & pricing',
-                )
-              }
+              onClick={() => {
+                setSyncResult(null)
+                setSyncOpen(true)
+              }}
             >
               <IconRefresh size={15} />
-              Import all APInex models
+              Sync catalog
             </button>
             <button
               className="btn btn-primary"
@@ -285,7 +295,7 @@ export function AdminModels() {
         {filtered.length === 0 ? (
             <EmptyState
               title={models.length === 0 ? 'No models yet' : 'No matches'}
-              description={models.length === 0 ? 'Import the full APInex catalog in one click or add a single model.' : 'Try another filter.'}
+              description={models.length === 0 ? 'Sync the full APInex catalog (with markup) in one click or add a single model.' : 'Try another filter.'}
               action={
                 models.length === 0 ? (
                   <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
@@ -293,14 +303,12 @@ export function AdminModels() {
                       className="btn btn-primary btn-sm"
                       type="button"
                       disabled={busy}
-                      onClick={() =>
-                        void run(
-                          () => adminApi.importApinexModels(),
-                          'Imported all APInex models & pricing',
-                        )
-                      }
+                      onClick={() => {
+                        setSyncResult(null)
+                        setSyncOpen(true)
+                      }}
                     >
-                      Import all APInex models
+                      Sync catalog
                     </button>
                     <button className="btn btn-secondary btn-sm" type="button" onClick={() => setCreateOpen(true)}>
                       Add model
@@ -495,6 +503,57 @@ export function AdminModels() {
             </table>
           )}
       </div>
+
+      <Modal
+        open={syncOpen}
+        onClose={() => { setSyncOpen(false); setSyncResult(null) }}
+        title="Sync APInex catalog"
+        footer={
+          <>
+            <button className="btn btn-secondary" type="button" onClick={() => { setSyncOpen(false); setSyncResult(null) }}>
+              {syncResult ? 'Close' : 'Cancel'}
+            </button>
+            <button
+              className="btn btn-primary"
+              type="button"
+              disabled={busy || !Number.isFinite(Number(markupInput)) || Number(markupInput) < 0 || Number(markupInput) > 100}
+              onClick={() => void syncCatalog()}
+            >
+              Sync now
+            </button>
+          </>
+        }
+      >
+        <div className="form-stack">
+          <p className="field-hint">
+            Pulls the latest APInex model catalog and recalculates every paid model&apos;s retail price
+            from the upstream base price plus your markup. Repeated syncs never compound.
+          </p>
+          <div className="field">
+            <label htmlFor="sync-markup">Markup (%)</label>
+            <input
+              id="sync-markup"
+              className="input"
+              type="number"
+              min="0"
+              max="100"
+              step="0.5"
+              value={markupInput}
+              onChange={(event) => setMarkupInput(event.target.value)}
+            />
+            <p className="field-hint">
+              Example: 15% turns an upstream $1.00 / 1M into $1.15 / 1M. Free models stay free.
+              Manual price edits will be overwritten.
+            </p>
+          </div>
+          {syncResult && (
+            <p className="field-hint">
+              Synced {syncResult.total} catalog models · imported {syncResult.imported} new · repriced{' '}
+              {syncResult.repriced}
+            </p>
+          )}
+        </div>
+      </Modal>
 
       <Modal
         open={formOpen}

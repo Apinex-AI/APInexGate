@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.2 — 2026-12-09
+
+### Changed
+
+- Rebrand the product as **Tokenation** for the `tokenation.biz.id` deployment. APInex remains the upstream provider and is still credited in the license and upstream documentation.
+- Adopt the Tokenation brand kit: icon, favicon, logo lockup, palette, social preview, and the "Satu API, semua model" tagline.
+- Rename the customer API key placeholder in docs and UI from `$APINEX_API_KEY` to `$TOKENATION_API_KEY`.
+- Rename the package to `tokenation-gate` and update repository presentation, support, security, and issue-template links.
+- Point `.env.example` at `SITE_NAME=Tokenation` and add a commented production block for `tokenation.biz.id`.
+
+### Unchanged
+
+- Gateway routing, billing, authentication, and payment behavior are unchanged in this release.
+- The upstream provider integration (`api.apinex.bond`, `sk-apx-...` keys, admin provider management) stays as-is.
+
 ## 1.0.1 — 2026-11-29
 
 ### Changed

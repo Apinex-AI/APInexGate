@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" width="680" height="128">
+  <title>Tokenation</title>
+  <defs>
+    <linearGradient id="coin-logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A5C"/>
+      <stop offset="1" stop-color="#E5468F"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 32 A32 32 0 1 1 64 32 A32 32 0 1 1 0 32 Z" fill="url(#coin-logo)"/>
+  <ellipse cx="32" cy="32" rx="27" ry="9.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.63" stroke-width="1.6"/>
+  <path d="M27.2 19.84 H36.8 V23.68 H33.92 V44.16 H30.08 V23.68 H27.2 Z" fill="#FFFFFF"/>
+  <text x="78" y="44" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-weight="800" font-size="38" letter-spacing="-1.2" fill="#0F172A">tokenation</text>
+</svg>

@@ -1,12 +1,12 @@
 name: Feature request
-description: Propose an APInexGate feature or documentation improvement.
+description: Propose an Tokenation feature or documentation improvement.
 title: "[Feature]: "
 body:
   - type: markdown
     attributes:
       value: |
-        Use this public form for gateway software or documentation improvements, not upstream pricing promises, account support, or a self-hosted operator's payment/refund requests. See [SUPPORT.md](https://github.com/Apinex-AI/APInexGate/blob/main/SUPPORT.md).
-        Report suspected vulnerabilities privately via [SECURITY.md](https://github.com/Apinex-AI/APInexGate/blob/main/SECURITY.md).
+        Use this public form for gateway software or documentation improvements, not upstream pricing promises, account support, or a self-hosted operator's payment/refund requests. See [SUPPORT.md](https://github.com/alfianfahrurlukito-dev/tokenation-gate/blob/main/SUPPORT.md).
+        Report suspected vulnerabilities privately via [SECURITY.md](https://github.com/alfianfahrurlukito-dev/tokenation-gate/blob/main/SECURITY.md).
 
         Use synthetic examples only. Never include credentials, API keys, authorization headers, session cookies, billing/payment payloads, database dumps, or customer prompts, responses, or other content in text, screenshots, attachments, or linked files.
   - type: checkboxes
@@ -14,7 +14,7 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I searched existing issues and this request concerns APInexGate software or documentation.
+        - label: I searched existing issues and this request concerns Tokenation software or documentation.
           required: true
         - label: This is not a vulnerability report; all examples and attachments are synthetic and contain no secrets or customer/billing data.
           required: true

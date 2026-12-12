@@ -4,46 +4,44 @@
 
 About description:
 
-> Self-hosted AI API storefront with customer wallets, subscriptions, vouchers, and an admin panel — powered by APInex.
+> Storefront API AI self-hosted dengan dompet pelanggan, langganan, voucher, dan panel admin — ditenagai upstream APInex.
 
-Homepage: <https://apinex.bond/resell>
+Homepage: <https://tokenation.biz.id>
 
-Topics: `ai-gateway`, `llm-gateway`, `api-gateway`, `openai-compatible`, `self-hosted`, `white-label`, `billing`, `typescript`, `fastify`, `apinex`.
+Topics: `ai-gateway`, `llm-gateway`, `api-gateway`, `openai-compatible`, `self-hosted`, `white-label`, `billing`, `rupiah`, `typescript`, `fastify`, `apinex`.
 
 Maintainers can update these using an authorized GitHub CLI account:
 
 ```sh
-gh repo edit Apinex-AI/APInexGate \
-  --description 'Self-hosted AI API storefront with customer wallets, subscriptions, vouchers, and an admin panel — powered by APInex.' \
-  --homepage https://apinex.bond/resell \
-  --add-topic ai-gateway,llm-gateway,api-gateway,openai-compatible,self-hosted,white-label,billing,typescript,fastify,apinex
+gh repo edit alfianfahrurlukito-dev/tokenation-gate \
+  --description 'Storefront API AI self-hosted dengan dompet pelanggan, langganan, voucher, dan panel admin — ditenagai upstream APInex.' \
+  --homepage https://tokenation.biz.id \
+  --add-topic ai-gateway,llm-gateway,api-gateway,openai-compatible,self-hosted,white-label,billing,rupiah,typescript,fastify,apinex
 ```
 
 ## Social preview
 
-The repository card is [public/brand/social-preview-gateway.png](../public/brand/social-preview-gateway.png), **1280 × 640 PNG**. It uses APInex's brand mark and a synthetic dashboard illustration, not customer data or screenshots of a live account. Interface content is illustrative, not a promise of model prices, catalog size, or account performance.
+The repository card is [public/brand/social-preview-tokenation.png](../public/brand/social-preview-tokenation.png), **1280 × 640 PNG**. It uses the Tokenation brand kit palette and a synthetic dashboard illustration, not customer data or screenshots of a live account. Interface content is illustrative, not a promise of model prices, catalog size, or account performance.
 
-Regenerate with optional Python 3 + Pillow tooling (not a runtime dependency):
+Regenerate with optional Python 3 + Pillow tooling (not a runtime dependency). The brand kit wordmark uses Plus Jakarta Sans; pass its TTF as `--brand-font` for the closest match:
 
 ```sh
-python3 scripts/render-social-preview.py
-# On Linux, provide paths to your installed regular/bold TrueType fonts:
-python3 scripts/render-social-preview.py --font /path/to/regular.ttf --bold-font /path/to/bold.ttf
+python3 scripts/render-social-preview.py --brand-font /path/to/PlusJakartaSans.ttf
+# On Linux, also provide paths to your installed regular/bold TrueType fonts:
+python3 scripts/render-social-preview.py --font /path/to/regular.ttf --bold-font /path/to/bold.ttf --brand-font /path/to/PlusJakartaSans.ttf
 ```
 
 GitHub repository social preview is a **separate setting**, not the README image or website Open Graph metadata. GitHub CLI and the documented REST/GraphQL repository APIs do not expose a supported social-preview upload field. Do not mistake a committed image or release asset for an applied setting.
 
 An administrator must upload the PNG in **Settings → General → Social preview → Edit → Upload an image**. The card is also attached to the release for easy download. This last UI step is required unless GitHub adds a supported API.
 
-For the APInex marketing site's `/resell` page, use the same card as its `og:image` and `twitter:image`, with width `1280`, height `640`, and descriptive alt text. That site's deployment is separate from this repository. Do not replace a reseller's customer-facing card with the APInexGate project advertisement by default.
-
 ## Private security reporting
 
 Enable GitHub's private reporting separately from the policy file:
 
 ```sh
-gh api --method PUT repos/Apinex-AI/APInexGate/private-vulnerability-reporting
-gh api repos/Apinex-AI/APInexGate/private-vulnerability-reporting
+gh api --method PUT repos/alfianfahrurlukito-dev/tokenation-gate/private-vulnerability-reporting
+gh api repos/alfianfahrurlukito-dev/tokenation-gate/private-vulnerability-reporting
 ```
 
 Keep [SECURITY.md](../SECURITY.md) and [SUPPORT.md](../SUPPORT.md) accurate. Do not promise a dedicated security mailbox, response SLA, or bounty unless one has actually been established.

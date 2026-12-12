@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenation Brand Kit v2</title>
+<link rel="icon" href="tokenation-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F172A; --rose:#D6387D; --rose-hover:#C42B70; --rose-pressed:#A81E5E;
+    --rose-soft:#FDEFF4; --sunset-1:#FF8A5C; --sunset-2:#E5468F;
+    --surface:#FFFFFF; --mist:#F7F8FA; --line:#E6E9F0;
+    --text-2:#556173; --text-3:#8A93A6; --bg:#F7F8FA; --card:#FFFFFF; --text:#0F172A;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#0B1020; --card:#111827; --text:#EDF0F6; --text-2:#9AA3B5; --line:#233048; }
+  }
+  :root[data-theme="dark"]{ --bg:#0B1020; --card:#111827; --text:#EDF0F6; --text-2:#9AA3B5; --line:#233048; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 16px 80px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  header svg{width:44px;height:44px}
+  h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:0}
+  .lead{color:var(--text-2);max-width:640px;margin:6px 0 40px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-3);font-weight:700;margin:48px 0 14px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .stage{border-radius:14px;display:flex;align-items:center;justify-content:center;min-height:180px;padding:24px}
+  .stage.light{background:#fff;border:1px solid var(--line)}
+  .stage.dark{background:var(--ink)}
+  .stage.grad{background:linear-gradient(135deg,var(--sunset-1),var(--sunset-2))}
+  .lockup{display:flex;align-items:center;gap:14px}
+  .lockup svg{width:52px;height:52px;flex:none}
+  .word{font-weight:800;font-size:34px;letter-spacing:-.04em}
+  .cap{font-size:13px;color:var(--text-2);margin-top:12px}
+  .sizes{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+  .sizes figure{margin:0;text-align:center;font-size:12px;color:var(--text-3)}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .sw .chip{height:110px}
+  .sw .meta{padding:12px 14px}
+  .sw b{display:block;font-size:15px}
+  .sw code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-2)}
+  .type .big{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+  .type .mid{font-size:20px;font-weight:700;margin-top:10px}
+  .type p{color:var(--text-2);margin:8px 0 0}
+  pre{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--ink);color:#DDE4FF;border-radius:12px;padding:16px;overflow-x:auto}
+  pre .k{color:var(--sunset-1)} pre .s{color:#F3A6C6}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .btn{font:700 15px 'Plus Jakarta Sans',sans-serif;border-radius:12px;padding:12px 20px;border:0;cursor:pointer}
+  .btn.p{background:var(--rose);color:#fff}
+  .btn.h{background:var(--rose-hover);color:#fff}
+  .btn.s{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+  .btn.g{background:linear-gradient(135deg,var(--sunset-1),var(--sunset-2));color:#fff}
+  ul.rules{margin:0;padding-left:18px;color:var(--text-2)} ul.rules li{margin:6px 0}
+  ul.rules b{color:var(--text)}
+  .dl a{color:var(--rose);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#E5468F"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk1)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg>
+    <h1>Tokenation Brand Kit <small style="font-weight:600;color:#8A93A6">v2</small></h1>
+  </header>
+  <p class="lead">Satu API, semua model AI. Logo baru: <b>koin</b> bergradien sunset dengan huruf <b>T</b>, dikelilingi cincin orbit. Koin = token yang dibayar per pemakaian; cincin = orbit 50 model di satu pintu masuk.</p>
+
+  <h2>Logo</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="stage light"><div class="lockup">
+        <svg viewBox="0 0 512 512"><defs><linearGradient id="gk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#E5468F"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk2)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg>
+        <span class="word" style="color:#0F172A">tokenation</span></div></div>
+      <div class="cap">Utama, untuk latar terang</div>
+    </div>
+    <div class="card">
+      <div class="stage dark"><div class="lockup">
+        <svg viewBox="0 0 512 512"><defs><linearGradient id="gk3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA07A"/><stop offset="1" stop-color="#F0629C"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk3)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg>
+        <span class="word" style="color:#fff">tokenation</span></div></div>
+      <div class="cap">Untuk latar gelap (gradien versi terang)</div>
+    </div>
+    <div class="card">
+      <div class="stage grad"><div class="lockup">
+        <svg viewBox="0 0 512 512"><defs><linearGradient id="gk4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF1E9"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk4)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#E5468F" stroke-opacity=".38" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#E5468F"/></svg>
+        <span class="word" style="color:#fff">tokenation</span></div></div>
+      <div class="cap">Di atas latar gradien: koin dibalik jadi putih</div>
+    </div>
+    <div class="card">
+      <div class="stage light" style="background:#F7F8FA">
+        <svg viewBox="0 0 512 512" width="120" height="120"><defs><linearGradient id="gk5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#E5468F"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk5)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg>
+      </div>
+      <div class="cap">Ikon saja: avatar, favicon, app icon</div>
+    </div>
+  </div>
+
+  <h2>Ikon dan favicon</h2>
+  <div class="card">
+    <div class="sizes">
+      <figure><svg width="128" height="128" viewBox="0 0 512 512"><defs><linearGradient id="gk6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#E5468F"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk6)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg><figcaption>128</figcaption></figure>
+      <figure><svg width="64" height="64" viewBox="0 0 512 512"><defs><linearGradient id="gk7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#E5468F"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk7)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg><figcaption>64</figcaption></figure>
+      <figure><svg width="32" height="32" viewBox="0 0 512 512"><defs><linearGradient id="gk8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#E5468F"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk8)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg><figcaption>32</figcaption></figure>
+      <figure><svg width="16" height="16" viewBox="0 0 512 512"><defs><linearGradient id="gk9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5C"/><stop offset="1" stop-color="#E5468F"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk9)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg><figcaption>16</figcaption></figure>
+      <figure><svg width="64" height="64" viewBox="0 0 512 512"><defs><linearGradient id="gk10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA07A"/><stop offset="1" stop-color="#F0629C"/></linearGradient></defs><circle cx="256" cy="256" r="256" fill="url(#gk10)"/><ellipse cx="256" cy="256" rx="216" ry="74" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="12.8"/><path d="M217.6 158.72 H294.4 V189.44 H271.36 V353.28 H240.64 V189.44 H217.6 Z" fill="#fff"/></svg><figcaption>Versi gelap</figcaption></figure>
+    </div>
+    <div class="cap">Upload <b>tokenation-icon.svg</b> di Admin → Settings → General → Icon. Di bawah 24px cincin orbit disederhanakan, T tetap harus terbaca.</div>
+  </div>
+
+  <h2>Warna</h2>
+  <div class="grid g4">
+    <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#FF8A5C,#E5468F)"></div><div class="meta"><b>Sunset → Rose</b><code>#FF8A5C · #E5468F</code><div class="cap" style="margin:4px 0 0">Gradien koin logo, 135°</div></div></div>
+    <div class="sw"><div class="chip" style="background:#D6387D"></div><div class="meta"><b>Rose</b><code>#D6387D</code><div class="cap" style="margin:4px 0 0">Aksen utama: tombol, link</div></div></div>
+    <div class="sw"><div class="chip" style="background:#0F172A"></div><div class="meta"><b>Ink</b><code>#0F172A</code><div class="cap" style="margin:4px 0 0">Teks, latar gelap</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F7F8FA"></div><div class="meta"><b>Mist</b><code>#F7F8FA</code><div class="cap" style="margin:4px 0 0">Latar halaman terang</div></div></div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="sw"><div class="chip" style="background:#C42B70"></div><div class="meta"><b>Rose Hover</b><code>#C42B70</code></div></div>
+    <div class="sw"><div class="chip" style="background:#A81E5E"></div><div class="meta"><b>Rose Pressed</b><code>#A81E5E</code></div></div>
+    <div class="sw"><div class="chip" style="background:#FDEFF4"></div><div class="meta"><b>Rose Soft</b><code>#FDEFF4</code><div class="cap" style="margin:4px 0 0">Highlight, badge</div></div></div>
+    <div class="sw"><div class="chip" style="background:#E6E9F0"></div><div class="meta"><b>Line</b><code>#E6E9F0</code><div class="cap" style="margin:4px 0 0">Border, pemisah</div></div></div>
+  </div>
+
+  <h2>Tipografi</h2>
+  <div class="grid g2">
+    <div class="card type">
+      <div class="big">Satu API,<br>semua model.</div>
+      <div class="mid">Plus Jakarta Sans</div>
+      <p>Font utama untuk judul dan teks. Dibuat oleh Tokotype, studio font dari Indonesia. Gratis di Google Fonts. Ketebalan yang dipakai: 800 untuk judul, 700 untuk subjudul, 400 untuk teks.</p>
+    </div>
+    <div class="card type">
+      <pre><span class="k">curl</span> https://tokenation.biz.id/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer $TOKENATION_KEY"</span> \
+  -d <span class="s">'{"model":"qwen3.7-plus", ...}'</span></pre>
+      <div class="mid">JetBrains Mono</div>
+      <p>Untuk contoh kode, API key, dan angka harga.</p>
+    </div>
+  </div>
+
+  <h2>Tombol</h2>
+  <div class="card">
+    <div class="btns"><button class="btn p">Daftar gratis</button><button class="btn h">Top up saldo</button><button class="btn s">Lihat harga</button><button class="btn g">Mulai sekarang</button></div>
+    <div class="cap">Rose untuk aksi utama, outline untuk aksi kedua. Gradien sunset hanya untuk CTA promosi besar, bukan tombol kecil sehari-hari.</div>
+  </div>
+
+  <h2>Aturan pakai</h2>
+  <div class="card">
+    <ul class="rules">
+      <li><b>Nama ditulis huruf kecil di logo</b> ("tokenation"), tapi di kalimat biasa tetap "Tokenation".</li>
+      <li><b>Gradien koin selalu 135°</b> dari Sunset ke Rose. Di latar gelap pakai gradien terang (#FFA07A → #F0629C).</li>
+      <li><b>Cincin putih 63%</b> di tengah koin adalah bagian logo. Jangan dihilangkan atau diganti warna lain.</li>
+      <li><b>Kasih ruang kosong</b> di sekitar logo minimal selebar satu koin.</li>
+      <li><b>Jangan</b> diputar, dipencengkan, diganti gradiennya, diberi bayangan, atau ditaruh di atas foto ramai.</li>
+    </ul>
+  </div>
+
+  <h2>File</h2>
+  <div class="card dl">
+    <ul class="rules">
+      <li><a href="tokenation-icon.svg">tokenation-icon.svg</a>: ikon utama, untuk favicon dan upload di admin</li>
+      <li><a href="tokenation-icon-blue.svg">tokenation-icon-blue.svg</a>: ikon gradien terang, untuk latar gelap</li>
+      <li><a href="tokenation-logo.svg">tokenation-logo.svg</a>: logo lengkap koin + tulisan</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

@@ -45,7 +45,7 @@ test('production guide preserves API paths, isolates ingress, and uses online ba
 })
 
 test('repository card is a 1280 by 640 PNG', () => {
-  const image = readFileSync(new URL('../public/brand/social-preview-gateway.png', import.meta.url))
+  const image = readFileSync(new URL('../public/brand/social-preview-tokenation.png', import.meta.url))
   assert.deepEqual(image.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
   assert.equal(image.toString('ascii', 12, 16), 'IHDR')
   assert.equal(image.readUInt32BE(16), 1280)
@@ -55,7 +55,7 @@ test('repository card is a 1280 by 640 PNG', () => {
 test('support and issue policies direct vulnerability reports to private channels', () => {
   const security = read('SECURITY.md')
   assert.match(security, /private vulnerability reporting/)
-  assert.match(security, /info@apinex\.bond/)
+  assert.match(security, /security@tokenation\.biz\.id/)
   for (const path of ['SUPPORT.md', '.github/ISSUE_TEMPLATE/bug_report.yml', '.github/ISSUE_TEMPLATE/feature_request.yml']) {
     const text = read(path)
     assert.match(text, /SECURITY\.md/)

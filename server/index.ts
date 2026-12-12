@@ -1,8 +1,12 @@
 import 'dotenv/config'
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
 import Fastify from 'fastify'
 import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
+import fastifyStatic from '@fastify/static'
 import { registerRoutes } from './routes.js'
+import { landingShellHtml } from './landingShell.js'
 import { registerSecurityHeaders } from './securityHeaders.js'
 import { startReservationExpiryJob } from './tokenReservations.js'
 import { startOpsMonitor } from './opsMonitor.js'
@@ -10,6 +14,7 @@ import { startModelStatusPoller } from './modelStatusPoller.js'
 
 import { startProviderBalanceSyncJob } from './providerKeys.js'
 import { startPaymentInvoiceExpiryJob } from './paymentExpiry.js'
+import { startCloudBillingJob } from './cloud/cloudBilling.js'
 import './seed.js'
 import { importCatalogFiles } from './catalogImport.js'
 import { sanitizeErrorMessage } from './upstreamFallback.js'
@@ -91,6 +96,9 @@ export function sanitizeJsonControlCharacters(str: string): string {
 
 app.addContentTypeParser('application/json', { parseAs: 'string' }, (request, body, done) => {
   const raw = !body ? '' : (body as string)
+  if (request.url.split('?')[0] === '/api/payments/poketo/webhook') {
+    ;(request as unknown as { rawBody?: string }).rawBody = raw
+  }
   if (!raw) {
     done(null, {})
     return
@@ -263,6 +271,45 @@ await app.register(cookie)
 registerSecurityHeaders(app)
 await registerRoutes(app)
 
+const distDir = path.resolve(process.cwd(), 'dist')
+if (existsSync(path.join(distDir, 'index.html'))) {
+  const indexHtmlTemplate = readFileSync(path.join(distDir, 'index.html'), 'utf8')
+  await app.register(fastifyStatic, {
+    root: distDir,
+    wildcard: false,
+    // Serve / through the notFound handler so the landing shell can be injected.
+    index: false,
+    setHeaders(reply, filePath) {
+      if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        reply.header('Cache-Control', 'public, max-age=2592000, immutable')
+      } else {
+        reply.header('Cache-Control', 'no-cache')
+      }
+    },
+  })
+  // SPA fallback: any unknown non-API GET returns index.html so client routes work.
+  app.setNotFoundHandler((request, reply) => {
+    const url = request.url
+    const isApi =
+      url === '/api' || url.startsWith('/api/') ||
+      url === '/v1' || url.startsWith('/v1') ||
+      url === '/i' || url.startsWith('/i/')
+    if (request.method === 'GET' && !isApi) {
+      if (url.split('?')[0] === '/') {
+        // Text-first landing markup for crawlers without JS; React replaces it on mount.
+        const shell = landingShellHtml()
+        const html = shell
+          ? indexHtmlTemplate.replace('<div id="root"></div>', `<div id="root">${shell}</div>`)
+          : indexHtmlTemplate
+        reply.header('Cache-Control', 'no-cache')
+        return reply.type('text/html').send(html)
+      }
+      return reply.type('text/html').sendFile('index.html')
+    }
+    return reply.code(404).send({ message: `Route ${request.method}:${url} not found`, error: 'Not Found', statusCode: 404 })
+  })
+}
+
 const port = Number(process.env.PORT ?? 8787)
 const host = process.env.HOST ?? '0.0.0.0'
 
@@ -274,6 +321,7 @@ startModelStatusPoller()
 startProviderBalanceSyncJob()
 
 startPaymentInvoiceExpiryJob()
+startCloudBillingJob()
 
 try {
   const { startActivityLogMaintenance } = await import('./userActivityLog.js')

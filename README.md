@@ -1,8 +1,8 @@
-# APInexGate
+# Tokenation
 
 **Self-hosted AI API storefront with customer wallets, subscriptions, vouchers, and an admin panel — powered by [APInex](https://apinex.bond).**
 
-APInexGate is APInex's official MIT-licensed gateway for operators who want to offer AI API access under their own brand. It combines a multi-protocol proxy with a customer dashboard and usage accounting, so you do not have to build the storefront and billing ledger from scratch.
+Tokenation is a self-hosted, MIT-licensed AI API storefront built on the open-source APInex gateway for operators who want to offer AI API access under their own brand. It combines a multi-protocol proxy with a customer dashboard and usage accounting, so you do not have to build the storefront and billing ledger from scratch.
 
 [Local setup](#local-setup) · [Production deployment](./docs/DEPLOYMENT.md) · [Support](./SUPPORT.md) · [Security](./SECURITY.md)
 
@@ -15,9 +15,9 @@ APInexGate is APInex's official MIT-licensed gateway for operators who want to o
 - **Customer entitlements and upstream resources are separate.** A local wallet credit, subscription, or daily allowance does not fund or expand your APInex account. APInex's own free-access conditions do not automatically become your storefront's policy.
 - **You operate the storefront.** You set retail prices and customer terms and manage payments, refunds, support, privacy, security, and availability. A markup is not guaranteed net profit: hosting, payment fees, and other operating costs still apply.
 
-![Gate Storefront](./public/screenshots/storefront.png)
+![Tokenation Storefront](./public/screenshots/storefront.png)
 
-![Gate Admin Control Plane](./public/screenshots/admin-models.png)
+![Tokenation Admin Control Plane](./public/screenshots/admin-models.png)
 
 ## Features
 
@@ -50,8 +50,8 @@ CI runs lint, build, and tests on **Ubuntu with Node 22**. This is the automated
 This starts development servers. It is **not** an Internet-facing production deployment or a ready-to-operate business in four commands.
 
 ```bash
-git clone https://github.com/Apinex-AI/APInexGate.git
-cd APInexGate
+git clone https://github.com/alfianfahrurlukito-dev/tokenation-gate.git
+cd tokenation-gate
 cp .env.example .env
 npm ci
 ```
@@ -138,7 +138,7 @@ After deployment configuration is complete, `NODE_ENV=production npm start` star
 
 ## Releases, Support, and Contributions
 
-- [Releases](https://github.com/Apinex-AI/APInexGate/releases) and [CHANGELOG.md](./CHANGELOG.md): versioned source and known limitations.
+- [Releases](https://github.com/alfianfahrurlukito-dev/tokenation-gate/releases) and [CHANGELOG.md](./CHANGELOG.md): versioned source and known limitations.
 - [SUPPORT.md](./SUPPORT.md): software support versus upstream-account and independent-storefront support.
 - [SECURITY.md](./SECURITY.md): private vulnerability reporting; never put keys, cookies, customer content, or database dumps in public issues.
 - [CONTRIBUTING.md](./CONTRIBUTING.md): development checks and pull request process.

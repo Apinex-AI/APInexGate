@@ -27,9 +27,9 @@
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #b388ff;
-  background: rgba(179, 136, 255, 0.12);
-  border: 1px solid rgba(179, 136, 255, 0.28);
+  color: #D6387D;
+  background: rgba(214, 56, 125, 0.12);
+  border: 1px solid rgba(214, 56, 125, 0.28);
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -75,9 +75,10 @@
   padding: 16px 18px;
   border-radius: 14px;
   background:
-    radial-gradient(120% 120% at 0% 0%, rgba(179, 136, 255, 0.08), transparent 60%),
-    rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+    radial-gradient(120% 120% at 0% 0%, rgba(214, 56, 125, 0.04), transparent 60%),
+    #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   display: grid;
   gap: 4px;
   box-sizing: border-box;
@@ -87,8 +88,8 @@
 @media (hover: hover) {
   .usage-metric-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(179, 136, 255, 0.35);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(214, 56, 125, 0.35);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
   }
 }
 
@@ -120,21 +121,21 @@
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(15, 23, 42, 0.06);
   color: var(--text-secondary);
 }
 
 .usage-metric-badge.is-good {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.28);
+  background: #e8f7f0;
+  color: #12805c;
+  border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
 .usage-metric-value {
   font-size: 22px;
   font-weight: 750;
   letter-spacing: -0.03em;
-  color: #f8fafc;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
 }
@@ -154,8 +155,8 @@
   padding: 12px 16px;
   margin-bottom: 14px;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid var(--border);
   box-sizing: border-box;
 }
 
@@ -181,8 +182,8 @@
 
 .usage-select {
   appearance: none;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
   color: var(--text);
   font-size: 12.5px;
   padding: 6px 12px;
@@ -203,8 +204,9 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: var(--shadow);
   padding: 0;
   box-sizing: border-box;
 }
@@ -222,15 +224,15 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  background: #f7f8fa;
+  border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 
 .usage-table td {
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
   vertical-align: middle;
   font-size: 13px;
 }
@@ -241,7 +243,7 @@
 
 @media (hover: hover) {
   .usage-row:hover {
-    background: rgba(255, 255, 255, 0.025);
+    background: rgba(15, 23, 42, 0.025);
   }
 }
 
@@ -261,7 +263,7 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.05);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -291,7 +293,7 @@
 
 .usage-key-prefix {
   font-size: 12.5px;
-  color: #c9a8ff;
+  color: #C42B70;
 }
 
 .usage-key-block small {
@@ -319,7 +321,7 @@
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.05);
   color: var(--text-secondary);
 }
 
@@ -330,7 +332,7 @@
 .usage-cell-billed strong {
   font-size: 13px;
   font-weight: 650;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 /* Latency pills */
@@ -343,18 +345,18 @@
 }
 
 .usage-latency-pill.is-fast {
-  background: rgba(34, 197, 94, 0.12);
-  color: #4ade80;
+  background: #e8f7f0;
+  color: #12805c;
 }
 
 .usage-latency-pill.is-mid {
-  background: rgba(234, 179, 8, 0.12);
-  color: #fde047;
+  background: #fff3e6;
+  color: #b45309;
 }
 
 .usage-latency-pill.is-high {
   background: rgba(239, 68, 68, 0.14);
-  color: #f87171;
+  color: #d92d20;
 }
 
 /* Status pills */
@@ -385,25 +387,23 @@
 }
 
 .usage-status-pill.is-ok {
-  background: rgba(34, 197, 94, 0.14);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: #e8f7f0;
+  color: #12805c;
+  border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
 .usage-status-pill.is-ok .status-dot-indicator {
-  background: #4ade80;
-  box-shadow: 0 0 6px #4ade80;
+  background: #10b981;
 }
 
 .usage-status-pill.is-error {
   background: rgba(239, 68, 68, 0.14);
-  color: #f87171;
+  color: #d92d20;
   border: 1px solid rgba(239, 68, 68, 0.28);
 }
 
 .usage-status-pill.is-error .status-dot-indicator {
-  background: #f87171;
-  box-shadow: 0 0 6px #f87171;
+  background: #ef4444;
 }
 
 /* Empty & Loading state */
@@ -435,8 +435,8 @@
 .usage-loader-spin {
   width: 24px;
   height: 24px;
-  border: 2px solid rgba(179, 136, 255, 0.2);
-  border-top-color: #b388ff;
+  border: 2px solid rgba(214, 56, 125, 0.2);
+  border-top-color: #D6387D;
   border-radius: 50%;
   animation: usage-spin 0.8s linear infinite;
 }

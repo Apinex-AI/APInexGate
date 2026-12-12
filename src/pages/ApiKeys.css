@@ -55,19 +55,19 @@
   padding: 14px 18px;
   border-radius: 14px;
   background:
-    radial-gradient(120% 120% at 0% 0%, rgba(179, 136, 255, 0.06), transparent 55%),
-    rgba(14, 22, 38, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    radial-gradient(120% 120% at 0% 0%, rgba(214, 56, 125, 0.04), transparent 55%),
+    #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   box-sizing: border-box;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 @media (hover: hover) {
   .key-strip-card:hover {
-    border-color: rgba(179, 136, 255, 0.35);
+    border-color: rgba(214, 56, 125, 0.35);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    box-shadow: var(--shadow-lg, 0 12px 28px rgba(15, 23, 42, 0.1));
   }
 }
 
@@ -83,9 +83,9 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(179, 136, 255, 0.12);
-  border: 1px solid rgba(179, 136, 255, 0.28);
-  color: #b388ff;
+  background: rgba(214, 56, 125, 0.12);
+  border: 1px solid rgba(214, 56, 125, 0.28);
+  color: #D6387D;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -107,7 +107,7 @@
 .key-strip-name-row strong {
   font-size: 14.5px;
   font-weight: 650;
-  color: #f8fafc;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -120,9 +120,9 @@
   letter-spacing: 0.04em;
   padding: 1.5px 6px;
   border-radius: 4px;
-  background: rgba(34, 197, 94, 0.14);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: #e8f7f0;
+  color: #12805c;
+  border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
 .key-prefix-wrap {
@@ -134,11 +134,11 @@
 .key-prefix-code {
   font-family: var(--mono);
   font-size: 12px;
-  color: #c9a8ff;
-  background: rgba(0, 0, 0, 0.35);
+  color: #C42B70;
+  background: #f1f5fb;
   padding: 2px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -186,13 +186,13 @@
 }
 
 .key-action-delete {
-  color: #f87171;
+  color: #d92d20;
 }
 
 @media (hover: hover) {
   .key-action-delete:hover {
     background: rgba(239, 68, 68, 0.12);
-    color: #fca5a5;
+    color: #d92d20;
   }
 }
 
@@ -204,8 +204,8 @@
   place-items: center;
   gap: 8px;
   border-radius: 16px;
-  background: rgba(14, 22, 38, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid var(--border);
 }
 
 .keys-empty-icon {
@@ -215,11 +215,9 @@
   height: 56px;
   margin-bottom: 6px;
   border-radius: 16px;
-  color: #dcc4ff;
-  background:
-    linear-gradient(180deg, rgba(143, 212, 255, 0.16), rgba(47, 159, 230, 0.08));
-  border: 1px solid rgba(143, 212, 255, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(214, 56, 125, 0.2);
 }
 
 .keys-empty strong {
@@ -267,7 +265,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
   }
 
   .key-strip-actions {
@@ -288,11 +286,11 @@
 /* Custom Modal Panels for API Keys */
 .key-modal-panel {
   background:
-    radial-gradient(120% 120% at 50% 0%, rgba(179, 136, 255, 0.12), transparent 55%),
-    rgba(14, 22, 38, 0.94) !important;
-  border: 1px solid rgba(179, 136, 255, 0.28) !important;
+    radial-gradient(120% 120% at 50% 0%, rgba(214, 56, 125, 0.06), transparent 55%),
+    #ffffff !important;
+  border: 1px solid rgba(214, 56, 125, 0.18) !important;
   border-radius: 20px !important;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
 }
@@ -301,7 +299,7 @@
   font-size: 19px !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em !important;
-  color: #f8fafc !important;
+  color: var(--text) !important;
 }
 
 .key-modal-panel .modal-header p {
@@ -315,24 +313,24 @@
   font-weight: 750 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.05em !important;
-  color: #c9a8ff !important;
+  color: var(--accent) !important;
   margin-bottom: 8px !important;
   display: block;
 }
 
 .key-modal-input {
-  background: rgba(0, 0, 0, 0.5) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--border-strong) !important;
   border-radius: 12px !important;
   padding: 12px 14px !important;
   font-size: 14px !important;
-  color: #ffffff !important;
+  color: var(--text) !important;
   transition: all 0.18s ease !important;
 }
 
 .key-modal-input:focus {
-  border-color: #b388ff !important;
-  box-shadow: 0 0 0 3px rgba(179, 136, 255, 0.2) !important;
+  border-color: #D6387D !important;
+  box-shadow: 0 0 0 3px rgba(214, 56, 125, 0.2) !important;
   outline: none !important;
 }
 
@@ -344,18 +342,18 @@
 }
 
 .key-modal-submit {
-  background: linear-gradient(135deg, #9a6ef0, #7c4fe0) !important;
+  background: linear-gradient(135deg, #B72467, #FF8A5C) !important;
   border: none !important;
   font-weight: 650 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(255, 138, 92, 0.35) !important;
   padding: 8px 16px !important;
   border-radius: 10px !important;
 }
 
 .key-modal-cancel {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
   color: var(--text) !important;
   border-radius: 10px !important;
 }
@@ -364,8 +362,8 @@
 .key-delete-modal-panel {
   border-color: rgba(239, 68, 68, 0.3) !important;
   background:
-    radial-gradient(120% 120% at 50% 0%, rgba(239, 68, 68, 0.1), transparent 55%),
-    rgba(14, 22, 38, 0.94) !important;
+    radial-gradient(120% 120% at 50% 0%, rgba(239, 68, 68, 0.06), transparent 55%),
+    #ffffff !important;
 }
 
 .key-delete-warning-box {
@@ -376,25 +374,25 @@
   border-radius: 12px;
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.22);
-  color: #fca5a5;
+  color: #d92d20;
 }
 
 .key-delete-warning-box svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #f87171;
+  color: #d92d20;
 }
 
 .key-delete-warning-box p {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.5;
-  color: #fca5a5;
+  color: #d92d20;
 }
 
 .key-delete-warning-box code {
-  color: #ffffff;
-  background: rgba(0, 0, 0, 0.3);
+  color: #b42318;
+  background: #fdecea;
   padding: 1px 5px;
   border-radius: 4px;
 }

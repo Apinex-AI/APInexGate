@@ -79,7 +79,7 @@ export function CustomerShell({
   if (!user || !providerValue) {
     if (isPublicPath) {
       return (
-        <PublicChrome newTab>
+        <PublicChrome>
           <Outlet />
         </PublicChrome>
       )

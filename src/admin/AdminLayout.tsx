@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   IconActivity,
+  IconCloud,
   IconCube,
   IconEvent,
   IconGauge,
@@ -41,6 +42,7 @@ const sections = [
   { to: '/admin/usage', label: 'Usage', end: false, icon: IconPulse },
   { to: '/admin/statistics', label: 'Statistics', end: false, icon: IconActivity },
   { to: '/admin/audit-logs', label: 'Audit Logs', end: false, icon: IconShield },
+  { to: '/admin/cloud', label: 'Cloud', end: false, icon: IconCloud },
 ]
 
 export function AdminLayout() {

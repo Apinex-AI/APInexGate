@@ -78,7 +78,7 @@ export function AdminDashboard() {
               href="https://apinex.bond/billing"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-secondary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
               Top Up ↗
@@ -98,7 +98,7 @@ export function AdminDashboard() {
               href="https://apinex.bond/subscriptions"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-secondary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
               Subscriptions ↗
@@ -118,7 +118,7 @@ export function AdminDashboard() {
               href="https://apinex.bond/rpm"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-secondary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
               Increase RPM ↗
@@ -131,17 +131,19 @@ export function AdminDashboard() {
         <article className="admin-stat-card">
           <div className="admin-stat-label">
             <IconPulse size={16} />
-            <span>Daily earnings</span>
+            <span>Top-ups today</span>
           </div>
           <strong className="provider-balance">
-            {(() => {
-              const usd = data.dailyReportRevenue?.totalRevenueUsd ?? 0
-              return `$${usd.toLocaleString('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}`
-            })()}
+            {`$${data.topupsToday.totalUsd.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}`}
           </strong>
+          <small>
+            {data.topupsToday.count === 1
+              ? '1 top-up credited'
+              : `${data.topupsToday.count} top-ups credited`}
+          </small>
         </article>
 
         <article className="admin-stat-card">

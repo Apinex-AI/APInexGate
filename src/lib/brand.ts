@@ -52,7 +52,7 @@ export function siteHost() {
 
 export function applyDocumentBrand(brand: PublicBrand = current) {
   if (typeof document === 'undefined') return
-  const suffix = document.title.includes('—') ? document.title.slice(document.title.indexOf('—')) : '— One API for every model'
+  const suffix = document.title.includes('—') ? document.title.slice(document.title.indexOf('—')) : '— Satu API, semua model'
   document.title = `${brand.name} ${suffix}`.replace(/\s+/g, ' ').trim()
   const site = document.querySelector('meta[property="og:site_name"]')
   if (site) site.setAttribute('content', brand.name)

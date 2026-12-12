@@ -6,8 +6,8 @@
   margin-bottom: 14px;
   padding: 12px 14px;
   border-radius: var(--radius);
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(214, 56, 125, 0.22);
+  background: #FDEFF4;
   color: var(--text-secondary);
 }
 
@@ -17,7 +17,7 @@
 }
 
 .billing-banner strong {
-  color: #c9a8ff;
+  color: var(--accent);
 }
 
 .billing-page {
@@ -32,17 +32,145 @@
   width: 100%;
 }
 
+.topup-wallet-sub {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.topup-credit-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7f8fa;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.topup-credit-preview strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: #12805c;
+  font-variant-numeric: tabular-nums;
+}
+
+.topup-credit-preview small {
+  flex-basis: 100%;
+  color: var(--text-muted);
+}
+
+.topup-fee-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.method-card.is-selected {
+  background: var(--accent-soft);
+  border-color: rgba(214, 56, 125, 0.4);
+}
+
+.billing-history-card {
+  margin-top: 18px;
+  padding: 22px 24px;
+}
+
+.billing-history-empty {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.billing-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.billing-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fbfcfd;
+}
+
+.billing-history-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.billing-history-main strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.billing-history-main small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.billing-history-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.billing-status-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.billing-status-chip.status-paid {
+  color: #12805c;
+  border-color: rgba(5, 150, 105, 0.28);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.billing-status-chip.status-pending {
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.28);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.billing-status-chip.status-expired,
+.billing-status-chip.status-cancelled,
+.billing-status-chip.status-refunded {
+  color: #d92d20;
+  border-color: rgba(252, 165, 165, 0.3);
+  background: rgba(239, 68, 68, 0.08);
+}
+
 .billing-main-card {
   position: relative;
   overflow: hidden;
   padding: 28px 30px;
   border-radius: 20px;
   background:
-    radial-gradient(540px 240px at 0% 0%, rgba(179, 136, 255, 0.16), transparent 60%),
-    radial-gradient(420px 200px at 100% 0%, rgba(99, 102, 241, 0.12), transparent 60%),
-    linear-gradient(150deg, rgba(20, 26, 38, 0.95), rgba(12, 16, 24, 0.98));
-  border: 1px solid rgba(179, 136, 255, 0.22);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 35px rgba(179, 136, 255, 0.06);
+    radial-gradient(540px 240px at 0% 0%, rgba(214, 56, 125, 0.07), transparent 60%),
+    radial-gradient(420px 200px at 100% 0%, rgba(255, 176, 32, 0.06), transparent 60%),
+    linear-gradient(155deg, #ffffff, var(--bg));
+  border: 1px solid rgba(214, 56, 125, 0.18);
+  box-shadow: var(--shadow);
 }
 
 /* Wallet bar */
@@ -53,9 +181,8 @@
   gap: 16px;
   padding: 18px 20px;
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.36);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  background: #f7f8fa;
+  border: 1px solid var(--border);
 }
 
 .topup-wallet-meta {
@@ -72,7 +199,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #b388ff;
+  color: #D6387D;
 }
 
 .live-pulse-dot {
@@ -93,10 +220,7 @@
   font-weight: 850;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  background: linear-gradient(120deg, #b388ff, #86efac);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -126,10 +250,10 @@
   margin-top: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(179, 136, 255, 0.1);
-  border: 1px solid rgba(179, 136, 255, 0.28);
+  background: #FDEFF4;
+  border: 1px solid rgba(214, 56, 125, 0.22);
   font-size: 13px;
-  color: #d7eefe;
+  color: var(--text-secondary);
 }
 
 .promo-topup-bonus em,
@@ -137,7 +261,7 @@
   display: block;
   margin-top: 4px;
   font-style: normal;
-  color: #9fd8ff;
+  color: var(--accent);
 }
 
 .promo-boost-banner small {
@@ -159,9 +283,9 @@
   gap: 14px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(179, 136, 255, 0.07);
-  border: 1px solid rgba(179, 136, 255, 0.35);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+  background: var(--accent-soft);
+  border: 1px solid rgba(214, 56, 125, 0.35);
+  box-shadow: var(--shadow);
 }
 
 .method-active-dot {
@@ -169,16 +293,16 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #b388ff;
-  box-shadow: 0 0 10px #b388ff;
+  background: #D6387D;
+  box-shadow: 0 0 10px #D6387D;
 }
 
 .billing-banner-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a78bfa;
-  box-shadow: 0 0 8px #a78bfa;
+  background: #B72467;
+  box-shadow: 0 0 8px #B72467;
 }
 
 .billing-history-card .billing-payments {
@@ -203,7 +327,7 @@
 }
 
 .billing-history-card .billing-payments.is-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.14);
   border-radius: 999px;
 }
 
@@ -220,15 +344,15 @@
   font-weight: 650;
   padding: 6px 4px;
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
   color: var(--text-secondary);
 }
 
 .budget-level.is-done {
-  color: #c9a8ff;
-  border-color: rgba(179, 136, 255, 0.32);
-  background: rgba(179, 136, 255, 0.12);
+  color: var(--accent);
+  border-color: rgba(214, 56, 125, 0.32);
+  background: var(--accent-soft);
 }
 
 .billing-history-card .pay-row {
@@ -237,7 +361,7 @@
   padding: 12px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.16);
+  background: #fbfcfd;
 }
 
 .billing-history-card .pay-top {
@@ -267,17 +391,17 @@
 }
 
 .billing-history-card .pay-row.is-credited .pay-status {
-  color: #86efac;
+  color: #12805c;
 }
 
 .billing-history-card .pay-row.is-pending .pay-status,
 .billing-history-card .pay-row.is-confirming .pay-status {
-  color: #c9a8ff;
+  color: var(--accent);
 }
 
 .billing-history-card .pay-row.is-failed .pay-status,
 .billing-history-card .pay-row.is-expired .pay-status {
-  color: #fca5a5;
+  color: #d92d20;
 }
 
 .billing-history-card .pay-meta {
@@ -311,8 +435,8 @@
 .amount-chip {
   height: 48px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #f7f8fa;
+  border: 1px solid var(--border-strong);
   font-weight: 650;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
@@ -324,14 +448,14 @@
 }
 
 .amount-chip:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(15, 23, 42, 0.2);
 }
 
 .amount-chip.is-active {
   border: 0;
-  color: #071018;
-  background: linear-gradient(180deg, #dcc4ff 0%, #b388ff 55%, #9a6ef0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(179, 136, 255, 0.28);
+  color: #ffffff;
+  background: linear-gradient(180deg, #FFAE8E 0%, #D6387D 55%, #B72467 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(214, 56, 125, 0.28);
 }
 
 .section-block-header {
@@ -353,16 +477,16 @@
   display: flex;
   align-items: center;
   margin-bottom: 12px;
-  background: rgba(0, 0, 0, 0.28);
+  background: #ffffff;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .amount-input-group:focus-within {
-  border-color: rgba(179, 136, 255, 0.55);
-  box-shadow: 0 0 0 3px rgba(179, 136, 255, 0.12);
-  background: rgba(0, 0, 0, 0.38);
+  border-color: rgba(214, 56, 125, 0.55);
+  box-shadow: 0 0 0 3px rgba(214, 56, 125, 0.12);
+  background: #ffffff;
 }
 
 .amount-currency-symbol {
@@ -389,7 +513,7 @@
 }
 
 .amount-custom-input.is-invalid {
-  color: #fca5a5;
+  color: #d92d20;
 }
 
 /* Hide spin buttons for sleek look */
@@ -414,7 +538,7 @@
 .amount-warn-hint {
   margin: -4px 0 12px;
   font-size: 12.5px;
-  color: #fca5a5;
+  color: #d92d20;
   font-weight: 550;
   display: flex;
   align-items: center;
@@ -434,21 +558,20 @@
   text-align: left;
   padding: 14px 16px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
   transition:
     border-color 0.18s var(--ease),
     background 0.18s var(--ease);
 }
 
 .method-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(15, 23, 42, 0.2);
 }
 
 .method-card.is-active {
-  background: linear-gradient(180deg, rgba(143, 212, 255, 0.18), rgba(47, 159, 230, 0.1));
-  border-color: rgba(143, 212, 255, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: var(--accent-soft);
+  border-color: rgba(214, 56, 125, 0.4);
 }
 
 .method-icon {
@@ -457,10 +580,10 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, rgba(167, 139, 250, 0.16), rgba(179, 136, 255, 0.1));
-  border: 1px solid rgba(167, 139, 250, 0.18);
+  background: var(--accent-soft);
+  border: 1px solid rgba(214, 56, 125, 0.18);
   font-size: 16px;
-  color: #a9cdf8;
+  color: var(--accent);
 }
 
 .method-card strong {
@@ -487,7 +610,16 @@
 
 .method-card:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+
+.method-card:disabled .rpm-method-title {
+  color: var(--text-secondary);
+}
+
+.method-card:disabled small {
+  color: var(--text-muted);
 }
 
 
@@ -497,7 +629,7 @@
 }
 
 .warn-hint {
-  color: #f0b27a;
+  color: #b45309;
 }
 
 

@@ -36,6 +36,7 @@ import {
   providerForTokenWeight,
   publicProviderKey,
   syncAllProviderKeys,
+  syncApinexCatalogWithMarkup,
   syncProviderKey,
   type ModelCategory,
 } from './providerKeys.js'
@@ -65,6 +66,7 @@ import {
   verifyAndCreditSubscriptionPayment,
 } from './subscriptionPayments.js'
 import { isSubscriptionPlanKey, nextUtcResetIso } from '../shared/subscriptions.js'
+import { startOfWibDayIso } from '../shared/wib.js'
 import {
   adminRpmUser,
   getRpmCatalog,
@@ -127,6 +129,7 @@ import {
   getPromoBonusPct,
 } from './promoBonus.js'
 import { registerGatewayRoutes } from './gateway.js'
+import { registerCloudRoutes } from './cloud/cloudRoutes.js'
 
 import {
   buildGoogleAuthorizeUrl,
@@ -140,6 +143,19 @@ import {
   statesMatch,
 } from './googleAuth.js'
 import { clientIp, enforceRateLimit, rateLimitKey, RL } from './rateLimit.js'
+import {
+  createPoketoTopup,
+  IDR_PER_USD,
+  listPoketoPayments,
+  MAX_TOPUP_IDR,
+  MIN_TOPUP_IDR,
+  poketoConfigured,
+  poketoEnvironment,
+  poketoWebhookConfigured,
+  processPoketoWebhook,
+  syncPoketoPayment,
+  verifyPoketoSignature,
+} from './poketo.js'
 
 import {
   buildInstallScript,
@@ -438,6 +454,101 @@ export async function registerRoutes(app: FastifyInstance) {
       levels,
       totalToMaxUsd: levels.reduce((sum, row) => sum + (row.level === 1 ? 0 : row.topupUsd), 0),
     }
+  })
+
+  app.get('/api/public/offers', async () => {
+    const referral = getReferralSettings()
+    const settings = getSubscriptionSettings()
+    return {
+      freeDailyTokens: settings.freeDailyTokens,
+      idrPerUsd: IDR_PER_USD,
+      minTopupIdr: MIN_TOPUP_IDR,
+      referral: {
+        enabled: referral.enabled,
+        referrerRewardUsd: referral.referrerRewardCents / 100,
+        refereeRewardUsd: referral.refereeRewardCents / 100,
+        minPurchaseUsd: referral.minPurchaseCents / 100,
+      },
+    }
+  })
+
+  app.get('/robots.txt', async (_request, reply) => {
+    const site = siteBaseUrl()
+    reply.header('Content-Type', 'text/plain; charset=utf-8')
+    reply.header('Cache-Control', 'public, max-age=3600')
+    return [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /admin',
+      'Disallow: /api/',
+      'Disallow: /v1/',
+      'Disallow: /i/',
+      '',
+      `Sitemap: ${site}/sitemap.xml`,
+      '',
+    ].join('\n')
+  })
+
+  app.get('/sitemap.xml', async (_request, reply) => {
+    const site = siteBaseUrl()
+    const today = new Date().toISOString().slice(0, 10)
+    const pages: Array<{ path: string; priority: string; freq: string }> = [
+      { path: '/', priority: '1.0', freq: 'weekly' },
+      { path: '/pricing', priority: '0.9', freq: 'weekly' },
+      { path: '/models', priority: '0.9', freq: 'daily' },
+      { path: '/docs', priority: '0.8', freq: 'weekly' },
+      { path: '/developers', priority: '0.8', freq: 'weekly' },
+      { path: '/developers/models', priority: '0.7', freq: 'weekly' },
+      { path: '/developers/models/chat', priority: '0.7', freq: 'weekly' },
+      { path: '/developers/errors', priority: '0.6', freq: 'monthly' },
+      { path: '/status', priority: '0.6', freq: 'daily' },
+    ]
+    const urls = pages
+      .map(
+        (page) =>
+          `  <url>\n    <loc>${site}${page.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${page.freq}</changefreq>\n    <priority>${page.priority}</priority>\n  </url>`,
+      )
+      .join('\n')
+    reply.header('Content-Type', 'application/xml; charset=utf-8')
+    reply.header('Cache-Control', 'public, max-age=3600')
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  })
+
+  app.get('/llms.txt', async (_request, reply) => {
+    const site = siteBaseUrl()
+    const freeTokens = getSubscriptionSettings().freeDailyTokens
+    const freeMillions = Math.round((freeTokens / 1_000_000) * 10) / 10
+    reply.header('Content-Type', 'text/plain; charset=utf-8')
+    reply.header('Cache-Control', 'public, max-age=3600')
+    return [
+      '# Tokenation',
+      '',
+      '> Gateway API AI untuk Indonesia: satu API key untuk model GPT, Claude, Gemini, DeepSeek, Grok, dan lainnya. Top-up dalam Rupiah (QRIS / virtual account / e-wallet) dengan harga transparan.',
+      '',
+      '## Ringkasan',
+      `- Akses model premium lewat satu API key berformat sk-... dengan wire protocol OpenAI-compatible, Anthropic Messages, dan OpenAI Responses.`,
+      `- Model berlabel Free bisa dipakai dengan kuota harian ${freeMillions} juta token (reset 00:00 UTC). Pemakaian dihitung dari token input+output dikali faktor level akun.`,
+      `- Top-up minimum Rp${MIN_TOPUP_IDR.toLocaleString('id-ID')} dengan kurs tetap Rp${IDR_PER_USD.toLocaleString('id-ID')} per USD.`,
+      '- Level akun naik dari akumulasi top-up dan menurunkan faktor burn model gratis (Level 1 = 3x, Level 5 = 1x).',
+      '- Bonus referral dua sisi untuk pengguna baru yang top-up pertama kali.',
+      '',
+      '## Harga',
+      `- Katalog harga per 1 juta token ditampilkan dalam Rupiah di ${site}/pricing dan ${site}/models.`,
+      '- Saldo wallet disimpan dalam USD mikro-unit; Rupiah ditampilkan pada kurs tetap di atas.',
+      '',
+      '## Mulai',
+      `1. Daftar dengan Google di ${site}/register.`,
+      `2. Buat API key di dashboard, lalu panggil ${site}/v1/chat/completions dengan header "Authorization: Bearer sk-...".`,
+      `3. Untuk Claude Code gunakan ANTHROPIC_BASE_URL=${site} (tanpa /v1).`,
+      '',
+      '## Dokumen',
+      `- Setup klien: ${site}/docs`,
+      `- Referensi HTTP: ${site}/developers`,
+      `- Error dan rate limit: ${site}/developers/errors`,
+      `- Status model: ${site}/status`,
+      `- Sitemap: ${site}/sitemap.xml`,
+      '',
+    ].join('\n')
   })
 
   app.get('/api/public/models', async () => {
@@ -1148,7 +1259,21 @@ export async function registerRoutes(app: FastifyInstance) {
     }
 
     const name = request.body.name?.trim() || 'Untitled key'
-    const spendLimitTokens: number | null = null
+    let spendLimitTokens: number | null = null
+    const rawLimit = request.body.spendLimitDollars
+    if (rawLimit != null) {
+      const dollars = Number(rawLimit)
+      if (!Number.isFinite(dollars) || dollars < 0) {
+        return reply.code(400).send({ error: 'Spend limit must be a non-negative USD amount' })
+      }
+      if (dollars > 0) {
+        const cents = Math.round(dollars * 100)
+        if (cents < 1) {
+          return reply.code(400).send({ error: 'Spend limit is too small' })
+        }
+        spendLimitTokens = tokensFromUsdCents(cents)
+      }
+    }
 
     const { secret, prefix, secretHash } = generateApiKeySecret()
     const keyId = id('key')
@@ -1206,6 +1331,65 @@ export async function registerRoutes(app: FastifyInstance) {
       target: request.params.id,
     })
     return { ok: true }
+  })
+
+  app.patch<{
+    Params: { id: string }
+    Body: { spendLimitDollars?: number | null }
+  }>('/api/user/keys/:id/limit', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+
+    const existing = db
+      .prepare(
+        `SELECT id, name, prefix, spend_limit_tokens, spent_tokens, status, created_at, last_used_at
+         FROM api_keys WHERE id = ? AND user_id = ? AND status = 'active'`,
+      )
+      .get(request.params.id, user.id) as
+      | {
+          id: string
+          name: string
+          prefix: string
+          spend_limit_tokens: number | null
+          spent_tokens: number
+          status: string
+          created_at: string
+          last_used_at: string | null
+        }
+      | undefined
+    if (!existing) return reply.code(404).send({ error: 'API key not found' })
+
+    const rawLimit = request.body?.spendLimitDollars
+    let spendLimitTokens: number | null = null
+    if (rawLimit != null) {
+      const dollars = Number(rawLimit)
+      if (!Number.isFinite(dollars) || dollars < 0) {
+        return reply.code(400).send({ error: 'Spend limit must be a non-negative USD amount' })
+      }
+      if (dollars > 0) {
+        const cents = Math.round(dollars * 100)
+        if (cents < 1) {
+          return reply.code(400).send({ error: 'Spend limit is too small' })
+        }
+        spendLimitTokens = tokensFromUsdCents(cents)
+      }
+    }
+
+    db.prepare(`UPDATE api_keys SET spend_limit_tokens = ? WHERE id = ? AND user_id = ?`).run(
+      spendLimitTokens,
+      existing.id,
+      user.id,
+    )
+    logUserActivity({
+      action: 'api_key.limit_updated',
+      userId: user.id,
+      target: existing.id,
+      meta: { spendLimitTokens },
+    })
+
+    return {
+      key: publicApiKey({ ...existing, spend_limit_tokens: spendLimitTokens }),
+    }
   })
 
   app.get('/api/user/models', async (request, reply) => {
@@ -1637,16 +1821,26 @@ export async function registerRoutes(app: FastifyInstance) {
       .filter((cents) => cents >= minTopupCents)
     const promoBoost = getActivePromoBonus(user.id)
     const promoBonusPct = getPromoBonusPct(user.id, 'topup')
+    const gatewayReady = poketoConfigured()
     return {
       minTopupCents,
       presets,
-      configured: false,
-      currency: 'USD',
-      method: 'card',
-      provider: null,
+      configured: gatewayReady,
+      currency: 'IDR',
+      method: 'poketo',
+      provider: gatewayReady ? 'poketo' : null,
       tokensPerUsd: TOKENS_PER_USD,
+      idrPerUsd: IDR_PER_USD,
+      minTopupIdr: MIN_TOPUP_IDR,
+      maxTopupIdr: MAX_TOPUP_IDR,
+      presetsIdr: [10_000, 25_000, 50_000, 100_000, 250_000],
       card: {
         enabled: false,
+      },
+      poketo: {
+        enabled: gatewayReady,
+        environment: poketoEnvironment(),
+        webhookReady: poketoWebhookConfigured(),
       },
       promoBoost:
         promoBonusPct > 0 && promoBoost
@@ -1754,6 +1948,76 @@ export async function registerRoutes(app: FastifyInstance) {
     return reply.code(400).send({ error: 'Card payments are currently disabled' })
   })
 
+  app.post<{ Body: { amountIdr?: number } }>('/api/user/billing/poketo', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+
+    if (
+      !enforceRateLimit(
+        reply,
+        rateLimitKey(['topup-poketo', user.id]),
+        RL.topupUserBurst.limit,
+        RL.topupUserBurst.windowMs,
+        'Too many top-up attempts. Try again in a few minutes.',
+      )
+    ) {
+      return
+    }
+
+    try {
+      const payment = await createPoketoTopup({
+        userId: user.id,
+        amountIdr: Number(request.body?.amountIdr),
+      })
+      logUserActivity({
+        action: 'billing.poketo_created',
+        userId: user.id,
+        target: payment.id,
+        meta: { amountIdr: payment.amountIdr },
+      })
+      return { payment }
+    } catch (reason) {
+      return reply
+        .code(400)
+        .send({ error: reason instanceof Error ? reason.message : 'Could not create payment' })
+    }
+  })
+
+  app.get('/api/user/billing/poketo', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    return { payments: listPoketoPayments(user.id) }
+  })
+
+  app.get<{ Params: { id: string } }>('/api/user/billing/poketo/:id', async (request, reply) => {
+    const user = requireCustomer(request, reply)
+    if (!user) return
+    const payment = await syncPoketoPayment(request.params.id, user.id)
+    if (!payment) return reply.code(404).send({ error: 'Payment not found' })
+    return { payment }
+  })
+
+  app.post('/api/payments/poketo/webhook', async (request, reply) => {
+    if (!poketoWebhookConfigured()) {
+      return reply.code(503).send({ error: 'Webhook is not configured' })
+    }
+    const rawBody = (request as unknown as { rawBody?: string }).rawBody
+    const signature = request.headers['poketo-signature']
+    const header = Array.isArray(signature) ? signature[0] : signature
+    if (!rawBody || !verifyPoketoSignature(rawBody, header)) {
+      return reply.code(400).send({ error: 'Invalid signature' })
+    }
+
+    try {
+      const event = request.body as { id?: string; type?: string }
+      processPoketoWebhook(event)
+      return { ok: true }
+    } catch (reason) {
+      console.error('[poketo] webhook processing failed', reason)
+      return reply.code(500).send({ error: 'Webhook processing failed' })
+    }
+  })
+
   app.get('/api/admin/overview', async (request, reply) => {
     const actor = requireAuth(request, reply)
     if (!actor) return
@@ -1762,6 +2026,12 @@ export async function registerRoutes(app: FastifyInstance) {
     const keys = db.prepare("SELECT COUNT(*) AS count FROM api_keys WHERE status = 'active'").get() as { count: number }
     const requests = db.prepare('SELECT COALESCE(SUM(requests), 0) AS count FROM users').get() as { count: number }
     const revenue = db.prepare("SELECT COALESCE(SUM(amount_cents), 0) AS cents FROM balance_transactions WHERE type = 'top_up' AND status = 'completed'").get() as { cents: number }
+    const topupsSince = startOfWibDayIso()
+    const topupsToday = db.prepare(`
+      SELECT COUNT(*) AS count, COALESCE(SUM(amount_cents), 0) AS cents
+      FROM balance_transactions
+      WHERE type = 'top_up' AND status = 'completed' AND created_at >= ?
+    `).get(topupsSince) as { count: number; cents: number }
     const usageSince = new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString()
     const usageRaw = db.prepare(`
       SELECT
@@ -1814,6 +2084,11 @@ export async function registerRoutes(app: FastifyInstance) {
         byProvider: provider.byProvider ?? {},
       },
       providerKeys,
+      topupsToday: {
+        count: topupsToday.count,
+        totalUsd: topupsToday.cents / 100,
+        sinceIso: topupsSince,
+      },
       usage,
       activity,
     }
@@ -2369,6 +2644,33 @@ export async function registerRoutes(app: FastifyInstance) {
       return reply
         .code(400)
         .send({ error: reason instanceof Error ? reason.message : 'Unable to import APInex models' })
+    }
+  })
+
+  app.post<{ Body: { markupPct?: number } }>('/api/admin/models/sync-catalog', async (request, reply) => {
+    const actor = requireAuth(request, reply)
+    if (!actor) return
+    const markupPct = Number(request.body.markupPct)
+    if (!Number.isFinite(markupPct) || markupPct < 0 || markupPct > 100) {
+      return reply.code(400).send({ error: 'markupPct must be a number between 0 and 100' })
+    }
+    try {
+      const result = await syncApinexCatalogWithMarkup(markupPct)
+      db.prepare(
+        'INSERT INTO audit_logs (id, actor_email, action, target, metadata_json, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+      ).run(
+        id('audit'),
+        actor.email,
+        'models.synced_markup',
+        'apinex',
+        JSON.stringify(result),
+        nowIso(),
+      )
+      return { ok: true, ...result }
+    } catch (reason) {
+      return reply
+        .code(400)
+        .send({ error: reason instanceof Error ? reason.message : 'Unable to sync catalog' })
     }
   })
 
@@ -3423,4 +3725,5 @@ export async function registerRoutes(app: FastifyInstance) {
   })
 
   await registerGatewayRoutes(app)
+  await registerCloudRoutes(app)
 }

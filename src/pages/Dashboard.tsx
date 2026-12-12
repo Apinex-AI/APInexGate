@@ -306,7 +306,7 @@ export function Dashboard() {
                 </div>
                 <div className="ov-cockpit-figure-row">
                   <strong className="ov-cockpit-balance-val">{formatUsdBalance(user.balanceTokens)}</strong>
-                  <Link to="/billing" className="btn btn-primary ov-btn-topup-accent">
+                  <Link to="/billing" className="btn btn-secondary ov-btn-topup-accent">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <line x1="12" y1="5" x2="12" y2="19" />
                       <line x1="5" y1="12" x2="19" y2="12" />
@@ -647,7 +647,7 @@ function formatRelative(value: string) {
 const SNIPPET_LANGS: SnippetLang[] = ['curl', 'Python', 'JavaScript', 'TypeScript']
 
 const QUICK_START_MODEL = 'free/glm-5.3-flash'
-const QUICK_START_KEY_PLACEHOLDER = '$APINEX_API_KEY'
+const QUICK_START_KEY_PLACEHOLDER = '$TOKENATION_API_KEY'
 
 function quickStartSnippet(lang: SnippetLang) {
   const token = QUICK_START_KEY_PLACEHOLDER

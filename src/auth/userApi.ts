@@ -100,6 +100,11 @@ export const userApi = {
     }),
   revokeKey: (id: string) =>
     request<{ ok: boolean }>(`/api/user/keys/${id}/revoke`, { method: 'POST' }),
+  updateKeyLimit: (id: string, spendLimitDollars: number | null) =>
+    request<{ key: CustomerApiKey }>(`/api/user/keys/${id}/limit`, {
+      method: 'PATCH',
+      body: JSON.stringify({ spendLimitDollars }),
+    }),
 
   models: () =>
     request<{ models: CustomerModel[] }>('/api/user/models'),
@@ -116,6 +121,14 @@ export const userApi = {
 
   billingConfig: () => request<BillingConfig>('/api/user/billing/config'),
   billingPayments: () => request<{ payments: BillingPayment[] }>('/api/user/billing/payments'),
+  poketoPayments: () => request<{ payments: PoketoPayment[] }>('/api/user/billing/poketo'),
+  createPoketoTopup: (amountIdr: number) =>
+    request<{ payment: PoketoPayment }>('/api/user/billing/poketo', {
+      method: 'POST',
+      body: JSON.stringify({ amountIdr }),
+    }),
+  poketoPayment: (id: string) =>
+    request<{ payment: PoketoPayment }>(`/api/user/billing/poketo/${encodeURIComponent(id)}`),
   createTopup: (amountDollars: number) =>
     request<{ ok: boolean; paymentId: string; invoiceUrl: string; amountCents: number }>(
       '/api/user/billing/topup',
@@ -356,6 +369,10 @@ export type BillingConfig = {
   method: string
   provider: string | null
   tokensPerUsd: number
+  idrPerUsd?: number
+  minTopupIdr?: number
+  maxTopupIdr?: number
+  presetsIdr?: number[]
   promoBoost?: {
     bonusPct: number
     target: string
@@ -364,6 +381,24 @@ export type BillingConfig = {
   card?: {
     enabled: boolean
   }
+  poketo?: {
+    enabled: boolean
+    environment: 'sandbox' | 'live' | null
+    webhookReady: boolean
+  }
+}
+
+export type PoketoPayment = {
+  id: string
+  amountIdr: number
+  creditsUsdCents: number
+  bonusUsdCents: number
+  status: string
+  paymentUrl: string | null
+  paymentMethod: string | null
+  createdAt: string
+  expiresAt: string
+  creditedAt: string | null
 }
 
 export type BillingPayment = {

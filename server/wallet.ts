@@ -161,6 +161,7 @@ export function creditWalletBalance(input: {
   amountCents: number
   note?: string
   sourceRef?: string
+  kind?: string
 }): { ok: true; tokens: number; cents: number } {
   const rawCents = Number(input.amountCents)
   if (!Number.isFinite(rawCents) || rawCents <= 0) {
@@ -186,8 +187,8 @@ export function creditWalletBalance(input: {
     db.prepare(
       `INSERT INTO balance_transactions
         (id, user_id, type, amount_cents, amount_tokens, note, status, created_at)
-       VALUES (?, ?, 'credit', ?, ?, ?, 'completed', ?)`,
-    ).run(id('txn'), userId, cents, tokens, input.note ?? 'Wallet credit', when)
+       VALUES (?, ?, ?, ?, ?, ?, 'completed', ?)`,
+    ).run(id('txn'), userId, input.kind ?? 'credit', cents, tokens, input.note ?? 'Wallet credit', when)
 
     return { ok: true as const, tokens, cents }
   }).immediate()

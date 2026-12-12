@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useToast } from '../components/Toast'
 import { userApi, type SubscriptionPlanOption, type SubscriptionsResponse } from '../auth/userApi'
 import { formatFullTokenCount, formatTokenCount } from '../../shared/billing'
+import { formatIdr } from '../lib/currency'
 
 import './Subscriptions.css'
 
@@ -19,7 +20,7 @@ function formatCountdown(expiresAt: string, now: number) {
 }
 
 function money(usd: number) {
-  return Number.isInteger(usd) ? `$${usd}` : `$${usd.toFixed(2)}`
+  return formatIdr(usd)
 }
 
 function allowance(plan: SubscriptionPlanOption) {

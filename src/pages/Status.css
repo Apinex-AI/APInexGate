@@ -23,14 +23,11 @@
   padding: 28px 30px;
   border-radius: 20px;
   background:
-    radial-gradient(600px 240px at 0% 0%, rgba(179, 136, 255, 0.15), transparent 60%),
-    radial-gradient(420px 200px at 100% 0%, rgba(129, 140, 248, 0.12), transparent 60%),
-    linear-gradient(150deg, rgba(20, 26, 38, 0.95), rgba(12, 16, 24, 0.98));
-  border: 1px solid rgba(179, 136, 255, 0.22);
-  box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.45),
-    0 0 32px rgba(179, 136, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    radial-gradient(600px 240px at 0% 0%, rgba(214, 56, 125, 0.07), transparent 60%),
+    radial-gradient(420px 200px at 100% 0%, rgba(255, 176, 32, 0.06), transparent 60%),
+    linear-gradient(155deg, #ffffff, var(--bg));
+  border: 1px solid rgba(214, 56, 125, 0.18);
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -58,13 +55,13 @@
 .status-health-pill.is-operational {
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #34d399;
+  color: #12805c;
 }
 
 .status-health-pill.is-warning {
   background: rgba(245, 158, 11, 0.14);
   border: 1px solid rgba(245, 158, 11, 0.4);
-  color: #fbbf24;
+  color: #b45309;
 }
 
 .status-pulse-dot {
@@ -88,13 +85,13 @@
   font-size: clamp(26px, 3.8vw, 36px);
   font-weight: 850;
   letter-spacing: -0.03em;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .status-hero-main p {
   margin: 0;
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--text-muted);
   max-width: 620px;
   line-height: 1.5;
 }
@@ -105,7 +102,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
 }
 
 @media (max-width: 680px) {
@@ -120,8 +117,8 @@
   gap: 3px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #f7f8fa;
+  border: 1px solid var(--border);
 }
 
 .status-metric-label {
@@ -136,13 +133,13 @@
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #f8fafc;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .status-metric-sub {
   font-size: 11.5px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 /* 2. Provider Filter Pills */
@@ -165,9 +162,9 @@
   height: 36px;
   padding: 0 14px;
   border-radius: 9999px !important;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: #d5dbe3;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
   font: inherit;
   font-size: 12.5px;
   font-weight: 600;
@@ -184,17 +181,17 @@
 }
 
 .status-filter-btn:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #f1f5f9;
+  background: #f1f4f9;
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 
 .status-filter-btn.is-active {
   border: 1px solid transparent;
   border-radius: 9999px !important;
-  color: #071018;
-  background: linear-gradient(180deg, #dcc4ff 0%, #b388ff 55%, #9a6ef0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(179, 136, 255, 0.3);
+  color: #ffffff;
+  background: linear-gradient(180deg, #FFAE8E 0%, #D6387D 55%, #B72467 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(214, 56, 125, 0.3);
 }
 
 .status-filter-btn.is-active:focus,
@@ -207,13 +204,13 @@
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 9999px !important;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.08);
   color: inherit;
 }
 
 .status-filter-btn.is-active .status-filter-count {
   background: rgba(0, 0, 0, 0.15);
-  color: #071018;
+  color: #ffffff;
 }
 
 /* 3. Status Rows / Cards */
@@ -230,16 +227,16 @@
   align-items: center;
   padding: 14px 18px;
   border-radius: 16px;
-  background: linear-gradient(150deg, rgba(20, 26, 38, 0.95), rgba(12, 16, 24, 0.98));
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .status-row-card:hover {
-  border-color: rgba(179, 136, 255, 0.25);
+  border-color: rgba(214, 56, 125, 0.25);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
 }
 
 @media (max-width: 860px) {
@@ -262,8 +259,8 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #f7f8fa;
+  border: 1px solid var(--border);
   flex-shrink: 0;
 }
 
@@ -284,7 +281,7 @@
 .status-model-title-wrap strong {
   font-size: 13.5px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -295,8 +292,8 @@
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #94a3b8;
+  background: #f1f4f9;
+  color: var(--text-muted);
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
@@ -304,7 +301,7 @@
 .status-model-text code {
   font-family: var(--font-mono, monospace);
   font-size: 11px;
-  color: #64748b;
+  color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -334,7 +331,7 @@
   max-width: 5px;
   height: 22px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.1);
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
@@ -362,14 +359,14 @@
 
 .status-bar.is-none,
 .status-bar.is-no_data {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.08);
 }
 
 .status-timeline-legend {
   display: flex;
   justify-content: space-between;
   font-size: 10.5px;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 550;
   user-select: none;
 }
@@ -387,7 +384,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(15, 23, 42, 0.05);
     padding-top: 8px;
   }
 }
@@ -411,7 +408,7 @@
 
 .status-state-pill.is-operational {
   background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
+  color: #12805c;
 }
 .status-state-pill.is-operational .state-indicator-dot {
   background: #10b981;
@@ -420,7 +417,7 @@
 .status-state-pill.is-degraded,
 .status-state-pill.is-partial {
   background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
+  color: #b45309;
 }
 .status-state-pill.is-degraded .state-indicator-dot,
 .status-state-pill.is-partial .state-indicator-dot {
@@ -429,7 +426,7 @@
 
 .status-state-pill.is-outage {
   background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
+  color: #d92d20;
 }
 .status-state-pill.is-outage .state-indicator-dot {
   background: #ef4444;
@@ -438,8 +435,8 @@
 .status-state-pill.is-unknown,
 .status-state-pill.is-no_data,
 .status-state-pill.is-none {
-  background: rgba(255, 255, 255, 0.06);
-  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text-muted);
 }
 .status-state-pill.is-unknown .state-indicator-dot,
 .status-state-pill.is-no_data .state-indicator-dot,
@@ -456,24 +453,24 @@
 .status-uptime-stat strong {
   font-size: 14px;
   font-weight: 750;
-  color: #f1f5f9;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .status-uptime-stat small {
   font-size: 11px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .status-muted {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 13.5px;
   text-align: center;
   padding: 30px;
 }
 
 .status-error {
-  color: #f87171;
+  color: #d92d20;
   font-size: 13.5px;
   text-align: center;
   padding: 16px;

@@ -1,6 +1,6 @@
-# Contributing to APInexGate
+# Contributing to Tokenation
 
-APInexGate is an MIT-licensed, self-hosted AI API gateway and reseller storefront by [APInex](https://apinex.bond). Contributions to the gateway's code, tests, and documentation are welcome.
+Tokenation is an MIT-licensed, self-hosted AI API gateway and reseller storefront built on the open-source [APInex](https://apinex.bond) gateway. Contributions to the gateway's code, tests, and documentation are welcome.
 
 ## Before you start
 

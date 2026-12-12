@@ -4,6 +4,7 @@ import { Modal } from '../components/Modal'
 import { userApi, type CustomerModel } from '../auth/userApi'
 import { ProviderIcon } from '../components/ProviderIcon'
 import { useToast } from '../components/Toast'
+import { formatIdr } from '../lib/currency'
 import './Playground.css'
 
 type ChatModel = CustomerModel & { free: boolean; priceLabel: string }
@@ -68,8 +69,7 @@ function isFreeChatModel(model: CustomerModel) {
 }
 
 function money(dollars: number) {
-  const digits = dollars < 0.01 ? 4 : 2
-  return `$${dollars.toFixed(digits)}`
+  return formatIdr(dollars)
 }
 
 function priceLabel(model: CustomerModel) {

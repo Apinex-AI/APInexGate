@@ -52,3 +52,10 @@ data/activity-logs/
 *.njsproj
 *.sln
 *.sw?
+.neon
+
+# Neon local link context
+.neon
+# Local scratch tooling
+.tmp-node/
+.tmp-brand/

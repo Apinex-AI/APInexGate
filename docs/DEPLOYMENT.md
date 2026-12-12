@@ -15,7 +15,7 @@ Internet HTTPS :443
         |-- /api, /api/*, /v1, /v1/*,
         |   /i, /i/* on either hostname   -> 127.0.0.1:8787, paths unchanged
         |
-      systemd -> Node -> /var/lib/apinex/gateway.sqlite (+ WAL/SHM)
+      systemd -> Node -> /var/lib/tokenation/gateway.sqlite (+ WAL/SHM)
 ```
 
 - Point both hostnames' DNS A records at the VPS. Only publish AAAA records if IPv6 routing/firewall access actually works. Both names must be under a domain you control for shared customer cookies.
@@ -29,14 +29,14 @@ Suggested filesystem layout:
 
 | Path | Purpose / access |
 | --- | --- |
-| `/home/deploy/APInexGate` | Reviewed source checkout/build workspace; existing non-root deployment account |
-| `/srv/apinex/app` | Compiled backend, production dependencies, package metadata; root-owned, read-only to the application |
-| `/srv/apinex/www/dist` | **Only** the contents of Vite `dist/`; readable by Caddy |
-| `/etc/apinex/apinex.env` | Runtime configuration/secrets; `root:root`, mode `0600` |
-| `/var/lib/apinex` | Persistent SQLite and activity logs; `apinex:apinex`, mode `0700` |
-| `/var/backups/apinex` | Root-only backup snapshots; mode `0700`; also replicate encrypted off-host |
+| `/home/deploy/Tokenation` | Reviewed source checkout/build workspace; existing non-root deployment account |
+| `/srv/tokenation/app` | Compiled backend, production dependencies, package metadata; root-owned, read-only to the application |
+| `/srv/tokenation/www/dist` | **Only** the contents of Vite `dist/`; readable by Caddy |
+| `/etc/tokenation/tokenation.env` | Runtime configuration/secrets; `root:root`, mode `0600` |
+| `/var/lib/tokenation` | Persistent SQLite and activity logs; `tokenation:tokenation`, mode `0700` |
+| `/var/backups/tokenation` | Root-only backup snapshots; mode `0700`; also replicate encrypted off-host |
 
-Never set the Caddy document root to the source checkout, `/srv/apinex/app`, `/etc/apinex`, or `/var/lib/apinex`.
+Never set the Caddy document root to the source checkout, `/srv/tokenation/app`, `/etc/tokenation`, or `/var/lib/tokenation`.
 
 ## 2. Install the runtime and Caddy
 
@@ -79,15 +79,15 @@ These are first-install commands; do not overwrite existing repository configura
 Create the service identity and directories if they do not already exist:
 
 ```sh
-sudo useradd --system --user-group --home-dir /var/lib/apinex --no-create-home --shell /usr/sbin/nologin apinex
-sudo install -d -o root -g root -m 0755 /srv/apinex/app /srv/apinex/www/dist
-sudo install -d -o root -g root -m 0700 /etc/apinex /var/backups/apinex
-sudo install -d -o apinex -g apinex -m 0700 /var/lib/apinex
+sudo useradd --system --user-group --home-dir /var/lib/tokenation --no-create-home --shell /usr/sbin/nologin tokenation
+sudo install -d -o root -g root -m 0755 /srv/tokenation/app /srv/tokenation/www/dist
+sudo install -d -o root -g root -m 0700 /etc/tokenation /var/backups/tokenation
+sudo install -d -o tokenation -g tokenation -m 0700 /var/lib/tokenation
 ```
 
 ## 3. Configure production and authentication
 
-Create `/etc/apinex/apinex.env` with `sudoedit`, using the example below. Do not paste real credentials into shared terminal transcripts, source control, frontend assets, or documentation. Use simple `NAME=value` assignments, not shell `export` statements or command substitutions. The example password is a publicly known placeholder that **would authenticate if left unchanged**; replace it with a unique randomly generated password before starting the service.
+Create `/etc/tokenation/tokenation.env` with `sudoedit`, using the example below. Do not paste real credentials into shared terminal transcripts, source control, frontend assets, or documentation. Use simple `NAME=value` assignments, not shell `export` statements or command substitutions. The example password is a publicly known placeholder that **would authenticate if left unchanged**; replace it with a unique randomly generated password before starting the service.
 
 ```dotenv
 NODE_ENV=production
@@ -104,9 +104,9 @@ API_BASE_URL=https://example.com/v1
 API_ORIGIN=https://example.com
 CONTACT_EMAIL=REPLACE_WITH_YOUR_SUPPORT_EMAIL
 
-DB_PATH=/var/lib/apinex/gateway.sqlite
-DATA_DIR=/var/lib/apinex
-ACTIVITY_LOG_DIR=/var/lib/apinex/activity-logs
+DB_PATH=/var/lib/tokenation/gateway.sqlite
+DATA_DIR=/var/lib/tokenation
+ACTIVITY_LOG_DIR=/var/lib/tokenation/activity-logs
 
 ADMIN_PASSWORD=REPLACE_WITH_A_UNIQUE_RANDOM_ADMIN_PASSWORD
 
@@ -117,8 +117,8 @@ GOOGLE_REDIRECT_URI=https://example.com/api/user/auth/google/callback
 ```
 
 ```sh
-sudo chown root:root /etc/apinex/apinex.env
-sudo chmod 0600 /etc/apinex/apinex.env
+sudo chown root:root /etc/tokenation/tokenation.env
+sudo chmod 0600 /etc/tokenation/tokenation.env
 ```
 
 systemd reads this root-only file and passes its values to Node. `dotenv/config` is imported at startup, but this layout does not require a second `.env` in the application directory. Avoid competing `.env`/unit/environment definitions. The committed `.env.example` is a public template; keep your populated environment files private.
@@ -152,13 +152,13 @@ Do not enable `DEV_ADMIN_ACCESS_TOKEN` or `ALLOW_INTERNAL_UPSTREAM=true` in prod
 
 Provider keys/models and other operational settings are managed through the admin console and persist in SQLite. This checkout uses APInex-specific upstream URLs in `server/providerKeys.ts`; `SITE_URL` changes public branding/callbacks, not the upstream provider endpoint. A new deployment still needs valid provider credentials and business configuration before generation is usable. Do not invent environment variable names for unsupported integrations.
 
-If outbound proxy credentials are needed, set `PROXY_FILE=/etc/apinex/proxy.txt` and make only that file readable by the application group (`root:apinex`, `0640`, with directory traversal permitted for that group). Keep it inaccessible to Caddy and include it in encrypted configuration backups. The default proxy path and optional `providers.json` import are relative to the process working directory; this recipe intentionally does not copy either into the release.
+If outbound proxy credentials are needed, set `PROXY_FILE=/etc/tokenation/proxy.txt` and make only that file readable by the application group (`root:tokenation`, `0640`, with directory traversal permitted for that group). Keep it inaccessible to Caddy and include it in encrypted configuration backups. The default proxy path and optional `providers.json` import are relative to the process working directory; this recipe intentionally does not copy either into the release.
 
 Startup enables existing background jobs, including provider balance synchronization after approximately 15 seconds and then every five minutes. With configured/restored credentials these jobs may contact external services; activity-log handling and subscription/payment features also require a separate privacy/network review. The smoke requests below do not generate model output, but starting the application is not a promise of zero background network activity.
 
 ## 4. Install dependencies and build
 
-Transfer a reviewed source revision and its committed `package-lock.json` to the build workspace (the example assumes an existing `deploy` account). Build as that non-root deployment account, **not** as the runtime `apinex` user and not as root.
+Transfer a reviewed source revision and its committed `package-lock.json` to the build workspace (the example assumes an existing `deploy` account). Build as that non-root deployment account, **not** as the runtime `tokenation` user and not as root.
 
 Create a build-workspace `.env.production` containing only public branding metadata:
 
@@ -169,10 +169,10 @@ SITE_URL=https://example.com
 
 Do not put server/provider/Google secrets in it. `vite.config.ts` uses these values to replace HTML branding; only deliberately public values belong in client build inputs. Never prefix a secret with `VITE_`, since Vite exposes such variables to the browser.
 
-Run in `/home/deploy/APInexGate`:
+Run in `/home/deploy/Tokenation`:
 
 ```sh
-cd /home/deploy/APInexGate
+cd /home/deploy/Tokenation
 node --version
 npm ci --include=dev
 npm run lint
@@ -191,25 +191,25 @@ Validate `npm run test` in a separate test environment, with temporary test stat
 Publish only the built artifacts and runtime dependencies:
 
 ```sh
-sudo rsync -a --delete dist-server/ /srv/apinex/app/dist-server/
-sudo rsync -a --delete node_modules/ /srv/apinex/app/node_modules/
-sudo install -o root -g root -m 0644 package.json package-lock.json /srv/apinex/app/
-sudo rsync -a --delete dist/ /srv/apinex/www/dist/
-sudo chown -R root:root /srv/apinex/app /srv/apinex/www
-sudo chmod -R u=rwX,go=rX /srv/apinex/app /srv/apinex/www
+sudo rsync -a --delete dist-server/ /srv/tokenation/app/dist-server/
+sudo rsync -a --delete node_modules/ /srv/tokenation/app/node_modules/
+sudo install -o root -g root -m 0644 package.json package-lock.json /srv/tokenation/app/
+sudo rsync -a --delete dist/ /srv/tokenation/www/dist/
+sudo chown -R root:root /srv/tokenation/app /srv/tokenation/www
+sudo chmod -R u=rwX,go=rX /srv/tokenation/app /srv/tokenation/www
 ```
 
 Install native dependencies on the target Linux architecture/Node version, or an identical Linux build environment; do not copy macOS `node_modules` to Linux. Review `dist/` for accidentally included secrets, database files, dotfiles, private `public/` assets, or symlinks before publishing. Caddy's private-path denial is additional defense, not a substitute for a clean artifact.
 
-For first installation these paths are empty. **Do not rsync over a running release during upgrades**; see the maintenance procedure below. No publish command should delete or replace `/var/lib/apinex` or `/etc/apinex`.
+For first installation these paths are empty. **Do not rsync over a running release during upgrades**; see the maintenance procedure below. No publish command should delete or replace `/var/lib/tokenation` or `/etc/tokenation`.
 
 ## 5. Run Node with systemd
 
-Create `/etc/systemd/system/apinex.service`:
+Create `/etc/systemd/system/tokenation.service`:
 
 ```ini
 [Unit]
-Description=APInex API gateway
+Description=Tokenation API gateway
 Wants=network-online.target
 After=network-online.target
 StartLimitIntervalSec=60
@@ -217,22 +217,22 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-User=apinex
-Group=apinex
-WorkingDirectory=/srv/apinex/app
-EnvironmentFile=/etc/apinex/apinex.env
-ExecStart=/usr/bin/node /srv/apinex/app/dist-server/index.js
+User=tokenation
+Group=tokenation
+WorkingDirectory=/srv/tokenation/app
+EnvironmentFile=/etc/tokenation/tokenation.env
+ExecStart=/usr/bin/node /srv/tokenation/app/dist-server/index.js
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=60
 UMask=0077
-StateDirectory=apinex
+StateDirectory=tokenation
 StateDirectoryMode=0700
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/var/lib/apinex
+ReadWritePaths=/var/lib/tokenation
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectControlGroups=true
@@ -248,11 +248,11 @@ WantedBy=multi-user.target
 The application can write only persistent state (and its private temporary directory), not its release or secret files. SQLite needs write permission on the **directory** for WAL/SHM files as well as on the database. Do not add JIT-incompatible hardening such as `MemoryDenyWriteExecute` without testing Node/native modules.
 
 ```sh
-sudo systemd-analyze verify /etc/systemd/system/apinex.service
+sudo systemd-analyze verify /etc/systemd/system/tokenation.service
 sudo systemctl daemon-reload
-sudo systemctl enable --now apinex.service
-sudo systemctl status apinex.service --no-pager
-sudo journalctl -u apinex.service -n 100 --no-pager
+sudo systemctl enable --now tokenation.service
+sudo systemctl status tokenation.service --no-pager
+sudo journalctl -u tokenation.service -n 100 --no-pager
 sudo ss -ltnp
 curl --fail --show-error --silent --max-time 10 http://127.0.0.1:8787/api/health
 ```
@@ -269,7 +269,7 @@ Create `/etc/caddy/Caddyfile`, substituting your two actual hostnames and certif
 }
 
 example.com, admin.example.com {
-    root * /srv/apinex/www/dist
+    root * /srv/tokenation/www/dist
 
     route {
         # Deny dotfiles before SPA fallback or any backend routing.
@@ -384,7 +384,7 @@ curl --silent --show-error --include --request OPTIONS https://admin.example.com
 
 # Installer routing check: expect text/plain, not HTML. Download only; do not execute.
 curl --fail --silent --show-error --dump-header - \
-  --output /tmp/apinex-installer-smoke.txt 'https://example.com/i?tool=cursor&os=linux'
+  --output /tmp/tokenation-installer-smoke.txt 'https://example.com/i?tool=cursor&os=linux'
 ```
 
 Also inspect authenticated browser cookies after a deliberate manual login: customer/OAuth cookies should have the shared domain; `admin_session` must not have a Domain attribute; session cookies must be Secure/HttpOnly. Check externally that port 8787 is unreachable. A host-spoof smoke check is not a complete security audit or proof of rate-limit client-IP correctness; inspect trusted ingress observations on your actual topology.
@@ -395,9 +395,9 @@ The literal environment assignments below are an example only. Replace the sampl
 
 ```sh
 env APINEX_BASE_URL='https://example.com/v1' \
-    APINEX_API_KEY='sk-REPLACE_WITH_A_REAL_CUSTOMER_KEY' \
+    TOKENATION_API_KEY='sk-REPLACE_WITH_A_REAL_CUSTOMER_KEY' \
     sh -c 'exec curl --fail-with-body --silent --show-error --max-time 15 \
-      --header "Authorization: Bearer $APINEX_API_KEY" \
+      --header "Authorization: Bearer $TOKENATION_API_KEY" \
       "$APINEX_BASE_URL/models"'
 ```
 
@@ -413,14 +413,14 @@ Use the SQLite CLI's online backup API (`.backup`) to produce a consistent stand
 
 ### Scheduled backup example
 
-Create `/usr/local/sbin/apinex-backup` as `root:root`, mode `0750`:
+Create `/usr/local/sbin/tokenation-backup` as `root:root`, mode `0750`:
 
 ```sh
 #!/bin/sh
 set -eu
 umask 077
 
-base=/var/backups/apinex
+base=/var/backups/tokenation
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 work="$base/$stamp.partial"
 finished="$base/$stamp"
@@ -429,8 +429,8 @@ mkdir "$work"
 trap 'rm -rf -- "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 
-test -f /var/lib/apinex/gateway.sqlite
-sqlite3 -readonly /var/lib/apinex/gateway.sqlite \
+test -f /var/lib/tokenation/gateway.sqlite
+sqlite3 -readonly /var/lib/tokenation/gateway.sqlite \
   '.timeout 10000' ".backup '$work/gateway.sqlite'"
 
 # Check the snapshot, not the live production database.
@@ -440,13 +440,13 @@ if [ "$check" != ok ]; then
     exit 1
 fi
 
-install -m 0600 /etc/apinex/apinex.env "$work/apinex.env"
+install -m 0600 /etc/tokenation/tokenation.env "$work/tokenation.env"
 install -m 0600 /etc/caddy/Caddyfile "$work/Caddyfile"
-install -m 0600 /etc/systemd/system/apinex.service "$work/apinex.service"
-if [ -f /etc/apinex/proxy.txt ]; then
-    install -m 0600 /etc/apinex/proxy.txt "$work/proxy.txt"
+install -m 0600 /etc/systemd/system/tokenation.service "$work/tokenation.service"
+if [ -f /etc/tokenation/proxy.txt ]; then
+    install -m 0600 /etc/tokenation/proxy.txt "$work/proxy.txt"
 fi
-sha256sum /srv/apinex/app/package-lock.json > "$work/package-lock.sha256"
+sha256sum /srv/tokenation/app/package-lock.json > "$work/package-lock.sha256"
 # Record the deployed source revision in your release inventory as well.
 mv "$work" "$finished"
 trap - EXIT HUP INT TERM
@@ -455,7 +455,7 @@ printf '%s\n' "Completed backup: $finished"
 
 The timestamp substitutions here are ordinary shell syntax inside the **example script**. This is a file to install on the VPS, not a request to execute a production backup while editing documentation.
 
-Create `/etc/systemd/system/apinex-backup.service`:
+Create `/etc/systemd/system/tokenation-backup.service`:
 
 ```ini
 [Unit]
@@ -463,7 +463,7 @@ Description=APInex SQLite online backup
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/sbin/apinex-backup
+ExecStart=/usr/local/sbin/tokenation-backup
 User=root
 UMask=0077
 Nice=10
@@ -476,7 +476,7 @@ ProtectHome=true
 ProtectSystem=full
 ```
 
-Create `/etc/systemd/system/apinex-backup.timer`:
+Create `/etc/systemd/system/tokenation-backup.timer`:
 
 ```ini
 [Unit]
@@ -486,25 +486,25 @@ Description=Daily APInex backup
 OnCalendar=*-*-* 03:15:00 UTC
 RandomizedDelaySec=15min
 Persistent=true
-Unit=apinex-backup.service
+Unit=tokenation-backup.service
 
 [Install]
 WantedBy=timers.target
 ```
 
 ```sh
-sudo systemd-analyze verify /etc/systemd/system/apinex-backup.service /etc/systemd/system/apinex-backup.timer
+sudo systemd-analyze verify /etc/systemd/system/tokenation-backup.service /etc/systemd/system/tokenation-backup.timer
 sudo systemctl daemon-reload
 # First deliberate online backup; wait for completion and inspect its log.
-sudo systemctl start apinex-backup.service
-sudo journalctl -u apinex-backup.service -n 50 --no-pager
-sudo systemctl enable --now apinex-backup.timer
-sudo systemctl list-timers apinex-backup.timer --no-pager
+sudo systemctl start tokenation-backup.service
+sudo journalctl -u tokenation-backup.service -n 50 --no-pager
+sudo systemctl enable --now tokenation-backup.timer
+sudo systemctl list-timers tokenation-backup.timer --no-pager
 ```
 
 The completed snapshot appears only after `.backup` and the offline check succeed. Size the timeout/disk space for your database; large backups still consume I/O and may need scheduling outside busy hours. Do not treat failed/`.partial` snapshots as restore candidates. Do not delete the last known-good snapshot until another completed backup exists off-host.
 
-This example backs up the main database and configuration, **not** a transactionally coordinated copy of activity logs or every future auxiliary database. For required log retention, preserve `/var/lib/apinex/activity-logs` separately; capture mutable files during a maintenance stop if exact consistency is required. Inventory additional SQLite files when upgrading and use `.backup` for each live database. Preserve source revision/build artifacts separately; a lockfile hash alone is not a complete release archive. Back up private configuration and any separately managed integration credentials according to your secret-storage policy.
+This example backs up the main database and configuration, **not** a transactionally coordinated copy of activity logs or every future auxiliary database. For required log retention, preserve `/var/lib/tokenation/activity-logs` separately; capture mutable files during a maintenance stop if exact consistency is required. Inventory additional SQLite files when upgrading and use `.backup` for each live database. Preserve source revision/build artifacts separately; a lockfile hash alone is not a complete release archive. Back up private configuration and any separately managed integration credentials according to your secret-storage policy.
 
 ### Restore only with the application stopped
 
@@ -514,46 +514,46 @@ Example paths below contain `REPLACE_SNAPSHOT` and `REPLACE_TIMESTAMP`; replace 
 
 ```sh
 # Verify the chosen standalone snapshot offline; expect exactly "ok".
-sudo sqlite3 -readonly /var/backups/apinex/REPLACE_SNAPSHOT/gateway.sqlite 'PRAGMA quick_check;'
+sudo sqlite3 -readonly /var/backups/tokenation/REPLACE_SNAPSHOT/gateway.sqlite 'PRAGMA quick_check;'
 
 # Prevent concurrent backups, then stop Node. Caddy can remain up and return 502
 # for APIs during maintenance; publish a maintenance response if appropriate.
-sudo systemctl stop apinex-backup.timer apinex-backup.service
-sudo systemctl stop apinex.service
-sudo systemctl is-active apinex.service
+sudo systemctl stop tokenation-backup.timer tokenation-backup.service
+sudo systemctl stop tokenation.service
+sudo systemctl is-active tokenation.service
 # Expect inactive (nonzero exit status). Confirm no application/worker process
 # still holds this database, including any manually started seed/test/server.
 
 # Preserve the old state directory, including DB, WAL, SHM, and activity logs.
 # Do not mix its WAL/SHM with the restored standalone database.
-sudo mv /var/lib/apinex /var/lib/apinex.before-restore-REPLACE_TIMESTAMP
-sudo install -d -o apinex -g apinex -m 0700 /var/lib/apinex
-sudo install -o apinex -g apinex -m 0600 \
-  /var/backups/apinex/REPLACE_SNAPSHOT/gateway.sqlite /var/lib/apinex/gateway.sqlite
+sudo mv /var/lib/tokenation /var/lib/tokenation.before-restore-REPLACE_TIMESTAMP
+sudo install -d -o tokenation -g tokenation -m 0700 /var/lib/tokenation
+sudo install -o tokenation -g tokenation -m 0600 \
+  /var/backups/tokenation/REPLACE_SNAPSHOT/gateway.sqlite /var/lib/tokenation/gateway.sqlite
 ```
 
 Keep the quarantined directory private (`0700`) until the restore is accepted. Recover historical activity logs separately from it or a log archive if required; the fresh state directory will otherwise start new logs. **Never restore old `-wal`/`-shm` files onto a `.backup` snapshot.**
 
-Review the saved configuration before restoring it. Keep current DNS/origins, valid secrets, and the intended admin password unless you deliberately need the old values. If restoring the saved environment, install it as `root:root`, `0600` at `/etc/apinex/apinex.env`; do not copy it into the web root. Review Caddy/systemd settings rather than blindly replacing them. Remember that startup reconciles the admin password with the environment, and restored customer/admin sessions may become valid again; handle incident-related session/key revocation through the supported administrative workflow.
+Review the saved configuration before restoring it. Keep current DNS/origins, valid secrets, and the intended admin password unless you deliberately need the old values. If restoring the saved environment, install it as `root:root`, `0600` at `/etc/tokenation/tokenation.env`; do not copy it into the web root. Review Caddy/systemd settings rather than blindly replacing them. Remember that startup reconciles the admin password with the environment, and restored customer/admin sessions may become valid again; handle incident-related session/key revocation through the supported administrative workflow.
 
 ```sh
-sudo systemctl start apinex.service
-sudo systemctl status apinex.service --no-pager
-sudo journalctl -u apinex.service -n 100 --no-pager
+sudo systemctl start tokenation.service
+sudo systemctl status tokenation.service --no-pager
+sudo journalctl -u tokenation.service -n 100 --no-pager
 curl --fail --show-error --silent --max-time 10 http://127.0.0.1:8787/api/health
 # Repeat the external HTTPS/admin-host/no-generation smoke checks.
 # Re-enable backups only after accepting the restore.
-sudo systemctl start apinex-backup.timer
+sudo systemctl start tokenation-backup.timer
 ```
 
 ## 9. Upgrades, monitoring, and limits
 
 1. Review the target revision, dependencies, migrations, and existing project guards. Build/test in a separate non-production workspace using `npm ci`; keep the previous complete release.
 2. Take and verify a `.backup` snapshot and configuration backup before the change. Choose a maintenance window: stopping/restarting Node interrupts in-flight requests/SSE; this recipe does not promise graceful draining or zero downtime.
-3. Stop `apinex.service` and pause/wait for backups before changing release files. Publish the compiled backend, compatible Linux dependencies, and frontend together using the artifact commands in section 4. Do not alter persistent state or runtime secrets as part of `rsync --delete`.
+3. Stop `tokenation.service` and pause/wait for backups before changing release files. Publish the compiled backend, compatible Linux dependencies, and frontend together using the artifact commands in section 4. Do not alter persistent state or runtime secrets as part of `rsync --delete`.
 4. Validate changed Caddy/unit files, reload systemd if necessary, restart the application, and run the no-generation checks. If rollback is required, restore a compatible code/database pair with Node stopped; do not assume migrations are reversible.
 5. Monitor readiness (`/api/health`), errors, restart loops, latency, disk/WAL/log growth, backup success and off-host replication, certificate renewal, and resource usage. Health success does not prove the upstream provider is usable.
 
-Use `journalctl -u apinex.service` and `journalctl -u caddy.service` for initial diagnosis; apply journal retention limits appropriate to the VPS. Logs/URLs may contain sensitive information—control access and retention rather than uploading them indiscriminately. A 502 usually means Node is not listening/ready or has failed startup; inspect permissions, runtime/version, the unit, and migration logs before restarting repeatedly. Do not run a heavy database scan on the live API thread to diagnose it.
+Use `journalctl -u tokenation.service` and `journalctl -u caddy.service` for initial diagnosis; apply journal retention limits appropriate to the VPS. Logs/URLs may contain sensitive information—control access and retention rather than uploading them indiscriminately. A 502 usually means Node is not listening/ready or has failed startup; inspect permissions, runtime/version, the unit, and migration logs before restarting repeatedly. Do not run a heavy database scan on the live API thread to diagnose it.
 
 This is a single-VPS deployment, not high availability. Automated generation tests, CDN trust configuration, payment/integration provisioning, performance/load testing, disaster-recovery timing, and a full security audit are deliberately outside the recipe. Validate these operational requirements separately; no production readiness claim follows from documentation alone.

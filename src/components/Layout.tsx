@@ -40,6 +40,7 @@ const navItems: Array<{ to: string; label: string; end: boolean; external?: bool
   { to: '/billing', label: 'Top up', end: false, icon: IconTopup },
   { to: '/rpm', label: 'RPM', end: false, icon: IconRpm },
   { to: '/playground', label: 'Playground', end: false, icon: IconChat },
+  { to: '/cloud', label: 'Cloud', end: false, icon: IconCloud },
   { to: '/status', label: 'Status', end: false, icon: IconStatus },
 ]
 
@@ -882,6 +883,14 @@ function IconStatus() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true">
       <path d="M240,128a8,8,0,0,1-8,8H204.94l-37.78,75.58A8,8,0,0,1,160,216h-.4a8,8,0,0,1-7.08-5.14L95.35,60.76,63.28,131.31A8,8,0,0,1,56,136H24a8,8,0,0,1,0-16H50.85L88.72,36.69a8,8,0,0,1,14.76.46l57.51,151,31.85-63.71A8,8,0,0,1,200,120h32A8,8,0,0,1,240,128Z" />
+    </svg>
+  )
+}
+
+function IconCloud() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true">
+      <path d="M232,136a56.08,56.08,0,0,1-56,56H80a56,56,0,0,1-13.14-110.43,64,64,0,0,1,123.28-8A55.86,55.86,0,0,1,232,136Zm-16,0A40,40,0,0,0,176,96a8,8,0,0,1-8-8,48,48,0,0,0-92.68-17.55,8,8,0,0,1-6.49,5.05A40,40,0,0,0,80,176h96A40,40,0,0,0,216,136Z" />
     </svg>
   )
 }

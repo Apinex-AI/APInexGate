@@ -15,31 +15,32 @@
   gap: 2px;
   padding: 10px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(179, 136, 255, 0.28);
-  background: rgba(14, 22, 34, 0.8);
+  border: 1px solid rgba(214, 56, 125, 0.22);
+  background: #ffffff;
+  box-shadow: var(--shadow);
 }
 
 .rpm-current span {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c9a8ff;
+  color: var(--accent);
 }
 
 .rpm-current strong {
   font-size: 20px;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .rpm-current small {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .rpm-card-until {
   margin: -4px 0 12px;
   font-size: 13px;
-  color: #c9a8ff;
+  color: var(--accent);
 }
 
 .rpm-grid {
@@ -55,22 +56,22 @@
   min-height: 280px;
   padding: 20px 18px 16px;
   border-radius: 18px;
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  border: 1px solid var(--border);
   background:
-    radial-gradient(280px 120px at 0% 0%, rgba(179, 136, 255, 0.12), transparent 60%),
-    linear-gradient(165deg, rgba(18, 24, 36, 0.96), rgba(11, 15, 22, 0.98));
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    radial-gradient(280px 120px at 0% 0%, rgba(214, 56, 125, 0.05), transparent 60%),
+    #ffffff;
+  box-shadow: var(--shadow);
 }
 
 .rpm-card.is-active {
-  border-color: rgba(179, 136, 255, 0.55);
-  box-shadow: 0 0 0 1px rgba(179, 136, 255, 0.25), 0 16px 36px rgba(0, 0, 0, 0.32);
+  border-color: rgba(214, 56, 125, 0.55);
+  box-shadow: 0 0 0 1px rgba(214, 56, 125, 0.18), 0 16px 36px rgba(214, 56, 125, 0.12);
 }
 
 .rpm-card.is-custom {
   background:
-    radial-gradient(280px 120px at 100% 0%, rgba(167, 139, 250, 0.16), transparent 62%),
-    linear-gradient(165deg, rgba(18, 24, 36, 0.96), rgba(11, 15, 22, 0.98));
+    radial-gradient(280px 120px at 100% 0%, rgba(214, 56, 125, 0.06), transparent 62%),
+    #ffffff;
 }
 
 .rpm-card-top {
@@ -85,7 +86,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c9a8ff;
+  color: var(--accent);
 }
 
 .rpm-pill {
@@ -94,7 +95,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #052e16;
-  background: #86efac;
+  background: #12b76a;
   border-radius: 999px;
   padding: 3px 8px;
 }
@@ -103,12 +104,12 @@
   margin: 4px 0 0;
   font-size: 28px;
   letter-spacing: -0.04em;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .rpm-card p {
   margin: 0;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 13.5px;
   line-height: 1.5;
   flex: 1;
@@ -137,7 +138,7 @@
 .rpm-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(4, 7, 12, 0.78);
+  background: rgba(15, 23, 42, 0.35);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 0;
@@ -150,16 +151,16 @@
   width: 100%;
   max-width: 480px;
   border-radius: 20px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(214, 56, 125, 0.18);
   background:
-    radial-gradient(320px 160px at 50% 0%, rgba(179, 136, 255, 0.14), transparent 70%),
-    linear-gradient(165deg, rgba(18, 24, 36, 0.98), rgba(10, 14, 22, 0.99));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(179, 136, 255, 0.1);
+    radial-gradient(320px 160px at 50% 0%, rgba(214, 56, 125, 0.06), transparent 70%),
+    #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
   padding: 24px 22px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  color: #f8fafc;
+  color: var(--text);
   animation: rpmModalEnter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -185,7 +186,7 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   letter-spacing: -0.02em;
 }
 
@@ -193,7 +194,7 @@
   margin: 0;
   font-size: 13.5px;
   line-height: 1.5;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .rpm-modal-methods {
@@ -211,16 +212,16 @@
   gap: 8px;
   padding: 14px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  background: rgba(15, 23, 42, 0.6);
-  color: #cbd5e1;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
 .rpm-method-btn:hover:not(:disabled) {
-  border-color: rgba(179, 136, 255, 0.4);
-  background: rgba(179, 136, 255, 0.05);
+  border-color: rgba(214, 56, 125, 0.4);
+  background: var(--bg);
 }
 
 .rpm-method-btn:disabled {
@@ -229,10 +230,10 @@
 }
 
 .rpm-method-btn.is-active {
-  border-color: #b388ff;
-  background: rgba(179, 136, 255, 0.12);
-  box-shadow: 0 0 0 1px #b388ff, 0 8px 20px rgba(179, 136, 255, 0.15);
-  color: #f8fafc;
+  border-color: #D6387D;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px #D6387D, 0 8px 20px rgba(214, 56, 125, 0.12);
+  color: var(--text);
 }
 
 .rpm-method-top {
@@ -248,24 +249,24 @@
   gap: 7px;
   font-size: 13px;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .rpm-method-price {
   font-size: 17px;
   font-weight: 700;
-  color: #b388ff;
+  color: #D6387D;
   letter-spacing: -0.02em;
 }
 
 .rpm-method-note {
   font-size: 11px;
   line-height: 1.35;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .rpm-method-btn.is-active .rpm-method-note {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .rpm-pay-action {
