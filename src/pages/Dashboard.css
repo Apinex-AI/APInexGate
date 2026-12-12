@@ -184,7 +184,7 @@
   overflow: hidden;
   border-radius: 16px;
   padding: 18px 20px;
-  background: linear-gradient(135deg, #f5f8ff, #ffffff);
+  background: linear-gradient(135deg, var(--bg), #ffffff);
   border: 1px solid rgba(214, 56, 125, 0.18);
   box-shadow: var(--shadow);
   display: flex;
@@ -235,7 +235,7 @@
 .ov-onboard-strip-fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #D6387D, #ffb020);
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   transition: width 0.3s ease;
 }
 
@@ -379,7 +379,7 @@
    LEFT: Cockpit Card (Unified Balance & Quota HUD)
    -------------------------------------------------------------------------- */
 .ov-cockpit-card {
-  background: linear-gradient(155deg, #ffffff 0%, #f6f9ff 100%);
+  background: linear-gradient(155deg, #ffffff 0%, var(--bg) 100%);
   border-color: rgba(214, 56, 125, 0.18);
   padding: 22px;
 }
@@ -391,7 +391,7 @@
   width: 240px;
   height: 240px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 56, 125, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(214, 56, 125, 0.14), transparent 70%);
   pointer-events: none;
 }
 

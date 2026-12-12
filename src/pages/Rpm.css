@@ -221,7 +221,7 @@
 
 .rpm-method-btn:hover:not(:disabled) {
   border-color: rgba(214, 56, 125, 0.4);
-  background: #f5f8ff;
+  background: var(--bg);
 }
 
 .rpm-method-btn:disabled {

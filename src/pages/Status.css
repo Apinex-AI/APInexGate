@@ -25,7 +25,7 @@
   background:
     radial-gradient(600px 240px at 0% 0%, rgba(214, 56, 125, 0.07), transparent 60%),
     radial-gradient(420px 200px at 100% 0%, rgba(255, 176, 32, 0.06), transparent 60%),
-    linear-gradient(155deg, #ffffff, #f6f9ff);
+    linear-gradient(155deg, #ffffff, var(--bg));
   border: 1px solid rgba(214, 56, 125, 0.18);
   box-shadow: var(--shadow);
   display: flex;

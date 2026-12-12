@@ -88,7 +88,7 @@
   background: rgba(24, 28, 34, 0.94);
   border: 1px solid rgba(214, 56, 125, 0.28);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-  color: var(--text);
+  color: #ffffff;
   backdrop-filter: blur(10px);
 }
 
@@ -101,7 +101,7 @@
 .spend-tip span {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent-hover, #7ddea0);
+  color: #FFAE8E;
 }
 
 .spend-tip-split {
@@ -113,7 +113,7 @@
 }
 
 .spend-tip-split span:first-child {
-  color: #B72467 !important;
+  color: #FFAE8E !important;
   font-size: 11px;
   font-weight: 500;
 }

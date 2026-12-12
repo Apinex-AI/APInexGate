@@ -252,7 +252,6 @@ export function Billing() {
                 className="method-card is-selected"
                 disabled={!gatewayEnabled}
                 title={gatewayEnabled ? 'Pay with QRIS, e-wallet or virtual account via Poketo' : 'Payment gateway is not configured yet'}
-                style={!gatewayEnabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
               >
                 <div className="method-info">
                   <span className="rpm-method-title">

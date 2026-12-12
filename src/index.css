@@ -315,6 +315,23 @@ img[src='/brand/mark.png'] {
   background: var(--accent-pressed);
 }
 
+.shell .btn-primary,
+.admin-shell .btn-primary {
+  background: var(--accent);
+  box-shadow: 0 8px 20px -8px rgba(214, 56, 125, 0.38);
+}
+
+.shell .btn-primary:hover,
+.admin-shell .btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 10px 24px -8px rgba(214, 56, 125, 0.45);
+}
+
+.shell .btn-primary:active,
+.admin-shell .btn-primary:active {
+  background: var(--accent-pressed);
+}
+
 .btn-secondary {
   background: #ffffff;
   color: var(--text);
@@ -379,6 +396,13 @@ img[src='/brand/mark.png'] {
 .btn:disabled {
   opacity: 0.45;
   pointer-events: none;
+}
+
+.btn-primary:disabled {
+  opacity: 1;
+  background: var(--surface-active);
+  color: var(--text-secondary);
+  box-shadow: none;
 }
 
 /* ——— Form controls ——— */

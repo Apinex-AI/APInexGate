@@ -78,7 +78,7 @@ export function AdminDashboard() {
               href="https://apinex.bond/billing"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-secondary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
               Top Up ↗
@@ -98,7 +98,7 @@ export function AdminDashboard() {
               href="https://apinex.bond/subscriptions"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-secondary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
               Subscriptions ↗
@@ -118,7 +118,7 @@ export function AdminDashboard() {
               href="https://apinex.bond/rpm"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-secondary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, width: '100%', justifyContent: 'center' }}
             >
               Increase RPM ↗

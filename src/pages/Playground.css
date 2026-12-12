@@ -334,7 +334,7 @@
 
 .playground-msg-user {
   margin-left: auto;
-  background: linear-gradient(145deg, #FDEFF4, #f5f8ff);
+  background: linear-gradient(145deg, #FDEFF4, var(--bg));
   border-color: rgba(214, 56, 125, 0.2);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 0 16px rgba(214, 56, 125, 0.06);
   color: var(--text);
